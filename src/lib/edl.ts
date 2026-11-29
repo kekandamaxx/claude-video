@@ -51,8 +51,16 @@ export type Edl = {
 	speech: boolean[];
 };
 
-export const createEdl = (opts: {defs: SegmentDef[]; transcript: Transcript; fix?: Record<string, string>; merge?: Merge[]; outroFrames: number}): Edl => {
-	const {defs, transcript, fix = {}, merge = [], outroFrames} = opts;
+export const createEdl = (opts: {
+	defs: SegmentDef[];
+	transcript: Transcript;
+	fix?: Record<string, string>;
+	merge?: Merge[];
+	outroFrames: number;
+	/** Split caption chunks to at most this many words, preferring breaks after punctuation (default: one chunk per ASR segment). */
+	maxChunkWords?: number;
+}): Edl => {
+	const {defs, transcript, fix = {}, merge = [], outroFrames, maxChunkWords} = opts;
 	let out = 0;
 	const segments: Segment[] = defs.map((d) => {
 		const srcFrom = Math.round(d.srcStart * FPS);
@@ -95,15 +103,33 @@ export const createEdl = (opts: {defs: SegmentDef[]; transcript: Transcript; fix
 	for (const s of segments) {
 		if (s.voice === false) continue;
 		for (const ts of transcript.segments) {
-			const words: Word[] = applyMerges(ts.words)
-				.filter((w) => w.s >= s.srcStart - 0.05 && w.e <= s.srcEnd + 0.1)
-				.map((w) => ({
-					text: (fix[w.w] ?? w.w).replace(/[.,!?]/g, '').toUpperCase(),
-					from: at(s.id, Math.max(w.s, s.srcStart)),
-					to: at(s.id, Math.min(w.e, s.srcEnd)),
-					segId: s.id,
-				}));
-			if (words.length) raw.push({words, from: words[0].from, to: words[words.length - 1].to});
+			const kept = applyMerges(ts.words).filter((w) => w.s >= s.srcStart - 0.05 && w.e <= s.srcEnd + 0.1);
+			const words: Word[] = kept.map((w) => ({
+				text: (fix[w.w] ?? w.w).replace(/[.,!?]/g, '').toUpperCase(),
+				from: at(s.id, Math.max(w.s, s.srcStart)),
+				to: at(s.id, Math.min(w.e, s.srcEnd)),
+				segId: s.id,
+			}));
+			if (!words.length) continue;
+			if (!maxChunkWords) {
+				raw.push({words, from: words[0].from, to: words[words.length - 1].to});
+				continue;
+			}
+			// Phrases end at punctuation; a phrase longer than maxChunkWords splits into equal parts.
+			const phrases: Word[][] = [[]];
+			words.forEach((w, i) => {
+				phrases[phrases.length - 1].push(w);
+				if (/[.,!?]$/.test(fix[kept[i].w] ?? kept[i].w) && i < words.length - 1) phrases.push([]);
+			});
+			for (const p of phrases) {
+				const k = Math.ceil(p.length / maxChunkWords);
+				for (let j = 0, from = 0; j < k; j++) {
+					const to = from + Math.ceil((p.length - from) / (k - j));
+					const part = p.slice(from, to);
+					raw.push({words: part, from: part[0].from, to: part[part.length - 1].to});
+					from = to;
+				}
+			}
 		}
 	}
 	raw.sort((a, b) => a.from - b.from);

@@ -3,6 +3,7 @@
 # Usage: scripts/prepare_media.sh <edit-id> /path/to/source.MOV
 #   timeout   -> IMG_7678.MOV (Google Drive > Video)
 #   semifinal -> IMG_7546.MOV (Google Drive > Video)
+#   huddle    -> IMG_7736.MOV (Google Drive > Video)
 # Per-edit files go to public/<edit-id>/, shared music + SFX to public/shared/
 # (Mixkit free license; downloaded here, not committed).
 set -euo pipefail

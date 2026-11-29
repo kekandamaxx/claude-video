@@ -9,6 +9,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
+| `HuddleEdit` | `IMG_7736.MOV`, post-game huddle: placing, passing, crossing | 71.3 s → 42.6 s | preview awaiting approval |
 
 ## Layout
 
@@ -20,6 +21,8 @@ src/edits/<id>/           per video: edl.ts (cuts), Graphics.tsx, index.ts (SFX 
                           transcript.json (Whisper large-v3 words), faces.json (YuNet, 5 fps)
 scripts/prepare_media.sh  <id> <source.MOV> → public/<id>/ (master, proxy, voice); public/shared/ (music, SFX)
 scripts/render.sh         <Comp> preview|final → out/<Comp>/, loudness-mastered to −14 LUFS / −1 dBTP
+scripts/faces.py          YuNet face boxes at 5 fps -> src/edits/<id>/faces.json
+scripts/render_hyperframes.sh <id>  HyperFrames (HTML + GSAP) pieces in hyperframes/<id>/ -> transparent WebM in public/<id>/hf/
 scripts/overlap_qa.py     every frame: overlays vs face boxes, and overlays vs the safe area
 scripts/stems.sh + word_snr.py + audio_qa.py   per-word voice masking check
 ```
@@ -44,6 +47,38 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Voice chain: high-pass at 90 Hz, gentle FFT denoise, −2 dB at 250 Hz, +3 dB at 3.4 kHz, 3:1 compression, normalised to −14 LUFS.
 - Music: Mixkit "Epical Drums 02", with a 1–4 kHz pocket carved out for the voice. It sits at 0.10 under speech and 0.28 in gaps. The SFX bus is side-chained to the same speech envelope at −14 dB.
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
+
+## HuddleEdit: edit decisions (42.6 s)
+
+Source: `IMG_7736.MOV` (Google Drive > Video), 4K portrait, 71.3 s. Speech ends at 56.1 s; 57-71 s is the huddle breaking up and only supplies the outro picture. Three Whisper large-v3 passes (raw audio, raw audio with VAD and a handball prompt, cleaned voice track) plus a focused pass on 21.8-33.2 s. `transcript.json` holds the best raw pass per region; corrections live in `edl.ts`.
+
+Faces (YuNet, conf >= 0.7) sit in y 844-1440 for every kept line, so graphics use the top band (y 260-610, the ceiling) and captions the band right above the faces (centre y 720, max 4 words per chunk via `maxChunkWords`). Zooms pivot at y 900 so faces move down, never up into the captions.
+
+Two pieces are built in HyperFrames (`hyperframes/huddle/`, GSAP, rendered to transparent VP9 WebM and played in Remotion with `<OffthreadVideo transparent>`): the tactic board over "tarik sini → hantar terus → main cross, cantik" and the end card "Jangan fancy. Letak je." Their cue times come from the EDL; re-render them with `scripts/render_hyperframes.sh huddle` after re-cutting those segments.
+
+| # | Source time | Speech |
+|---|---|---|
+| 1 | 49.20-50.95 | **HOOK** (cold open) Cuma jangan fancy sangat. |
+| 2 | 0.10-6.45 | Korang datang berdentum-dentum, tak jadi. Jadi korang ni placing lah. Letak atas, letak atas. Dia bukannya fancy. |
+| 3 | 7.50-10.60 | Kau letak je. Paham? Macam kau tengok penalti. Easy ye penalti. |
+| 4 | 12.42-15.62 | So, main ni. Kalau kau dah fly, tu main ni lah. |
+| 5 | 16.95-18.27, 19.01-20.35 | Mereka tak ada pun. Ipan tadi, boleh hantar direct pergi. |
+| 6 | 22.29-24.00, 24.90-25.52 | Boleh. Sebabnya banyak tarik sini… kau boleh hantar terus. (tactic board) |
+| 7 | 27.17-28.69 | Idea main cross tu cantik ni. (second take; tactic board) |
+| 8 | 29.74-32.81 | Nabi tu memang takde side lah. So kita guna Nabi untuk benda tu je. (+3 dB clip gain) |
+| 9 | 34.61-35.86 | Buat kempa pun boleh. |
+| 10 | 36.47-39.90 | Tadi tu boleh buat tu. Cuma Nabi hantar dia, timing pass. |
+| 11 | 40.99-43.38 | Bipi tu pun ready dah. Aku tengok dia nak terbang tadi. |
+| 12 | 43.44-44.27, 44.64-46.24 | Tapi bola… tu tak pergi. Boleh je. |
+| 13 | 49.20-50.95 | Cuma jangan fancy sangat. (the hook pays off in context) |
+| 14 | 51.44-53.42 | Bola keeper tu, sebab bola laju. |
+| 15 | 62.80-67.30 | outro picture, end card |
+
+Not used: "Dia" (0.00), "Okay" (7.18), "Tak ada syukur. Lepas-lepas" (unclear), "Okay?", "Dipin ni bola tu" (unclear), the first takes "Dia main tarik sini" and "Idea main cross itu boleh", "Ada contoh Nabi", "Tak guna" (0.00 confidence), "Boleh, boleh, boleh", "Bola keeper ni" ×2, and every pause over 0.25 s. 45 s would need some of these back; the cut stops at 42.6 s instead.
+
+QA results: 0 of 1278 frames with an overlay on a face or outside the safe area (lowest overlay pixel y 800; real faces start at y 844). 127 words with a median of 20.4 dB and a minimum of 8.8 dB over music + SFX. The preview master is at -14 LUFS.
+
+To confirm: the names "Ipan" (ASR "Dipan"), "Nabi" and "Bipi" (ASR "Bipi"/"BP"), "berdentum-dentum" (ASR "berdentur-dentur"), "takde side" (could be "saiz"), "timing pass" (ASR "timing pasang"), "tak pergi" (one pass heard "tak payah"), "kempa", and the end-card line "UMPSA Handball · Post-game talk".
 
 ## VivaEdit: edit decisions (21.1 s)
 

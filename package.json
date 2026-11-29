@@ -16,7 +16,8 @@
     "render:friendship": "scripts/render_friendship.sh",
     "qa:capcut": "esbuild scripts/capcut_qa.ts --bundle --platform=node --log-level=warning --loader:.css=empty --loader:.woff=empty --loader:.woff2=empty --outfile=out/.qa/capcut_qa.js && node out/.qa/capcut_qa.js",
     "prepare:song": "scripts/prepare_song.sh",
-    "render:capcut": "scripts/render_capcut.sh"
+    "render:capcut": "scripts/render_capcut.sh",
+    "render:hf": "scripts/render_hyperframes.sh ${EDIT:-huddle}"
   },
   "dependencies": {
     "@fontsource/anton": "5.3.0",
