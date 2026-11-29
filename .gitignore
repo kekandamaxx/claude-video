@@ -8,3 +8,5 @@ public/
 assets/friendship/photos/
 # HyperFrames render state
 hyperframes/*/.hyperframes/
+# Preview copies placed at the repo root for the Claude app (media is not committed)
+/*_preview.mp4
