@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  PressureEdit, overlay 2 (HyperFrames): closer + end card.
+  Starts at the "Kena ingat" cut (output frame 1053) and runs to the end (4.8 s).
+  Top band only (y 260-610), so the dimmed footage under the end card keeps every face clear.
+    0.03 Kena ingat | 0.60 Simple game je | 1.37 Jangan pressure | 2.30 outro (voice ends)
+-->
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: Montserrat; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: Montserrat; font-weight: 900; src: url(fonts/montserrat-latin-900-normal.woff2) format("woff2"); }
+      :root { --gold: #ffc72c; --navy: #0a1633; --navy-soft: rgba(10, 22, 51, 0.9); --red: #ff2d3d; --white: #fff; --green: #2be38b; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: Montserrat, sans-serif; }
+      .band { position: absolute; left: 70px; top: 260px; width: 880px; height: 350px; }
+      .abs { position: absolute; }
+      .display { font-family: Anton, sans-serif; text-transform: uppercase; line-height: 0.92; color: var(--white); text-shadow: 0 8px 0 var(--navy), 0 14px 30px rgba(0, 0, 0, 0.45); white-space: nowrap; }
+      .pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 999px; font-weight: 900; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; color: var(--white); background: var(--navy-soft); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+      #ingat { left: 0; top: 6px; width: 880px; display: flex; justify-content: center; }
+      #gauge { left: 22px; top: 92px; width: 300px; height: 200px; }
+      #words { left: 336px; top: 78px; width: 540px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+      #simple { font-size: 98px; color: var(--gold); }
+      #underline { width: 440px; height: 14px; border-radius: 7px; background: var(--gold); box-shadow: 0 4px 0 var(--navy); transform-origin: left center; }
+      #jangan { font-size: 74px; margin-top: 8px; }
+      #pressure { font-size: 72px; color: var(--white); padding: 0 18px; background: var(--red); border-radius: 14px; box-shadow: 0 8px 0 var(--navy); text-shadow: none; }
+      #brand { left: 0; top: 296px; width: 880px; display: flex; justify-content: center; }
+      .dot { width: 14px; height: 14px; border-radius: 7px; background: var(--red); box-shadow: 0 0 12px var(--red); }
+      #shine { left: 0; top: 0; width: 160px; height: 350px; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0) 100%); mix-blend-mode: screen; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="endcard" data-start="0" data-duration="4.8" data-width="1080" data-height="1920">
+      <div id="band" class="band clip" data-start="0" data-duration="4.8">
+        <div id="ingat" class="abs"><div class="pill" id="ingatPill"><span class="dot"></span>Kena ingat</div></div>
+        <svg id="gauge" class="abs" viewBox="0 0 300 200">
+          <defs>
+            <linearGradient id="arc" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#2be38b" /><stop offset="0.5" stop-color="#ffc72c" /><stop offset="1" stop-color="#ff2d3d" />
+            </linearGradient>
+          </defs>
+          <path d="M30 170 A120 120 0 0 1 270 170" fill="none" stroke="#0a1633" stroke-width="44" stroke-linecap="round" />
+          <path id="arcPath" d="M30 170 A120 120 0 0 1 270 170" fill="none" stroke="url(#arc)" stroke-width="28" stroke-linecap="round" />
+          <g id="needle">
+            <path d="M150 170 L144 160 L150 66 L156 160 Z" fill="#fff" stroke="#0a1633" stroke-width="5" stroke-linejoin="round" />
+          </g>
+          <circle cx="150" cy="170" r="18" fill="#fff" stroke="#0a1633" stroke-width="6" />
+          <text id="chill" x="150" y="128" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" fill="#2be38b" stroke="#0a1633" stroke-width="6" paint-order="stroke" letter-spacing="2">CHILL</text>
+        </svg>
+        <div id="words" class="abs">
+          <div id="simple" class="display">Simple game</div>
+          <div id="underline"></div>
+          <div style="display: flex; gap: 18px; align-items: center">
+            <div id="jangan" class="display">Jangan</div>
+            <div id="pressure" class="display">Pressure</div>
+          </div>
+        </div>
+        <div id="brand" class="abs"><div class="pill" id="brandPill"><span class="dot"></span>UMPSA Handball · Main simple</div></div>
+        <div id="shine" class="abs"></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const T = { kena: 0.03, simple: 0.6, jangan: 1.37, pressure: 1.53, outro: 2.3 };
+      gsap.set(["#simple", "#jangan", "#pressure", "#brand", "#gauge", "#chill", "#shine"], { opacity: 0 });
+      gsap.set("#underline", { scaleX: 0 });
+      gsap.set("#needle", { rotation: 62, svgOrigin: "150 170" }); // pinned in the red
+
+      tl.fromTo("#ingatPill", { scale: 0.4, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.25, ease: "back.out(2.5)" }, T.kena);
+      // gauge appears pinned in the red, jittering
+      tl.fromTo("#gauge", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, T.kena + 0.12);
+      tl.to("#needle", { rotation: 56, duration: 0.05, yoyo: true, repeat: 9, ease: "none" }, T.kena + 0.2);
+      // SIMPLE GAME
+      tl.fromTo("#simple", { opacity: 0, x: 80, skewX: -14 }, { opacity: 1, x: 0, skewX: 0, duration: 0.24, ease: "power4.out" }, T.simple - 0.04);
+      tl.to("#underline", { scaleX: 1, duration: 0.35, ease: "power3.out" }, T.simple + 0.16);
+      // JANGAN PRESSURE: needle drops to green
+      tl.fromTo("#jangan", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, T.jangan - 0.04);
+      tl.fromTo("#pressure", { opacity: 0, scale: 1.9, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.18, ease: "power4.in" }, T.pressure - 0.02);
+      tl.to("#needle", { rotation: -60, duration: 0.7, ease: "elastic.out(1, 0.45)" }, T.pressure + 0.15);
+      tl.fromTo("#chill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)", transformOrigin: "150px 120px" }, T.pressure + 0.5);
+      tl.to("#ingatPill", { opacity: 0, y: -16, duration: 0.2 }, T.outro - 0.1);
+      // outro: brand pill + shine sweep
+      tl.fromTo("#brand", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, T.outro + 0.05);
+      tl.fromTo("#shine", { opacity: 1, x: -200 }, { opacity: 1, x: 980, duration: 0.7, ease: "power2.inOut" }, T.outro + 0.25);
+      tl.to("#words", { scale: 1.03, duration: 2.2, ease: "none", transformOrigin: "0% 50%" }, T.outro);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["endcard"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
