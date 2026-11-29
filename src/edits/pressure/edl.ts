@@ -10,7 +10,8 @@
 // "Temuk/Tembak, release" and "Dia pancat fitness" (unclear in every ASR pass),
 // "Fitness memang korang kalah" (repeat of the hook), "Okay, jangan pressure"
 // (repeat), "Dia panjat dia baru pergi" (repeat), "suci-suci stay" (unclear),
-// every "Okay / Alright / Kan?" and the dead air between them.
+// "Aku nak kau tanam dia" (removed on review), every "Okay / Alright / Kan?"
+// and the dead air between them.
 //
 // Faces (YuNet, faces.json) sit at y 864-1310 in take A and y 762-1213 in take B.
 // Graphics stay in the top band (y 260-610). Captions go ABOVE the faces in take A
@@ -39,8 +40,7 @@ const DEFS: SegmentDef[] = [
 	{id: 'charge', srcStart: 61.64, srcEnd: 62.66, zoomFrom: 1.08, zoomTo: 1.1, captionY: BELOW, zoomOriginY: B_PIVOT, note: '"Panjat baru kau charge."'},
 	{id: 'iman', srcStart: 66.92, srcEnd: 68.97, zoomFrom: 1.0, zoomTo: 1.04, captionY: BELOW, zoomOriginY: B_PIVOT, note: '"Yang ni Iman selalu nak keluar."'},
 	{id: 'boleh', srcStart: 72.4, srcEnd: 73.65, zoomFrom: 1.04, zoomTo: 1.06, captionY: BELOW, zoomOriginY: B_PIVOT, note: '"Kau macam mana? Boleh main tak ni?"'},
-	{id: 'tanam', srcStart: 47.31, srcEnd: 48.26, zoomFrom: 1.0, zoomTo: 1.04, captionY: BELOW, zoomOriginY: B_PIVOT, note: '"Aku nak kau tanam dia."'},
-	{id: 'maruah', srcStart: 49.38, srcEnd: 50.65, zoomFrom: 1.06, zoomTo: 1.12, captionY: BELOW, zoomOriginY: B_PIVOT, note: 'CLIMAX "Maruah adik-beradik jaga." (1.1 s pause cut)'},
+	{id: 'maruah', srcStart: 49.38, srcEnd: 50.65, zoomFrom: 1.06, zoomTo: 1.12, captionY: BELOW, zoomOriginY: B_PIVOT, note: 'CLIMAX "Maruah adik-beradik jaga."'},
 	{id: 'ingat', srcStart: 43.92, srcEnd: 44.49, zoomFrom: 1.0, zoomTo: 1.02, captionY: ABOVE, zoomOriginY: A_PIVOT, note: 'back to take A: "Kena ingat."'},
 	{id: 'simple', srcStart: 44.88, srcEnd: 46.61, zoomFrom: 1.02, zoomTo: 1.06, captionY: ABOVE, zoomOriginY: A_PIVOT, note: '"Simple game je. Jangan pressure." -> end card'},
 ];

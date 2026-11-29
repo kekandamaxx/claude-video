@@ -65,8 +65,6 @@ export const T = {
 	boleh: start('boleh'),
 	bolehWord: at('boleh', 72.98),
 	bolehEnd: segEnd('boleh'),
-	tanam: start('tanam'),
-	tanamWord: at('tanam', 47.58),
 	maruah: start('maruah'),
 	maruahWord: at('maruah', 49.42),
 	adik: at('maruah', 49.64),
@@ -450,11 +448,11 @@ const Maruah: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
-/** Climax grade: darker edges + warm pulse from "Aku nak kau tanam dia" through "jaga". */
+/** Climax grade: darker edges + warm pulse under "Maruah adik-beradik jaga". */
 const ClimaxGrade: React.FC<{frame: number}> = ({frame}) => {
-	const o = interpolate(frame, [T.tanam, T.tanam + 8, T.maruahEnd - 4, T.maruahEnd + 4], [0, 1, 1, 0], clamp);
+	const o = interpolate(frame, [T.maruah - 2, T.maruah + 6, T.maruahEnd - 4, T.maruahEnd + 4], [0, 1, 1, 0], clamp);
 	if (o <= 0) return null;
-	const beat = Math.exp(-(((frame - T.tanam) % 16) / 4)) * 0.25;
+	const beat = Math.exp(-(((frame - T.maruah + 32) % 16) / 4)) * 0.25;
 	return <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 55% at 50% 52%, rgba(0,0,0,0) 45%, rgba(40,0,6,${0.45 + beat}) 100%)`, opacity: o}} />;
 };
 

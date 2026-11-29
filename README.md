@@ -9,7 +9,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
-| `PressureEdit` | `IMG_8247.MOV` + `IMG_8248.MOV`, pre-match talk before playing the army side | 46.9 s + 34.0 s → 39.9 s | preview awaiting approval |
+| `PressureEdit` | `IMG_8247.MOV` + `IMG_8248.MOV`, pre-match talk before playing the army side | 46.9 s + 34.0 s → 38.9 s | preview awaiting approval |
 
 ## Layout
 
@@ -46,7 +46,7 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Music: Mixkit "Epical Drums 02", with a 1–4 kHz pocket carved out for the voice. It sits at 0.10 under speech and 0.28 in gaps. The SFX bus is side-chained to the same speech envelope at −14 dB.
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
 
-## PressureEdit: edit decisions (39.9 s)
+## PressureEdit: edit decisions (38.9 s)
 
 Sources: two iPhone takes of the same huddle (Google Drive), 4K 60 fps HEVC in HLG. `scripts/prepare_pressure.sh` tone-maps them to SDR BT.709 (zscale + hable), conforms them to 1080×1920 @ 30 fps and joins them into one source; take B starts at 46.867 s. Cuts sit on pauses found with Silero VAD and 50 ms loudness, and the whole cut voice track was re-transcribed to confirm that no word is clipped (Whisper large-v3, 3–5 passes per line).
 
@@ -66,14 +66,14 @@ Two motion-graphics engines share the frame. **HyperFrames** (GSAP, `hyperframes
 | 10 | 28.50 | B 61.64–62.66 | Panjat baru kau charge. |
 | 11 | 29.53 | B 66.92–68.97 | Yang ni Iman selalu nak keluar. |
 | 12 | 31.57 | B 72.40–73.65 | Kau macam mana? Boleh main tak ni? |
-| 13 | 32.83 | B 47.31–50.65 | **CLIMAX** Aku nak kau tanam dia. Maruah adik-beradik jaga. (1.1 s pause cut) |
-| 14 | 35.10 | A 43.92–46.61 | Kena ingat. Simple game je. Jangan pressure. → end card |
+| 13 | 32.83 | B 49.38–50.65 | **CLIMAX** Maruah adik-beradik jaga. |
+| 14 | 34.13 | A 43.92–46.61 | Kena ingat. Simple game je. Jangan pressure. → end card |
 
-Not used: "Ok ingat, simple je, jangan main pressure" (the closer repeats it), the first "Diorang tak ada technical tau" (said twice), "Fitness memang korang kalah" and "Okay, jangan pressure" (repeats), "Dia panjat dia baru pergi" (repeat), "Temuk/Tembak, release", "Dia pancat fitness" and "suci-suci stay" (unclear in every ASR pass), and every "Okay / Alright / Kan?".
+Not used: "Ok ingat, simple je, jangan main pressure" (the closer repeats it), the first "Diorang tak ada technical tau" (said twice), "Fitness memang korang kalah" and "Okay, jangan pressure" (repeats), "Dia panjat dia baru pergi" (repeat), "Temuk/Tembak, release", "Dia pancat fitness" and "suci-suci stay" (unclear in every ASR pass), "Aku nak kau tanam dia" (removed on review), and every "Okay / Alright / Kan?".
 
-QA results: 0 of 1196 frames with an overlay on a face or outside the safe area. 114 words with a median of 18.9 dB and a minimum of 10.1 dB over music+SFX. The preview master is at −13.8 LUFS.
+QA results: 0 of 1167 frames with an overlay on a face or outside the safe area. 109 words with a median of 19.0 dB and a minimum of 11.6 dB over music+SFX. The preview master is at −13.8 LUFS.
 
-To confirm: "kena satu point je" (ASR also heard "kalah satu point dia"), "kau" vs "korang" in section 7, "drop", "Iman" (the player's name), "tanam dia", and the end-card tagline "UMPSA Handball · Main simple".
+To confirm: "kena satu point je" (ASR also heard "kalah satu point dia"), "kau" vs "korang" in section 7, "drop", "Iman" (the player's name), and the end-card tagline "UMPSA Handball · Main simple".
 
 ## VivaEdit: edit decisions (21.1 s)
 

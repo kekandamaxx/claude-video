@@ -53,8 +53,7 @@ const CUES: Cue[] = [
 	{sfx: 'whoosh_fast', at: T.keluar, vol: 0.25},
 	{sfx: 'swoosh_wind', at: T.boleh, vol: 0.3},
 	{sfx: 'heartbeat', at: T.boleh + 6, vol: 0.3},
-	// climax: tanam dia -> MARUAH ADIK-BERADIK JAGA
-	{sfx: 'heartbeat', at: T.tanam + 2, vol: 0.5},
+	// climax: MARUAH ADIK-BERADIK JAGA
 	{sfx: 'riser', at: T.maruah, vol: 0.2},
 	{sfx: 'impact_trailer', at: T.maruah, vol: 0.5, dur: 45},
 	{sfx: 'bass_hit', at: T.jaga, vol: 0.45},
@@ -80,7 +79,7 @@ export const pressureEdit: EditConfig = {
 	},
 	captionY: 745,
 	zoomOriginY: 1060,
-	captionKeys: new Set(['FITNESS', 'LAWAN', 'KALAH', 'ASKAR', 'TECHNICAL', 'ADA', 'FRIENDLY', 'MATCH', 'SATU', 'POINT', 'SANTAI', 'SAMA', 'PRESSURE', 'DROP', 'JANGAN', 'AMALKAN', 'DUA', 'TIGA', 'EMPAT', 'BACA', 'CARI', 'PANJAT', 'PERGI', 'CHARGE', 'IMAN', 'KELUAR', 'BOLEH', 'TANAM', 'MARUAH', 'ADIK-BERADIK', 'JAGA', 'INGAT', 'SIMPLE']),
+	captionKeys: new Set(['FITNESS', 'LAWAN', 'KALAH', 'ASKAR', 'TECHNICAL', 'ADA', 'FRIENDLY', 'MATCH', 'SATU', 'POINT', 'SANTAI', 'SAMA', 'PRESSURE', 'DROP', 'JANGAN', 'AMALKAN', 'DUA', 'TIGA', 'EMPAT', 'BACA', 'CARI', 'PANJAT', 'PERGI', 'CHARGE', 'IMAN', 'KELUAR', 'BOLEH', 'MARUAH', 'ADIK-BERADIK', 'JAGA', 'INGAT', 'SIMPLE']),
 	captionAutoFit: true,
 	maxFaceHeight: 320,
 	Graphics,
