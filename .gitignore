@@ -6,3 +6,8 @@ public/
 *.MOV
 # Friendship tribute: personal photos stay out of git (drop them here, then run scripts/prepare_friendship.sh).
 assets/friendship/photos/
+# HyperFrames project deps and test renders
+hyperframes/node_modules/
+hyperframes/test/
+hyperframes/**/*.webm
+hyperframes/**/.hyperframes/

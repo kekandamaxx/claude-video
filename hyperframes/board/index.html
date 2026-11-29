@@ -1,0 +1,120 @@
+<!doctype html>
+<html data-composition-variables='[
+  {"id":"pivot","type":"number","label":"pivots pop","default":0.667},
+  {"id":"flow","type":"number","label":"ball flow","default":1.167},
+  {"id":"sebelah","type":"number","label":"kau sebelah sini","default":2.033},
+  {"id":"empat5","type":"number","label":"dia 45","default":3.8},
+  {"id":"dalam","type":"number","label":"duduk dalam","default":5.3},
+  {"id":"luar","type":"number","label":"berdiri kat luar","default":7.733},
+  {"id":"end","type":"number","label":"board out","default":8.467}
+]'>
+<head>
+<meta charset="utf-8">
+<!-- Tactics board for LatihanEdit: "attack double pivot".
+     Rendered by HyperFrames to a transparent VP9 WebM (880x350); Remotion places it in
+     the top graphics band (y 260-610), above every face. Event times come from the EDL
+     (scripts/latihan_times.py -> times.json), so each move lands on the coach's words:
+     pivot     "double PIVOT"         two pivots pop in
+     flow      "bola flow dulu"       ball swings across the back court
+     sebelah   "kau sebelah sini"     the left back is marked KAU
+     empat5    "sebabnya dia 45"      45-degree wedge from the left back
+     dalam     "kau duduk dalam"      pivots drift inside the 6 m: DALAM (red cross)
+     luar      "berdiri kat luar"     pivots step out, defenders follow, middle opens -->
+<style>
+  html, body { margin: 0; background: transparent; }
+  #root { width: 880px; height: 350px; position: relative; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; }
+  #panel { position: absolute; inset: 0; border-radius: 28px; background: rgba(10,22,51,0.86); box-shadow: inset 0 0 0 4px rgba(255,199,44,0.85); opacity: 0; }
+  svg { position: absolute; left: 0; top: 0; }
+  .line { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 4; }
+  .dash { fill: none; stroke: rgba(255,255,255,0.6); stroke-width: 4; stroke-dasharray: 14 12; }
+  .tag { position: absolute; padding: 6px 14px; border-radius: 999px; font-weight: 900; font-size: 22px; letter-spacing: 2px; color: #0A1633; background: #FFC72C; opacity: 0; white-space: nowrap; }
+  #title { position: absolute; left: 26px; top: 18px; font-weight: 900; font-size: 26px; letter-spacing: 3px; color: #fff; opacity: 0; }
+  #title b { color: #FFC72C; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="880" data-height="350" data-duration="8.6" data-fps="30">
+  <div id="panel" class="clip" data-start="0" data-duration="8.6"></div>
+  <div id="title" class="clip" data-start="0" data-duration="8.6">ATTACK · <b>DOUBLE PIVOT</b></div>
+  <svg width="880" height="350" viewBox="0 0 880 350" class="clip" data-start="0" data-duration="8.6">
+    <rect id="goal" x="390" y="56" width="100" height="14" rx="4" fill="#FFC72C" opacity="0"/>
+    <path id="six" class="line" d="M190 64 Q190 206 440 206 Q690 206 690 64"/>
+    <path id="nine" class="dash" d="M110 64 Q110 286 440 286 Q770 286 770 64"/>
+    <!-- 45-degree wedge from the left back towards goal -->
+    <path id="wedge" d="M230 296 L330 196 A141 141 0 0 0 230 155 Z" fill="rgba(255,199,44,0.28)" stroke="#FFC72C" stroke-width="3" opacity="0"/>
+    <g id="def" opacity="0">
+      <circle id="d1" cx="300" cy="186" r="15" fill="none" stroke="#FF2D3D" stroke-width="6"/>
+      <circle id="d2" cx="395" cy="204" r="15" fill="none" stroke="#FF2D3D" stroke-width="6"/>
+      <circle id="d3" cx="485" cy="204" r="15" fill="none" stroke="#FF2D3D" stroke-width="6"/>
+      <circle id="d4" cx="580" cy="186" r="15" fill="none" stroke="#FF2D3D" stroke-width="6"/>
+    </g>
+    <circle id="lbRing" cx="230" cy="296" r="30" fill="none" stroke="#2BE38B" stroke-width="5" opacity="0"/>
+    <circle id="lb" cx="230" cy="296" r="18" fill="#fff" opacity="0"/>
+    <circle id="cb" cx="440" cy="318" r="18" fill="#fff" opacity="0"/>
+    <circle id="rb" cx="650" cy="296" r="18" fill="#fff" opacity="0"/>
+    <circle id="p1" cx="370" cy="232" r="20" fill="#FFC72C" stroke="#0A1633" stroke-width="5" opacity="0"/>
+    <circle id="p2" cx="510" cy="232" r="20" fill="#FFC72C" stroke="#0A1633" stroke-width="5" opacity="0"/>
+    <circle id="ball" cx="230" cy="296" r="10" fill="#FF8A00" stroke="#fff" stroke-width="3" opacity="0"/>
+    <path id="gap" d="M440 300 L440 140" fill="none" stroke="#2BE38B" stroke-width="8" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160"/>
+    <path id="gapHead" d="M424 158 L440 130 L456 158 Z" fill="#2BE38B" opacity="0"/>
+  </svg>
+  <div id="t1" class="tag clip" data-start="0" data-duration="8.6" style="left:300px;top:262px">PIVOT 1</div>
+  <div id="t2" class="tag clip" data-start="0" data-duration="8.6" style="left:478px;top:262px">PIVOT 2</div>
+  <div id="tKau" class="tag clip" data-start="0" data-duration="8.6" style="left:150px;top:250px;background:#2BE38B">KAU</div>
+  <div id="t45" class="tag clip" data-start="0" data-duration="8.6" style="left:250px;top:120px;font-size:26px">45°</div>
+  <div id="tDalam" class="tag clip" data-start="0" data-duration="8.6" style="right:22px;top:18px;background:#FF2D3D;color:#fff">✕ DUDUK DALAM</div>
+  <div id="tLuar" class="tag clip" data-start="0" data-duration="8.6" style="right:22px;top:18px;background:#2BE38B">✓ BERDIRI LUAR</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  const V = window.__hyperframes.getVariables();
+  const tl = gsap.timeline({ paused: true });
+  const six = document.getElementById('six').getTotalLength();
+  gsap.set('#six', { strokeDasharray: six, strokeDashoffset: six });
+  gsap.set('#nine', { opacity: 0 });
+  gsap.set('#panel', { scale: 0.9, transformOrigin: '50% 50%' });
+  const pop = { ease: 'back.out(2.6)', duration: 0.3 };
+  // board in (on "double")
+  tl.to('#panel', { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.8)' }, 0)
+    .to('#title', { opacity: 1, duration: 0.25 }, 0.1)
+    .to('#six', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 0.15)
+    .to(['#nine', '#goal', '#def'], { opacity: 1, duration: 0.3 }, 0.3)
+    .to(['#lb', '#cb', '#rb'], { opacity: 1, duration: 0.15, stagger: 0.06 }, 0.4)
+  // "PIVOT": two pivots
+    .fromTo(['#p1', '#p2'], { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, stagger: 0.1, transformOrigin: '50% 50%', ...pop }, V.pivot - 0.05)
+    .fromTo(['#t1', '#t2'], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.1 }, V.pivot + 0.1)
+  // "bola flow dulu": RB -> CB -> LB (ends on the left back)
+    .set('#ball', { attr: { cx: 650, cy: 296 } }, V.flow - 0.1)
+    .to('#ball', { opacity: 1, duration: 0.08 }, V.flow - 0.1)
+    .to('#ball', { attr: { cx: 440, cy: 318 }, duration: 0.32, ease: 'power1.inOut' }, V.flow)
+    .to('#ball', { attr: { cx: 230, cy: 296 }, duration: 0.32, ease: 'power1.inOut' }, V.flow + 0.4)
+    .to(['#t1', '#t2'], { opacity: 0, duration: 0.2 }, V.sebelah - 0.2)
+  // "kau sebelah sini": the left back
+    .fromTo('#lbRing', { opacity: 0, scale: 1.8, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, transformOrigin: '50% 50%', ...pop }, V.sebelah)
+    .fromTo('#tKau', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, V.sebelah + 0.05)
+  // "dia 45"
+    .fromTo('#wedge', { opacity: 0, scale: 0.2, transformOrigin: '0% 100%' }, { opacity: 1, scale: 1, transformOrigin: '0% 100%', duration: 0.35, ease: 'back.out(1.6)' }, V.empat5 - 0.1)
+    .fromTo('#t45', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, V.empat5)
+  // "duduk dalam": pivots drift inside the 6 m -> wrong
+    .to(['#wedge', '#t45', '#tKau'], { opacity: 0, duration: 0.25 }, V.dalam - 0.4)
+    .to('#p1', { attr: { cx: 405, cy: 178 }, duration: 0.45, ease: 'power2.inOut' }, V.dalam - 0.2)
+    .to('#p2', { attr: { cx: 475, cy: 178 }, duration: 0.45, ease: 'power2.inOut' }, V.dalam - 0.2)
+    .fromTo('#tDalam', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, V.dalam + 0.1)
+  // "berdiri kat luar": out to the 9 m side, defenders dragged with them, middle opens
+    .to('#tDalam', { opacity: 0, duration: 0.15 }, V.luar - 0.35)
+    .to('#p1', { attr: { cx: 285, cy: 240 }, duration: 0.4, ease: 'power2.inOut' }, V.luar - 0.3)
+    .to('#p2', { attr: { cx: 595, cy: 240 }, duration: 0.4, ease: 'power2.inOut' }, V.luar - 0.3)
+    .to('#d2', { attr: { cx: 322, cy: 214 }, duration: 0.42, ease: 'power2.inOut' }, V.luar - 0.2)
+    .to('#d3', { attr: { cx: 558, cy: 214 }, duration: 0.42, ease: 'power2.inOut' }, V.luar - 0.2)
+    .fromTo('#tLuar', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, V.luar)
+    .set('#ball', { attr: { cx: 440, cy: 318 } }, V.luar - 0.3)
+    .to('#gap', { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, V.luar + 0.05)
+    .to('#gapHead', { opacity: 1, duration: 0.08 }, V.luar + 0.3)
+    .to('#ball', { attr: { cx: 440, cy: 120 }, duration: 0.3, ease: 'power2.in' }, V.luar + 0.1)
+    .to('#goal', { fill: '#2BE38B', duration: 0.1 }, V.luar + 0.35)
+  // out at the end of the line
+    .to('#root', { opacity: 0, duration: 0.2 }, V.end - 0.12);
+  window.__timelines = { root: tl };
+</script>
+</body>
+</html>

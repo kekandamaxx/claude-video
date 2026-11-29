@@ -3,6 +3,7 @@
 # Usage: scripts/prepare_media.sh <edit-id> /path/to/source.MOV
 #   timeout   -> IMG_7678.MOV (Google Drive > Video)
 #   semifinal -> IMG_7546.MOV (Google Drive > Video)
+#   latihan   -> IMG_4790.mp4 (Google Drive > Video)
 # Per-edit files go to public/<edit-id>/, shared music + SFX to public/shared/
 # (Mixkit free license; downloaded here, not committed).
 set -euo pipefail
@@ -13,7 +14,7 @@ PUB="$ROOT/public/$EDIT"; SHARED="$ROOT/public/shared"; TMP="$(mktemp -d)"
 mkdir -p "$PUB/video" "$PUB/audio" "$SHARED/music" "$SHARED/sfx"
 
 # 1. Upright 1080x1920 30 fps master + 540x960 proxy for fast previews.
-ffmpeg -v error -y -i "$SRC" -map 0:v:0 -an -vf "fps=30,scale=1080:1920" \
+ffmpeg -v error -y -i "$SRC" -map 0:v:0 -an -vf "fps=30,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5" \
   -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -movflags +faststart "$PUB/video/master.mp4"
 ffmpeg -v error -y -i "$PUB/video/master.mp4" -vf scale=540:960 -c:v libx264 -preset veryfast \
   -crf 23 -g 15 -pix_fmt yuv420p "$PUB/video/proxy.mp4"

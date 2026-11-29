@@ -8,6 +8,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `SemifinalEdit` | `IMG_7546.MOV`, pep talk before the semifinal | 89.3 s → 45.7 s | final delivered, all corrections confirmed |
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
+| `LatihanEdit` | `IMG_4790.mp4`, training: attack double pivot | 143.4 s → 45.0 s | preview awaiting approval |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
 
 ## Layout
@@ -44,6 +45,45 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Voice chain: high-pass at 90 Hz, gentle FFT denoise, −2 dB at 250 Hz, +3 dB at 3.4 kHz, 3:1 compression, normalised to −14 LUFS.
 - Music: Mixkit "Epical Drums 02", with a 1–4 kHz pocket carved out for the voice. It sits at 0.10 under speech and 0.28 in gaps. The SFX bus is side-chained to the same speech envelope at −14 dB.
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
+
+## LatihanEdit: edit decisions (45.0 s)
+
+Source: `IMG_4790.mp4` (Google Drive > Video, 720×1280, upscaled with lanczos + light unsharp). Two Whisper large-v3 passes (plain, then with a handball vocabulary prompt) agree on every kept line. Every cut is trimmed to the measured voice onset (Whisper starts phrase-initial words up to 0.5 s early); those words are re-timed with `merge`.
+
+The tactics board is built with **HyperFrames** (`hyperframes/board/index.html`, GSAP) and rendered to a transparent VP9 WebM. Its moves are timed from the EDL, so they land on the coach's words:
+
+```bash
+python3 scripts/latihan_times.py > hyperframes/board/times.json
+cd hyperframes && npm install && npx hyperframes render board --variables-file board/times.json -o ../public/latihan/board.webm --format webm
+```
+
+| # | Source time | Speech |
+|---|---|---|
+| 1 | 53.02–55.14 | **HOOK** Kau jangan belakang sini tau. |
+| 2 | 56.30–57.94 | Kau kena berdiri di sini. Sebab kita tarik keluar. (0.7 s pause cut) |
+| 3 | 22.58–26.40 | Yang ni, korang-korang tengok, eh. Ni, kita main attack double pivot. (board in) |
+| 4 | 33.98–34.82 | Bola flow dulu. |
+| 5 | 40.20–41.22 | Kau sebelah sini. |
+| 6 | 41.84–43.26 | Sebabnya dia 45. |
+| 7 | 44.14–47.74 | Memang kau masuk, kau duduk dalam, cerita dia. Tapi kau kena berdiri kat luar ni. |
+| 8 | 65.68–67.10 | Flow, flow, flow. Tengok dulu, tengok dulu. |
+| 9 | 71.20–76.60 | drill running (natural sound) |
+| 10 | 81.95–82.60 | Lagi, lagi, lagi. |
+| 11 | 86.80–90.62 | drill + Bagi habis lah. |
+| 12 | 97.14–98.74 | Bila dah switch, pastikan switch. |
+| 13 | 99.40–102.86 | Kau akan pasang bola pada dia. Kau jump. Okay, bola tu ke sana dulu. |
+| 14 | 104.32–105.30 | Bila kau dah switch? / Okay, saya switch. |
+| 15 | 109.30–110.70 | Switch. Switch. Switch. |
+| 16 | 112.96–116.00 | the switch run (natural sound) |
+| 17 | 121.06–121.68 | Ini kau lari sini. |
+| 18 | 122.56–123.50 | **CLIMAX** Kau buka highway untuk dia. Tahan. |
+| 19 | 124.66–128.40 | Silakan. (play runs into the end card) |
+
+Not used: positioning chatter (0–21 s), "Aku kaki kan juga" (unclear), the first "Kau sebelah sini" (repeat), "Tak nak salah" (passes disagree), "Kau takkan pancing / jalan nak dia bola jump" (low confidence), the second "bola flow dulu" (repeat), "5-45" (unclear), the first "Kau lari sini" (repeat), the closing number roll call.
+
+QA results: 0 of 1351 frames with an overlay on a face or outside the safe area. 93 words, minimum 8.3 dB above music+SFX. Preview master −14.0 LUFS, −1.0 dBTP.
+
+To confirm: "dia 45" (shown as 45° on the board), "cerita dia" (second pass heard "mahal cerita dia"), "highway untuk dia" (second pass: "highway tu dia").
 
 ## VivaEdit: edit decisions (21.1 s)
 
