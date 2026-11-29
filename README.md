@@ -9,7 +9,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
-| `PressureEdit` | `IMG_8247.MOV` + `IMG_8248.MOV`, pre-match talk before playing the army side | 46.9 s + 34.0 s → 38.9 s | preview awaiting approval |
+| `PressureEdit` | `IMG_8247.MOV` + `IMG_8248.MOV`, pre-match talk before playing the army side | 46.9 s + 34.0 s → 38.9 s | final delivered, preview approved |
 
 ## Layout
 
@@ -73,7 +73,7 @@ Not used: "Ok ingat, simple je, jangan main pressure" (the closer repeats it), t
 
 QA results: 0 of 1167 frames with an overlay on a face or outside the safe area. 109 words with a median of 19.0 dB and a minimum of 11.6 dB over music+SFX. The preview master is at −13.8 LUFS.
 
-To confirm: "kena satu point je" (ASR also heard "kalah satu point dia"), "kau" vs "korang" in section 7, "drop", "Iman" (the player's name), and the end-card tagline "UMPSA Handball · Main simple".
+Approved as shown in the preview: "kena satu point je" (ASR also heard "kalah satu point dia"), "kau" vs "korang" in section 7, "drop", "Iman" (the player's name), and the end-card tagline "UMPSA Handball · Main simple".
 
 ## VivaEdit: edit decisions (21.1 s)
 
