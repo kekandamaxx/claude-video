@@ -65,20 +65,22 @@ Two pieces are built in HyperFrames (`hyperframes/huddle/`, GSAP, rendered to tr
 | 5 | 16.95-18.27, 19.01-20.35 | Mereka tak ada pun. Ipan tadi, boleh hantar direct pergi. |
 | 6 | 22.29-24.00, 24.90-25.52 | Boleh. Sebabnya banyak tarik sini… kau boleh hantar terus. (tactic board) |
 | 7 | 27.17-28.69 | Idea main cross tu cantik ni. (second take; tactic board) |
-| 8 | 29.74-32.81 | Nabi tu memang takde side lah. So kita guna Nabi untuk benda tu je. (+3 dB clip gain) |
+| 8 | 29.74-32.81 | Nabil tu memang takde side lah. So kita guna Nabil untuk benda tu je. (+3 dB clip gain) |
 | 9 | 34.61-35.86 | Buat kempa pun boleh. |
-| 10 | 36.47-39.90 | Tadi tu boleh buat tu. Cuma Nabi hantar dia, timing pass. |
-| 11 | 40.99-43.38 | Bipi tu pun ready dah. Aku tengok dia nak terbang tadi. |
+| 10 | 36.47-39.90 | Tadi tu boleh buat tu. Cuma Nabil hantar dia, timing pass. |
+| 11 | 40.99-43.38 | BP tu pun ready dah. Aku tengok dia nak terbang tadi. |
 | 12 | 43.44-44.27, 44.64-46.24 | Tapi bola… tu tak pergi. Boleh je. |
 | 13 | 49.20-50.95 | Cuma jangan fancy sangat. (the hook pays off in context) |
 | 14 | 51.44-53.42 | Bola keeper tu, sebab bola laju. |
 | 15 | 62.80-67.30 | outro picture, end card |
 
-Not used: "Dia" (0.00), "Okay" (7.18), "Tak ada syukur. Lepas-lepas" (unclear), "Okay?", "Dipin ni bola tu" (unclear), the first takes "Dia main tarik sini" and "Idea main cross itu boleh", "Ada contoh Nabi", "Tak guna" (0.00 confidence), "Boleh, boleh, boleh", "Bola keeper ni" ×2, and every pause over 0.25 s. 45 s would need some of these back; the cut stops at 42.6 s instead.
+Not used: "Dia" (0.00), "Okay" (7.18), "Tak ada syukur. Lepas-lepas" (unclear), "Okay?", "Dipin ni bola tu" (unclear), the first takes "Dia main tarik sini" and "Idea main cross itu boleh", "Ada contoh Nabil", "Tak guna" (0.00 confidence), "Boleh, boleh, boleh", "Bola keeper ni" ×2, and every pause over 0.25 s. 45 s would need some of these back; the cut stops at 42.6 s instead.
 
 QA results: 0 of 1278 frames with an overlay on a face or outside the safe area (lowest overlay pixel y 800; real faces start at y 844). 127 words with a median of 20.4 dB and a minimum of 8.8 dB over music + SFX. The preview master is at -14 LUFS.
 
-To confirm: the names "Ipan" (ASR "Dipan"), "Nabi" and "Bipi" (ASR "Bipi"/"BP"), "berdentum-dentum" (ASR "berdentur-dentur"), "takde side" (could be "saiz"), "timing pass" (ASR "timing pasang"), "tak pergi" (one pass heard "tak payah"), "kempa", and the end-card line "UMPSA Handball · Post-game talk".
+Confirmed by the coach: the player names Ipan (ASR "Dipan"), Nabil (ASR "Nabi") and BP (ASR "Bipi").
+
+To confirm: "berdentum-dentum" (ASR "berdentur-dentur"), "takde side" (could be "saiz"), "timing pass" (ASR "timing pasang"), "tak pergi" (one pass heard "tak payah"), "kempa", and the end-card line "UMPSA Handball · Post-game talk".
 
 ## VivaEdit: edit decisions (21.1 s)
 

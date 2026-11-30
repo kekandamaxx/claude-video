@@ -299,7 +299,7 @@ const Board: React.FC = () => (
 	</Sequence>
 );
 
-// ---------------------------------------------------------------- 11. NABI: untuk benda tu je
+// ---------------------------------------------------------------- 11. NABIL: untuk benda tu je
 const Nabi: React.FC<{frame: number}> = ({frame}) => {
 	if (frame < T.nabi || frame >= T.nabiEnd) return null;
 	const v = window01(frame, T.nabi, T.nabiEnd, 4);
@@ -312,11 +312,11 @@ const Nabi: React.FC<{frame: number}> = ({frame}) => {
 				<div style={{position: 'relative', overflow: 'hidden', width: 230, height: 290, borderRadius: 22, background: `linear-gradient(160deg, ${C.red}, #9E0F1D)`, border: `7px solid ${C.gold}`, boxShadow: '0 14px 30px rgba(0,0,0,0.45)', transform: `perspective(800px) rotateY(${(1 - c) * 90}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
 					<div style={{position: 'absolute', top: 0, bottom: 0, left: sheen, width: 60, background: 'rgba(255,255,255,0.25)', transform: 'skewX(-20deg)'}} />
 					<div style={{fontFamily: FONT_UI, fontWeight: 900, fontSize: 20, letterSpacing: 4, color: C.gold}}>PLAYER</div>
-					<Display size={92}>Nabi</Display>
+					<Display size={84}>Nabil</Display>
 					<Ball size={70} rotate={frame * 3} />
 				</div>
 				<div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14}}>
-					<Pill bg={C.navySoft} style={{transform: `scale(${pop(frame, T.nabi + 4, 12)})`}}>Kita guna Nabi</Pill>
+					<Pill bg={C.navySoft} style={{transform: `scale(${pop(frame, T.nabi + 4, 12)})`}}>Kita guna Nabil</Pill>
 					<Display size={88} color={C.gold} style={{transform: `scale(${g})`, transformOrigin: '0% 50%', opacity: Math.min(1, g * 2), whiteSpace: 'nowrap'}}>Untuk benda</Display>
 					<Display size={88} color={C.gold} style={{transform: `scale(${g})`, transformOrigin: '0% 50%', opacity: Math.min(1, g * 2), whiteSpace: 'nowrap'}}>tu je</Display>
 				</div>
@@ -375,7 +375,7 @@ const Timing: React.FC<{frame: number}> = ({frame}) => {
 				</div>
 				<div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10}}>
 					<Pill bg={C.navySoft} style={{transform: `scale(${pop(frame, T.timing, 12)})`}}>Tadi tu boleh buat</Pill>
-					<Display size={70} style={{opacity: frame >= T.cuma - 2 ? 1 : 0, whiteSpace: 'nowrap'}}>Nabi hantar</Display>
+					<Display size={70} style={{opacity: frame >= T.cuma - 2 ? 1 : 0, whiteSpace: 'nowrap'}}>Nabil hantar</Display>
 					<Display size={112} color={C.gold} style={{transform: `scale(${t})`, transformOrigin: '0% 50%', opacity: Math.min(1, t * 2), whiteSpace: 'nowrap'}}>Timing</Display>
 				</div>
 			</div>
@@ -394,7 +394,7 @@ const Terbang: React.FC<{frame: number}> = ({frame}) => {
 		<TopZone>
 			<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, opacity: v}}>
 				<div style={{display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${pop(frame, T.terbang, 12)})`}}>
-					<Pill bg={C.gold} color={C.navy} style={{fontSize: 34}}>#Bipi</Pill>
+					<Pill bg={C.gold} color={C.navy} style={{fontSize: 34}}>#BP</Pill>
 					<div style={{display: 'flex', alignItems: 'center', gap: 10, opacity: r > 0 ? 1 : 0, transform: `scale(${r})`}}>
 						<Check size={60} progress={r} />
 						<Display size={64}>Ready</Display>

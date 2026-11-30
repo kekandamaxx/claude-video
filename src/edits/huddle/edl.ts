@@ -6,7 +6,7 @@
 // "Tak ada syukur. Lepas-lepas" (10.9-12.3, unclear), "Okay?" (16.2), "Dipin ni bola
 // tu" (20.7-21.6, unclear), the first take "Dia main tarik sini" (24.1-24.9, repeats
 // "banyak tarik sini"), "Idea main cross itu boleh" (26.1-27.2, first take of the
-// crossing line), "Ada contoh Nabi" (28.8-29.6), "Tak guna" (34.0-34.6, 0.00 conf.),
+// crossing line), "Ada contoh Nabil" (28.8-29.6), "Tak guna" (34.0-34.6, 0.00 conf.),
 // "Boleh, boleh, boleh" (46.0-47.4), "Bola keeper ni" x2 (53.7-56.1, repeats) and
 // every pause over 0.25 s.
 //
@@ -29,10 +29,10 @@ const DEFS: SegmentDef[] = [
 	{id: 'tarik', srcStart: 22.29, srcEnd: 24.0, zoomFrom: 1.0, zoomTo: 1.04, captionY: CAP_Y, zoomOriginY: Z, note: '"Boleh. Sebabnya banyak tarik sini."'},
 	{id: 'terus', srcStart: 24.9, srcEnd: 25.52, zoomFrom: 1.05, zoomTo: 1.07, captionY: CAP_Y, zoomOriginY: Z, note: '"...kau boleh hantar terus."'},
 	{id: 'cross', srcStart: 27.17, srcEnd: 28.69, zoomFrom: 1.08, zoomTo: 1.11, captionY: CAP_Y, zoomOriginY: Z, note: '"Idea main cross tu cantik ni." (second, clearer take)'},
-	{id: 'nabi', srcStart: 29.74, srcEnd: 32.81, zoomFrom: 1.0, zoomTo: 1.05, captionY: CAP_Y, zoomOriginY: Z, note: '"Nabi tu memang takde side lah. So kita guna Nabi untuk benda tu je."'},
+	{id: 'nabi', srcStart: 29.74, srcEnd: 32.81, zoomFrom: 1.0, zoomTo: 1.05, captionY: CAP_Y, zoomOriginY: Z, note: '"Nabil tu memang takde side lah. So kita guna Nabil untuk benda tu je."'},
 	{id: 'kempa', srcStart: 34.61, srcEnd: 35.86, zoomFrom: 1.07, zoomTo: 1.1, captionY: CAP_Y, zoomOriginY: Z, note: '"Buat kempa pun boleh."'},
-	{id: 'timing', srcStart: 36.47, srcEnd: 39.9, zoomFrom: 1.0, zoomTo: 1.05, captionY: CAP_Y, zoomOriginY: Z, note: '"Tadi tu boleh buat tu. Cuma Nabi hantar dia, timing pass."'},
-	{id: 'terbang', srcStart: 40.99, srcEnd: 43.38, zoomFrom: 1.04, zoomTo: 1.08, captionY: CAP_Y, zoomOriginY: Z, note: '"Bipi tu pun ready dah. Aku tengok dia nak terbang tadi."'},
+	{id: 'timing', srcStart: 36.47, srcEnd: 39.9, zoomFrom: 1.0, zoomTo: 1.05, captionY: CAP_Y, zoomOriginY: Z, note: '"Tadi tu boleh buat tu. Cuma Nabil hantar dia, timing pass."'},
+	{id: 'terbang', srcStart: 40.99, srcEnd: 43.38, zoomFrom: 1.04, zoomTo: 1.08, captionY: CAP_Y, zoomOriginY: Z, note: '"BP tu pun ready dah. Aku tengok dia nak terbang tadi."'},
 	{id: 'tapi', srcStart: 43.44, srcEnd: 44.27, zoomFrom: 1.08, zoomTo: 1.1, captionY: CAP_Y, zoomOriginY: Z, note: '"Tapi bola..."'},
 	{id: 'takpergi', srcStart: 44.64, srcEnd: 46.24, zoomFrom: 1.1, zoomTo: 1.12, captionY: CAP_Y, zoomOriginY: Z, note: '"...tu tak pergi. Boleh je." (0.37 s pause cut)'},
 	{id: 'fancy', srcStart: 49.2, srcEnd: 50.95, zoomFrom: 1.0, zoomTo: 1.06, captionY: CAP_Y, zoomOriginY: Z, note: '"Cuma jangan fancy sangat." (in context; the hook pays off here)'},
@@ -46,7 +46,10 @@ export const EDL = createEdl({
 	outroFrames: 24,
 	maxChunkWords: 4,
 	fix: {
-		'Dipan': 'Ipan', // ASR "Dipan"/"Ipan": a player's name (to confirm)
+		// Player names, confirmed by the coach: Ipan (ASR "Dipan"), Nabil (ASR "Nabi"), BP (ASR "Bipi").
+		'Dipan': 'Ipan',
+		'Nabi': 'Nabil',
+		'Bipi': 'BP',
 		'itu': 'tu',
 		'So,': 'So', // keep "So main ni" as one caption
 		'pasang.': 'pass.', // ASR "pasang" (0.5 conf.): "timing pass" (to confirm)

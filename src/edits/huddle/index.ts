@@ -43,7 +43,7 @@ const CUES: Cue[] = [
 	{sfx: 'whoosh_fast', at: T.hantar + 4, vol: 0.35},
 	{sfx: 'swoosh_wind', at: T.crossWord - 4, vol: 0.3},
 	{sfx: 'impact_fast', at: T.cantik + 2, vol: 0.4},
-	// Nabi
+	// Nabil
 	{sfx: 'swoosh_wind', at: T.nabi - 2, vol: 0.35},
 	{sfx: 'pop_hard', at: T.guna - 1, vol: 0.35},
 	// Kempa
@@ -92,12 +92,12 @@ export const huddleEdit: EditConfig = {
 	},
 	captionY: CAP_Y,
 	zoomOriginY: 900,
-	captionKeys: new Set(['FANCY', 'BERDENTUM-DENTUM', 'PLACING', 'LETAK', 'ATAS', 'PENALTI', 'EASY', 'FLY', 'DIRECT', 'TARIK', 'TERUS', 'CROSS', 'CANTIK', 'NABI', 'KEMPA', 'TIMING', 'READY', 'TERBANG', 'LAJU', 'KEEPER']),
+	captionKeys: new Set(['FANCY', 'BERDENTUM-DENTUM', 'PLACING', 'LETAK', 'ATAS', 'PENALTI', 'EASY', 'FLY', 'DIRECT', 'TARIK', 'TERUS', 'CROSS', 'CANTIK', 'NABIL', 'KEMPA', 'TIMING', 'READY', 'TERBANG', 'LAJU', 'KEEPER']),
 	captionAutoFit: true,
 	Graphics,
 	shakeHits: SHAKE_HITS,
 	cues: CUES,
-	// The Nabi take (29.7-32.8 s) was spoken quieter: +3 dB clip gain.
+	// The Nabil take (29.7-32.8 s) was spoken quieter: +3 dB clip gain.
 	voiceGain: (f) => (f >= EDL.seg('nabi').outFrom && f < EDL.segEnd('nabi') ? 1.41 : 1),
 	musicUnderSpeech: 0.075, // gym crowd noise already sits under the voice: 2.5 dB under the default
 	musicInGaps: 0.28,
