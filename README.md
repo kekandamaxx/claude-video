@@ -9,7 +9,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
-| `HuddleEdit` | `IMG_7736.MOV`, post-game huddle: placing, passing, crossing | 71.3 s → 42.6 s | preview awaiting approval |
+| `HuddleEdit` | `IMG_7736.MOV`, post-game huddle: placing, passing, crossing | 71.3 s → 42.6 s | final delivered |
 
 ## Layout
 
@@ -20,7 +20,8 @@ src/components/           shared template: graded video, cut flash, captions, au
 src/edits/<id>/           per video: edl.ts (cuts), Graphics.tsx, index.ts (SFX cues, levels),
                           transcript.json (Whisper large-v3 words), faces.json (YuNet, 5 fps)
 scripts/prepare_media.sh  <id> <source.MOV> → public/<id>/ (master, proxy, voice); public/shared/ (music, SFX)
-scripts/render.sh         <Comp> preview|final → out/<Comp>/, loudness-mastered to −14 LUFS / −1 dBTP
+scripts/render.sh         <Comp> preview|final → out/<Comp>/, loudness-mastered to −14 LUFS / −1 dBTP;
+                          final also writes <Comp>_final.mp4 (broadcast-range BT.709 upload copy)
 scripts/faces.py          YuNet face boxes at 5 fps -> src/edits/<id>/faces.json
 scripts/render_hyperframes.sh <id>  HyperFrames (HTML + GSAP) pieces in hyperframes/<id>/ -> transparent WebM in public/<id>/hf/
 scripts/overlap_qa.py     every frame: overlays vs face boxes, and overlays vs the safe area
@@ -49,6 +50,8 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
 
 ## HuddleEdit: edit decisions (42.6 s)
+
+Final rendered at the user's request: `out/HuddleEdit/HuddleEdit_final.mp4` (1080×1920, 30 fps, BT.709 broadcast range, −14.0 LUFS, 42.7 s). The items under "To confirm" below were not confirmed before that render, so their on-screen text is still as the ASR heard it.
 
 Source: `IMG_7736.MOV` (Google Drive > Video), 4K portrait, 71.3 s. Speech ends at 56.1 s; 57-71 s is the huddle breaking up and only supplies the outro picture. Three Whisper large-v3 passes (raw audio, raw audio with VAD and a handball prompt, cleaned voice track) plus a focused pass on 21.8-33.2 s. `transcript.json` holds the best raw pass per region; corrections live in `edl.ts`.
 
