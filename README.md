@@ -65,9 +65,9 @@ scripts/stems.sh TrioEdit && node out/.qa/trio_words.js > out/.qa/trio_words.jso
 | 2 | 6011 | 2.95–4.65 | Satu gol je, 5 minit lagi. (HyperFrames clock) |
 | 3 | 6011 | 5.95–7.85 | Piston mana piston? (HyperFrames tactic board, 3–4) |
 | 4 | 6011 | 8.30–12.05 | In, out, in, out, in, out. Itu tarik dia. |
-| 5 | 6011 | 23.20–26.36 | Sebab tu bila piston tu, tepuk, release, tepuk, release. (2 of 4) |
+| 5 | 6011 | 23.20–26.36 | Sebab tu bila piston tu, tebuk, release, tebuk, release. (2 of 4) |
 | 6 | 6011 | 28.05–29.45, 30.05–30.95 | Dia buatkan keluar dan … betul-betul masuk. (0.6 s pause cut) |
-| 7 | 6011 | 32.10–36.30 | Tak keluar ni, tepuk. Tak keluar. Masuk. Itu cara dia. |
+| 7 | 6011 | 32.10–36.30 | Tak keluar ni, tebuk. Tak keluar. Masuk. Itu cara dia. |
 | 8 | 6013 | 0.70–2.40 | Cari satu, cari satu! (sideline, live game) |
 | 9 | 6017 | 9.05–14.10 | Macam budak lelaki semalam main, kan. Attack ×3. Shooting ×3. Semua tak gol. |
 | 10 | 6017 | 14.10–15.55, 19.80–23.62 | Kalau kau perasan masa lawan, … letak bawah. Takde shooting pun. Bola slow je, tapi bola tu pergi. |
@@ -75,9 +75,11 @@ scripts/stems.sh TrioEdit && node out/.qa/trio_words.js > out/.qa/trio_words.jso
 | 12 | 6017 | 27.18–32.28 | Tapi bila penalti ni, kau bagi dia bergerak dulu. **CLIMAX** Jangan terlepas. (punch-in, continuous dialogue) |
 | 13 | 6011 | 46.30–49.00 | Hands in, shout; no captions; HyperFrames end card |
 
-Not used: the lead-ins ("Guys, ni orang akan buat apa? No, no", "Kau settle keeper / mindset keeper", "Ok ingat"). Also dropped: "Bola ni" (unclear) and "Piston ni lah untuk menarik gol tu keluar", which repeats "itu tarik dia". The 3rd and 4th "tepuk, release" go too, along with "Dia pasti dengan kecik" ×2, "Laya tak masuk", "Lepas-lepas…" (unclear), "ke bola tu, lantar" plus a 1.3 s pause, and "Look like". From 6013 only "Cari satu" stays: the rest is game noise, and "Terima kasih kerana menonton" there is a Whisper hallucination. The second "Jangan …" at 33.2 s is out because the passes disagree ("terlepas" / "pressure" / "periksa").
+Not used: the lead-ins ("Guys, ni orang akan buat apa? No, no", "Kau settle keeper / mindset keeper", "Ok ingat"). Also dropped: "Bola ni" (unclear) and "Piston ni lah untuk menarik gol tu keluar", which repeats "itu tarik dia". The 3rd and 4th "tebuk, release" go too, along with "Dia pasti dengan kecik" ×2, "Laya tak masuk", "Lepas-lepas…" (unclear), "ke bola tu, lantar" plus a 1.3 s pause, and "Look like". From 6013 only "Cari satu" stays: the rest is game noise, and "Terima kasih kerana menonton" there is a Whisper hallucination. The second "Jangan …" at 33.2 s is out because the passes disagree ("terlepas" / "pressure" / "periksa").
 
 QA results: 0 of 1322 frames with an overlay on a face or outside the safe area. 108 words with a median of 19.6 dB and a minimum of 8.9 dB; "Sebab tu" gets +3.5 dB of clip gain. The preview master is at −14.0 LUFS.
+
+Corrected by the coach: "tebuk", not "tepuk" (the raw ASR stays in `transcript.json`; `fix` in `edl.ts`).
 
 To confirm:
 - "Satu gol je, 5 minit lagi". Two large-v3 passes with full context agree; medium heard "satu, dua, tiga".

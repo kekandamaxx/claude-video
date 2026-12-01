@@ -25,9 +25,9 @@ export const T = {
 	pistonWord: HF.piston.from + HF.piston.piston,
 	beats: HF.piston.beats.map((x) => HF.piston.from + x),
 	tarik: HF.piston.from + HF.piston.tarik,
-	tepukSeg: start('tepuk'),
-	tepukWords: [24.36, 24.76, 25.16, 25.58].map((t) => at('tepuk', a(t))),
-	tepukEnd: segEnd('tepuk'),
+	tebukSeg: start('tebuk'),
+	tebukWords: [24.36, 24.76, 25.16, 25.58].map((t) => at('tebuk', a(t))),
+	tebukEnd: segEnd('tebuk'),
 	keluar: start('keluar'),
 	keluarWord: at('keluar', a(28.86)),
 	masuk: start('masuk'),
@@ -35,7 +35,7 @@ export const T = {
 	masukEnd: segEnd('masuk'),
 	tk: start('takKeluar'),
 	tk1: at('takKeluar', a(32.14)),
-	tepuk1: at('takKeluar', a(33.26)),
+	tebuk1: at('takKeluar', a(33.26)),
 	tk2: at('takKeluar', a(33.74)),
 	masuk2: at('takKeluar', a(34.54)),
 	cara: at('takKeluar', a(35.3)),
@@ -145,25 +145,25 @@ const HfClip: React.FC<{src: string; from: number; len: number}> = ({src, from, 
 	</Sequence>
 );
 
-// ---------------------------------------------------------------- 4. tepuk / release
-const Tepuk: React.FC<{frame: number}> = ({frame}) => {
-	if (frame < T.tepukSeg || frame >= T.tepukEnd) return null;
-	const v = window01(frame, T.tepukSeg, T.tepukEnd, 3);
-	const words = ['Tepuk', 'Release', 'Tepuk', 'Release'];
+// ---------------------------------------------------------------- 4. tebuk / release
+const Tebuk: React.FC<{frame: number}> = ({frame}) => {
+	if (frame < T.tebukSeg || frame >= T.tebukEnd) return null;
+	const v = window01(frame, T.tebukSeg, T.tebukEnd, 3);
+	const words = ['Tebuk', 'Release', 'Tebuk', 'Release'];
 	let idx = -1;
-	T.tepukWords.forEach((t, i) => {
+	T.tebukWords.forEach((t, i) => {
 		if (frame >= t - 2) idx = i;
 	});
 	return (
 		<Band style={{opacity: v}}>
-			<Pill bg={C.navySoft} style={{fontSize: 34, transform: `scale(${k(frame, T.tepukSeg + 6, 10)})`}}>Bila piston tu…</Pill>
+			<Pill bg={C.navySoft} style={{fontSize: 34, transform: `scale(${k(frame, T.tebukSeg + 6, 10)})`}}>Bila piston tu…</Pill>
 			<div style={{display: 'flex', gap: 18, height: 150, alignItems: 'center'}}>
 				{words.map((w, i) => {
 					if (i > idx) return null;
-					const isTepuk = i % 2 === 0;
+					const isTebuk = i % 2 === 0;
 					const active = i === idx;
 					return (
-						<Block key={i} bg={isTepuk ? C.red : C.gold} color={isTepuk ? C.white : C.navy} size={active ? 78 : 50} scale={k(frame, T.tepukWords[i] - 2, 8)} rotate={isTepuk ? -4 : 4} style={{opacity: active ? 1 : 0.55}}>
+						<Block key={i} bg={isTebuk ? C.red : C.gold} color={isTebuk ? C.white : C.navy} size={active ? 78 : 50} scale={k(frame, T.tebukWords[i] - 2, 8)} rotate={isTebuk ? -4 : 4} style={{opacity: active ? 1 : 0.55}}>
 							{w}
 						</Block>
 					);
@@ -204,7 +204,7 @@ const KeluarMasuk: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
-// ---------------------------------------------------------------- 6. tak keluar? tepuk / masuk. itu cara dia
+// ---------------------------------------------------------------- 6. tak keluar? tebuk / masuk. itu cara dia
 const Rule: React.FC<{frame: number; q: number; ans: number; label: string; bg: string; color: string}> = ({frame, q, ans, label, bg, color}) => (
 	<div style={{display: 'flex', alignItems: 'center', gap: 16, height: 116}}>
 		<div style={{transform: `scale(${k(frame, q - 2, 10)})`}}>
@@ -232,7 +232,7 @@ const TakKeluar: React.FC<{frame: number}> = ({frame}) => {
 	}
 	return (
 		<Band style={{opacity: out, gap: 22}}>
-			<Rule frame={frame} q={T.tk1} ans={T.tepuk1} label="Tepuk" bg={C.red} color={C.white} />
+			<Rule frame={frame} q={T.tk1} ans={T.tebuk1} label="Tebuk" bg={C.red} color={C.white} />
 			{frame >= T.tk2 - 2 ? <Rule frame={frame} q={T.tk2} ans={T.masuk2} label="Masuk!" bg={C.green} color={C.navy} /> : <div style={{height: 116}} />}
 		</Band>
 	);
@@ -427,7 +427,7 @@ export const Graphics: React.FC = () => {
 			<Hook frame={frame} />
 			<HfClip src="clock.webm" from={HF.clock.from} len={HF.clock.len} />
 			<HfClip src="piston.webm" from={HF.piston.from} len={HF.piston.len} />
-			<Tepuk frame={frame} />
+			<Tebuk frame={frame} />
 			<KeluarMasuk frame={frame} />
 			<TakKeluar frame={frame} />
 			<Cari frame={frame} />

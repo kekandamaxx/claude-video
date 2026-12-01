@@ -23,14 +23,14 @@ const CUES: Cue[] = [
 	{sfx: 'pop_light', at: T.pistonWord, vol: 0.3},
 	...T.beats.map((f, i) => ({sfx: i % 2 ? 'tick' : 'pop_light', at: f, vol: 0.28})),
 	{sfx: 'whoosh_hit', at: T.tarik, vol: 0.2, dur: 104},
-	// tepuk / release
-	...T.tepukWords.map((f, i) => ({sfx: i % 2 ? 'swoosh_accent' : 'pop_hard', at: f - 1, vol: 0.35})),
+	// tebuk / release
+	...T.tebukWords.map((f, i) => ({sfx: i % 2 ? 'swoosh_accent' : 'pop_hard', at: f - 1, vol: 0.35})),
 	// keluar -> masuk
 	{sfx: 'whoosh_fast', at: T.keluarWord - 2, vol: 0.35},
 	{sfx: 'impact_fast', at: T.masukWord, vol: 0.4},
-	// tak keluar? tepuk / masuk, itu cara dia
+	// tak keluar? tebuk / masuk, itu cara dia
 	{sfx: 'pop_light', at: T.tk1 - 1, vol: 0.3},
-	{sfx: 'pop_hard', at: T.tepuk1 - 1, vol: 0.35},
+	{sfx: 'pop_hard', at: T.tebuk1 - 1, vol: 0.35},
 	{sfx: 'pop_light', at: T.tk2 - 1, vol: 0.3},
 	{sfx: 'bass_drum', at: T.masuk2, vol: 0.4},
 	{sfx: 'zoom_impact', at: T.cara - 1, vol: 0.35},
@@ -76,13 +76,13 @@ export const trioEdit: EditConfig = {
 	},
 	captionY: 1285,
 	zoomOriginY: 650,
-	captionKeys: new Set(['PENALTI', 'BUKAN', 'SHOOTING', 'KEEPER', 'BAGUS', 'GOL', '5', 'MINIT', 'PISTON', 'IN', 'OUT', 'TARIK', 'TEPUK', 'RELEASE', 'KELUAR', 'MASUK', 'BETUL-BETUL', 'CARA', 'CARI', 'SATU', 'ATTACK', 'LETAK', 'BAWAH', 'SLOW', 'PERGI', 'LAJU', 'MOVE', 'BERGERAK', 'DULU', 'JANGAN', 'TERLEPAS']),
+	captionKeys: new Set(['PENALTI', 'BUKAN', 'SHOOTING', 'KEEPER', 'BAGUS', 'GOL', '5', 'MINIT', 'PISTON', 'IN', 'OUT', 'TARIK', 'TEBUK', 'RELEASE', 'KELUAR', 'MASUK', 'BETUL-BETUL', 'CARA', 'CARI', 'SATU', 'ATTACK', 'LETAK', 'BAWAH', 'SLOW', 'PERGI', 'LAJU', 'MOVE', 'BERGERAK', 'DULU', 'JANGAN', 'TERLEPAS']),
 	captionAutoFit: true,
 	maxFaceHeight: 320,
 	Graphics,
 	shakeHits: SHAKE_HITS,
-	// "Sebab tu" opens the tepuk line under his breath: +3.5 dB clip gain on its first 0.6 s.
-	voiceGain: (f) => (f >= EDL.seg('tepuk').outFrom && f < EDL.seg('tepuk').outFrom + 18 ? 1.5 : 1),
+	// "Sebab tu" opens the tebuk line under his breath: +3.5 dB clip gain on its first 0.6 s.
+	voiceGain: (f) => (f >= EDL.seg('tebuk').outFrom && f < EDL.seg('tebuk').outFrom + 18 ? 1.5 : 1),
 	cues: CUES,
 	// Sports-hall dialogue with crowd noise: the bed sits 2 dB under the coach edits.
 	musicUnderSpeech: 0.08,

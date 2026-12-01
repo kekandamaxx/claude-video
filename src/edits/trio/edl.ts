@@ -11,7 +11,7 @@
 //
 // Dropped: 6011 "Guys, ni orang akan buat apa? No, no" (lead-in), "Kalau tak inan dia"
 // (unclear), "Bola ni" (unclear), "Piston ni lah untuk menarik gol tu keluar" (repeats "itu tarik dia"),
-// the 3rd/4th "tepuk, release", "Dia pasti dengan kecik" x2 + "Laya tak masuk" +
+// the 3rd/4th "tebuk, release", "Dia pasti dengan kecik" x2 + "Laya tak masuk" +
 // "Lepas-lepas..." (unclear); 6013 everything but "Cari satu" (game noise,
 // "Kotak payung" unclear, "Terima kasih kerana menonton" is a Whisper hallucination);
 // 6017 "Kau settle keeper / mindset keeper" (lead-in, partly off-mic), "Ok ingat",
@@ -40,10 +40,10 @@ const DEFS: SegmentDef[] = [
 	{id: 'gol', srcStart: a(2.95), srcEnd: a(4.65), zoomFrom: 1.0, zoomTo: 1.04, captionY: CAP, zoomOriginY: O11, note: 'Rewind (6011): "Satu gol je, lima minit lagi."'},
 	{id: 'piston', srcStart: a(5.95), srcEnd: a(7.85), zoomFrom: 1.04, zoomTo: 1.07, captionY: CAP, zoomOriginY: O11, note: '"Piston mana piston?" (starts on "piston"; "Bola ni" before it is unclear)'},
 	{id: 'inout', srcStart: a(8.3), srcEnd: a(12.05), zoomFrom: 1.0, zoomTo: 1.05, captionY: CAP, zoomOriginY: O11, note: '"In, out, in, out, in, out. Itu tarik dia."'},
-	{id: 'tepuk', srcStart: a(23.2), srcEnd: a(26.36), zoomFrom: 1.06, zoomTo: 1.1, captionY: CAP, zoomOriginY: O11, note: '"Sebab tu bila piston tu, tepuk, release, tepuk, release" (2 of 4 kept)'},
+	{id: 'tebuk', srcStart: a(23.2), srcEnd: a(26.36), zoomFrom: 1.06, zoomTo: 1.1, captionY: CAP, zoomOriginY: O11, note: '"Sebab tu bila piston tu, tebuk, release, tebuk, release" (2 of 4 kept)'},
 	{id: 'keluar', srcStart: a(28.05), srcEnd: a(29.45), zoomFrom: 1.0, zoomTo: 1.03, captionY: CAP, zoomOriginY: O11, note: '"Dia buatkan keluar dan" (drops "So")'},
 	{id: 'masuk', srcStart: a(30.05), srcEnd: a(30.95), zoomFrom: 1.08, zoomTo: 1.1, captionY: CAP, zoomOriginY: O11, note: '"betul-betul masuk." (0.6 s pause cut)'},
-	{id: 'takKeluar', srcStart: a(32.1), srcEnd: a(36.3), zoomFrom: 1.0, zoomTo: 1.06, captionY: CAP, zoomOriginY: O11, note: '"Tak keluar ni, tepuk. Tak keluar. Masuk. Itu cara dia."'},
+	{id: 'takKeluar', srcStart: a(32.1), srcEnd: a(36.3), zoomFrom: 1.0, zoomTo: 1.06, captionY: CAP, zoomOriginY: O11, note: '"Tak keluar ni, tebuk. Tak keluar. Masuk. Itu cara dia."'},
 	{id: 'cari', srcStart: b(0.7), srcEnd: b(2.4), zoomFrom: 1.0, zoomTo: 1.08, captionY: CAP, zoomOriginY: O13, note: 'Sideline (6013), live game: "Cari satu, cari satu!"'},
 	{id: 'budak', srcStart: c(9.05), srcEnd: c(14.1), zoomFrom: 1.0, zoomTo: 1.05, captionY: CAP, zoomOriginY: O17, note: '"Macam budak lelaki semalam main, kan. Attack, attack, attack. Shooting, shooting, shooting. Semua tak goal."'},
 	{id: 'perasan', srcStart: c(14.1), srcEnd: c(15.55), zoomFrom: 1.06, zoomTo: 1.08, captionY: CAP, zoomOriginY: O17, note: '"Kalau kau perasan masa lawan,"'},
@@ -59,6 +59,7 @@ export const EDL = createEdl({
 	transcript,
 	outroFrames: 36,
 	maxWords: 4,
-	fix: {lima: '5', buahkan: 'BUATKAN', goal: 'GOL'},
+	// Coach's correction: "tebuk" (ASR wrote "tepuk").
+	fix: {lima: '5', buahkan: 'BUATKAN', goal: 'GOL', 'tepuk,': 'TEBUK', 'tepuk.': 'TEBUK', tepuk: 'TEBUK'},
 	merge: [{s: a(30.12), e: a(30.37), text: 'BETUL-BETUL'}],
 });
