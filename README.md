@@ -9,7 +9,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
-| `TrioEdit` | `IMG_6011` + `IMG_6013` + `IMG_6017`: piston huddle, sideline, penalty talk | 131.1 s → 44.1 s | preview awaiting approval |
+| `TrioEdit` | `IMG_6011` + `IMG_6013` + `IMG_6017` + `IMG_6015`: piston huddle, sideline, penalty talk, the goal | 202.9 s → 45.0 s | preview v3 awaiting approval |
 
 ## Layout
 
@@ -46,18 +46,21 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Music: Mixkit "Epical Drums 02", with a 1–4 kHz pocket carved out for the voice. It sits at 0.10 under speech and 0.28 in gaps. The SFX bus is side-chained to the same speech envelope at −14 dB.
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
 
-## TrioEdit: edit decisions (44.1 s)
+## TrioEdit: edit decisions (v3, 45.0 s)
 
-Three clips are joined on one source clock by `scripts/prepare_trio.sh` (6011 at 0 s, 6013 at 49.4 s, 6017 at 94.533 s). Each audio track is padded or cut to its clip's 30 fps video length, which keeps lip sync exact. Faces come from `scripts/faces_video.py` (YuNet, 5 fps). Three motion graphics are **HyperFrames** compositions (`hyperframes/trio/`: scoreboard clock, piston tactic board, end card). They are rendered as transparent VP9 WebM by `npm run hf:trio`, take their word timings from the EDL, and are layered in Remotion with `OffthreadVideo transparent`.
+Four clips are joined on one source clock by `scripts/prepare_trio.sh` (6011 at 0 s, 6013 at 49.4 s, 6017 at 94.533 s, 6015 at 131.067 s). Each audio track is padded or cut to its clip's 30 fps video length, which keeps lip sync exact. Faces come from `scripts/faces_video.py` (YuNet, 5 fps). For 6015, only 2.5–12.5 s is scanned and merged in. Three motion graphics are **HyperFrames** compositions (`hyperframes/trio/`: scoreboard clock, piston tactic board, end card). They are rendered as transparent VP9 WebM by `npm run hf:trio`, take their word timings from the EDL, and are layered in Remotion with `OffthreadVideo transparent`.
 
 ```bash
-npm run prepare:trio -- IMG_6011.mp4 IMG_6013.mp4 IMG_6017.mp4
+npm run prepare:trio -- IMG_6011.mp4 IMG_6013.mp4 IMG_6017.mp4 IMG_6015.mp4
 python3 scripts/faces_video.py public/trio/video/master.mp4 src/edits/trio/faces.json
+python3 scripts/faces_video.py IMG_6015.mp4 src/edits/trio/faces.json 131.066667 2.5 12.5
 npm run hf:trio                       # HyperFrames -> public/trio/hf/*.webm
 COMP=TrioEdit npm run preview
 COMP=TrioEdit npm run qa:faces
 scripts/stems.sh TrioEdit && node out/.qa/trio_words.js > out/.qa/trio_words.json && python3 scripts/word_snr_edl.py out/.qa/trio_words.json TrioEdit
 ```
+
+Story: cold open on the penalty line, then the timeout with 5 minutes left (piston), then the penalty talk. The payoff follows: "Cari satu!" from the sideline runs straight into the goal and the coach's celebration under the end card.
 
 | # | Clip | Source (clip time) | Speech |
 |---|---|---|---|
@@ -65,28 +68,22 @@ scripts/stems.sh TrioEdit && node out/.qa/trio_words.js > out/.qa/trio_words.jso
 | 2 | 6011 | 2.95–4.65 | Satu gol je, 5 minit lagi. (HyperFrames clock) |
 | 3 | 6011 | 5.95–7.85 | Piston mana piston? (HyperFrames tactic board, 3–4) |
 | 4 | 6011 | 8.30–12.05 | In, out, in, out, in, out. Itu tarik dia. |
-| 5 | 6011 | 23.20–26.36 | Sebab tu bila piston tu, tebuk, release, tebuk, release. (2 of 4) |
-| 6 | 6011 | 28.05–29.45, 30.05–30.95 | Dia buatkan keluar dan … betul-betul masuk. (0.6 s pause cut) |
-| 7 | 6011 | 32.10–36.30 | Tak keluar ni, tebuk. Tak keluar. Masuk. Itu cara dia. |
-| 8 | 6013 | 0.70–2.40 | Cari satu, cari satu! (sideline, live game) |
-| 9 | 6017 | 9.05–14.10 | Macam budak lelaki semalam main, kan. Attack ×3. Shooting ×3. Semua tak gol. |
-| 10 | 6017 | 14.10–15.55, 19.80–23.62 | Kalau kau perasan masa lawan, … letak bawah. Takde shooting pun. Bola slow je, tapi bola tu pergi. |
-| 11 | 6017 | 23.62–26.24 | Kalau kau shooting ×3, keeper laju nak move. |
-| 12 | 6017 | 27.18–32.28 | Tapi bila penalti ni, kau bagi dia bergerak dulu. **CLIMAX** Jangan terlepas. (punch-in, continuous dialogue) |
-| 13 | 6011 | 46.30–49.00 | Hands in, shout; no captions; HyperFrames end card |
+| 5 | 6011 | 23.88–26.36 | Piston tu, tebuk, release, tebuk, release. (2 of 4) |
+| 6 | 6011 | 32.10–36.30 | Tak keluar ni, tebuk. Tak keluar. Masuk. Itu cara dia. ("Itu cara dia" +3.5 dB clip gain) |
+| 7 | 6017 | 9.05–10.98, 11.30–14.10 | Macam budak lelaki semalam main, kan. Attack ×3. Shooting ×3. Semua tak gol. |
+| 8 | 6017 | 19.80–23.62 | Letak bawah. Takde shooting pun. Bola slow je, tapi bola tu pergi. |
+| 9 | 6017 | 23.62–26.24 | Kalau kau shooting ×3, keeper laju nak move. |
+| 10 | 6017 | 27.18–32.28 | Tapi bila penalti ni, kau bagi dia bergerak dulu. **CLIMAX** Jangan terlepas. (punch-in, continuous dialogue) |
+| 11 | 6013 | 0.80–2.30 | Cari satu, cari satu! (sideline) |
+| 12 | 6015 | 3.00–12.00 | **PAYOFF** the goal, as the coach asked. The crowd erupts at 8.75 s: "GOL!!!" burst, white flash, impact. End card from 9.7 s. No speech (Whisper returns only hallucinations here). |
 
-Not used: the lead-ins ("Guys, ni orang akan buat apa? No, no", "Kau settle keeper / mindset keeper", "Ok ingat"). Also dropped: "Bola ni" (unclear) and "Piston ni lah untuk menarik gol tu keluar", which repeats "itu tarik dia". The 3rd and 4th "tebuk, release" go too, along with "Dia pasti dengan kecik" ×2, "Laya tak masuk", "Lepas-lepas…" (unclear), "ke bola tu, lantar" plus a 1.3 s pause, and "Look like". From 6013 only "Cari satu" stays: the rest is game noise, and "Terima kasih kerana menonton" there is a Whisper hallucination. The second "Jangan …" at 33.2 s is out because the passes disagree ("terlepas" / "pressure" / "periksa").
+Corrected by the coach: "tebuk", not "tepuk". The raw ASR stays in `transcript.json`; the correction is in `fix` in `edl.ts`.
 
-QA results: 0 of 1322 frames with an overlay on a face or outside the safe area. 108 words with a median of 19.6 dB and a minimum of 8.9 dB; "Sebab tu" gets +3.5 dB of clip gain. The preview master is at −14.0 LUFS.
+Not used: the lead-ins ("Guys, ni orang akan buat apa? No, no", "Kau settle keeper / mindset keeper", "Ok ingat"). Also dropped: "Bola ni" (unclear) and "Piston ni lah untuk menarik gol tu keluar", which repeats "itu tarik dia". The 3rd and 4th "tebuk, release" go too, along with "Dia pasti dengan kecik" ×2, "Laya tak masuk", "Lepas-lepas…" (unclear), "ke bola tu, lantar" plus a 1.3 s pause, and "Look like". The second "Jangan …" at 33.2 s is out because the passes disagree. From 6013 only "Cari satu" stays. v3 also drops the following to stay at 45 s with the 9 s goal clip: "Sebab tu bila", "Dia buatkan keluar dan betul-betul masuk" (the tak-keluar rule says the same), "Kalau kau perasan masa lawan", the pause after "kan", and the hands-in shout.
 
-Corrected by the coach: "tebuk", not "tepuk" (the raw ASR stays in `transcript.json`; `fix` in `edl.ts`).
+QA results: 0 of 1350 frames with an overlay on a face. Only 5 frames fall outside the safe area, and they are the full-screen white flash on the goal, which is intended. 92 words with a median of 19.9 dB and a minimum of 9.1 dB. The preview master is at −14 LUFS.
 
-To confirm:
-- "Satu gol je, 5 minit lagi". Two large-v3 passes with full context agree; medium heard "satu, dua, tiga".
-- "Jangan terlepas". One pass heard "jangan melepaskan".
-- "Dia buatkan keluar". ASR heard "buahkan".
-- What is shouted over the hands-in shot. ASR heard "Jemput!" ×3 and "You (guys) better move". It is left uncaptioned.
-- End-card text: "UMPSA HANDBALL · Piston · Penalti · Jangan terlepas".
+To confirm: "Satu gol je, 5 minit lagi" (two large-v3 passes agree; medium heard "satu, dua, tiga") and "Jangan terlepas" (one pass heard "jangan melepaskan"). Also confirm the end card "UMPSA HANDBALL · Piston · Penalti · Jangan terlepas".
 
 ## VivaEdit: edit decisions (21.1 s)
 

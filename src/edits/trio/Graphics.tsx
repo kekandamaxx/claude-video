@@ -10,6 +10,7 @@ const {at, seg, segEnd} = EDL;
 const a = (t: number) => t + OFF.c6011;
 const b = (t: number) => t + OFF.c6013;
 const c = (t: number) => t + OFF.c6017;
+const d = (t: number) => t + OFF.c6015;
 const start = (id: string) => seg(id).outFrom;
 
 // ---------------------------------------------------------------- key moments (output frames)
@@ -28,11 +29,6 @@ export const T = {
 	tebukSeg: start('tebuk'),
 	tebukWords: [24.36, 24.76, 25.16, 25.58].map((t) => at('tebuk', a(t))),
 	tebukEnd: segEnd('tebuk'),
-	keluar: start('keluar'),
-	keluarWord: at('keluar', a(28.86)),
-	masuk: start('masuk'),
-	masukWord: at('masuk', a(30.5)),
-	masukEnd: segEnd('masuk'),
 	tk: start('takKeluar'),
 	tk1: at('takKeluar', a(32.14)),
 	tebuk1: at('takKeluar', a(33.26)),
@@ -46,12 +42,10 @@ export const T = {
 	cariEnd: segEnd('cari'),
 	budak: start('budak'),
 	budakWord: at('budak', c(9.54)),
-	attacks: [11.36, 12.26, 12.5].map((t) => at('budak', c(t))),
-	shootings: [12.8, 13.26, 13.44].map((t) => at('budak', c(t))),
-	takGol: at('budak', c(13.54)),
-	budakEnd: segEnd('budak'),
-	perasan: start('perasan'),
-	perasanWord: at('perasan', c(14.48)),
+	attacks: [11.36, 12.26, 12.5].map((t) => at('attack', c(t))),
+	shootings: [12.8, 13.26, 13.44].map((t) => at('attack', c(t))),
+	takGol: at('attack', c(13.54)),
+	budakEnd: segEnd('attack'),
 	bawah: start('bawah'),
 	letak: at('bawah', c(19.86)),
 	takde: at('bawah', c(20.72)),
@@ -69,12 +63,14 @@ export const T = {
 	jangan: start('jangan'),
 	terlepas: at('jangan', c(30.98)),
 	janganEnd: segEnd('jangan'),
-	chant: start('chant'),
+	goal: start('goal'),
+	scored: at('goal', d(8.72)),
+	card: HF.endcard.from,
 	outro: EDL.cutEnd,
 	end: EDL.totalFrames,
 };
 
-export const SHAKE_HITS = [T.shooting + 4, T.masukWord, T.masuk2, T.takGol + 6, T.terlepas];
+export const SHAKE_HITS = [T.shooting + 4, T.masuk2, T.takGol + 6, T.terlepas, T.scored + 1];
 
 // ---------------------------------------------------------------- zones
 /** IMG_6017 (penalty talk): strip above the coach's cap, y 262-405. */
@@ -156,7 +152,7 @@ const Tebuk: React.FC<{frame: number}> = ({frame}) => {
 	});
 	return (
 		<Band style={{opacity: v}}>
-			<Pill bg={C.navySoft} style={{fontSize: 34, transform: `scale(${k(frame, T.tebukSeg + 6, 10)})`}}>Bila piston tu…</Pill>
+			<Pill bg={C.navySoft} style={{fontSize: 34, transform: `scale(${k(frame, T.tebukSeg + 6, 10)})`}}>Piston tu…</Pill>
 			<div style={{display: 'flex', gap: 18, height: 150, alignItems: 'center'}}>
 				{words.map((w, i) => {
 					if (i > idx) return null;
@@ -173,36 +169,13 @@ const Tebuk: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
-// ---------------------------------------------------------------- 5. keluar -> betul-betul masuk
+// ---------------------------------------------------------------- 5. arrow
 const Arrow: React.FC<{dir: 'left' | 'right'; color: string; progress: number}> = ({dir, color, progress}) => (
 	<svg width={130} height={70} viewBox="0 0 170 90" style={{transform: dir === 'left' ? 'scaleX(-1)' : undefined}}>
 		<path d={`M10 45 L${10 + 120 * progress} 45`} stroke={color} strokeWidth="16" strokeLinecap="round" />
 		{progress > 0.6 ? <path d="M118 15 L160 45 L118 75 Z" fill={color} /> : null}
 	</svg>
 );
-
-const KeluarMasuk: React.FC<{frame: number}> = ({frame}) => {
-	if (frame < T.keluar || frame >= T.masukEnd) return null;
-	if (frame < T.masuk) {
-		return (
-			<Band>
-				<div style={{display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${k(frame, T.keluar, 10)})`}}>
-					<Arrow dir="left" color={C.gold} progress={easeIn(frame, T.keluarWord - 4, 8)} />
-					<Display size={130}>Keluar</Display>
-				</div>
-			</Band>
-		);
-	}
-	const kk = k(frame, T.masukWord - 3, 8);
-	return (
-		<Band style={{justifyContent: 'flex-start', paddingTop: 14}}>
-			<div style={{display: 'flex', alignItems: 'center', gap: 26}}>
-				<Display size={66} style={{transform: `scale(${k(frame, T.masuk, 10)})`}}>Betul-betul</Display>
-				<Block bg={C.green} color={C.navy} size={76} scale={kk} rotate={-3} style={{transformOrigin: '0% 50%'}}>Masuk</Block>
-			</div>
-		</Band>
-	);
-};
 
 // ---------------------------------------------------------------- 6. tak keluar? tebuk / masuk. itu cara dia
 const Rule: React.FC<{frame: number; q: number; ans: number; label: string; bg: string; color: string}> = ({frame, q, ans, label, bg, color}) => (
@@ -305,15 +278,6 @@ const Budak: React.FC<{frame: number}> = ({frame}) => {
 
 // ---------------------------------------------------------------- 9. perasan + letak bawah, bola slow, tapi pergi
 const Bawah: React.FC<{frame: number}> = ({frame}) => {
-	if (frame >= T.perasan && frame < T.bawah) {
-		return (
-			<Strip>
-				<div style={{transform: `scale(${k(frame, T.perasanWord - 4, 10)})`}}>
-					<Pill bg={C.navySoft} style={{fontSize: 46}}>Perasan masa lawan?</Pill>
-				</div>
-			</Strip>
-		);
-	}
 	if (frame < T.bawah || frame >= T.bawahEnd) return null;
 	const out = interpolate(frame, [T.bawahEnd - 4, T.bawahEnd], [1, 0], clamp);
 	if (frame < T.takde - 1) {
@@ -419,6 +383,51 @@ const ClimaxFlash: React.FC<{frame: number}> = ({frame}) => {
 	return o > 0 ? <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 50%, rgba(255,45,61,0) 45%, rgba(255,45,61,${o}) 100%)`}} /> : null;
 };
 
+
+// ---------------------------------------------------------------- 13. PAYOFF: the goal (IMG_6015)
+const RAYS = Array.from({length: 14}, (_, i) => i);
+const BITS = Array.from({length: 26}, (_, i) => ({x: ((i * 157) % 820) - 410, v: 9 + ((i * 37) % 9), r: (i * 53) % 360, col: [C.gold, C.white, C.red, C.green][i % 4]}));
+
+const Goal: React.FC<{frame: number}> = ({frame}) => {
+	if (frame < T.goal || frame >= T.card + 4) return null;
+	const live = window01(frame, T.goal, T.scored, 4);
+	if (frame < T.scored - 1) {
+		return (
+			<Ceiling>
+				<div style={{opacity: live, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, transform: `scale(${k(frame, T.goal + 2, 12)})`}}>
+					<Pill dot bg={C.red} style={{fontSize: 34}}>Live</Pill>
+				</div>
+			</Ceiling>
+		);
+	}
+	const g = k(frame, T.scored - 1, 7, 0.7);
+	const fade = interpolate(frame, [T.card - 6, T.card + 4], [1, 0], clamp);
+	const t = frame - T.scored;
+	return (
+		<Ceiling>
+			<div style={{position: 'relative', width: 880, height: 458, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: fade}}>
+				<svg width={440} height={440} viewBox="-220 -220 440 440" style={{position: 'absolute', transform: `rotate(${t * 1.5}deg) scale(${Math.min(1, g)})`, opacity: 0.55}}>
+					{RAYS.map((i) => (
+						<path key={i} d="M0 0 L-24 -205 L24 -205 Z" fill={i % 2 ? C.gold : C.white} transform={`rotate(${(i * 360) / RAYS.length})`} />
+					))}
+				</svg>
+				{BITS.map((p, i) => {
+					const y = -200 + p.v * t * 1.4 + 0.25 * t * t;
+					return t > 0 && y < 220 ? <div key={i} style={{position: 'absolute', left: 440 + p.x * Math.min(1, t / 8), top: 229 + y, width: 16, height: 26, background: p.col, transform: `rotate(${p.r + t * 12}deg)`, borderRadius: 3}} /> : null;
+				})}
+				<Display size={210} color={C.gold} style={{transform: `scale(${(1.45 - 0.45 * g) * (1 + 0.03 * Math.sin(t * 0.6))}) rotate(-4deg)`, opacity: Math.min(1, g * 2), textShadow: `0 12px 0 ${C.navy}, 0 0 60px rgba(255,199,44,0.8)`}}>GOL!!!</Display>
+			</div>
+		</Ceiling>
+	);
+};
+
+/** White flash on the goal. */
+const GoalFlash: React.FC<{frame: number}> = ({frame}) => {
+	if (frame < T.scored) return null;
+	const o = interpolate(frame, [T.scored, T.scored + 6], [0.6, 0], clamp);
+	return o > 0 ? <AbsoluteFill style={{background: '#fff', opacity: o}} /> : null;
+};
+
 export const Graphics: React.FC = () => {
 	const frame = useCurrentFrame();
 	return (
@@ -428,7 +437,6 @@ export const Graphics: React.FC = () => {
 			<HfClip src="clock.webm" from={HF.clock.from} len={HF.clock.len} />
 			<HfClip src="piston.webm" from={HF.piston.from} len={HF.piston.len} />
 			<Tebuk frame={frame} />
-			<KeluarMasuk frame={frame} />
 			<TakKeluar frame={frame} />
 			<Cari frame={frame} />
 			<Budak frame={frame} />
@@ -436,6 +444,8 @@ export const Graphics: React.FC = () => {
 			<Laju frame={frame} />
 			<Gerak frame={frame} />
 			<Jangan frame={frame} />
+			<GoalFlash frame={frame} />
+			<Goal frame={frame} />
 			<HfClip src="endcard.webm" from={HF.endcard.from} len={HF.endcard.len} />
 		</AbsoluteFill>
 	);
