@@ -9,7 +9,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
-| `TrioEdit` | `IMG_6011` + `IMG_6013` + `IMG_6017` + `IMG_6015`: piston huddle, sideline, penalty talk, the goal | 202.9 s → 45.0 s | preview v3 awaiting approval |
+| `TrioEdit` | `IMG_6011` + `IMG_6013` + `IMG_6017` + `IMG_6015`: piston huddle, sideline, penalty talk, the goal | 202.9 s → 45.0 s | final delivered, all items confirmed |
 
 ## Layout
 
@@ -83,7 +83,7 @@ Not used: the lead-ins ("Guys, ni orang akan buat apa? No, no", "Kau settle keep
 
 QA results: 0 of 1350 frames with an overlay on a face. Only 5 frames fall outside the safe area, and they are the full-screen white flash on the goal, which is intended. 92 words with a median of 19.9 dB and a minimum of 9.1 dB. The preview master is at −14 LUFS.
 
-To confirm: "Satu gol je, 5 minit lagi" (two large-v3 passes agree; medium heard "satu, dua, tiga") and "Jangan terlepas" (one pass heard "jangan melepaskan"). Also confirm the end card "UMPSA HANDBALL · Piston · Penalti · Jangan terlepas".
+Confirmed by the coach: "Satu gol je, 5 minit lagi", "Jangan terlepas" and the end card "UMPSA HANDBALL · Piston · Penalti · Jangan terlepas". The final is 1080×1920 at 30 fps, 45.0 s, −14.0 LUFS (`out/TrioEdit/final.mp4`).
 
 ## VivaEdit: edit decisions (21.1 s)
 
