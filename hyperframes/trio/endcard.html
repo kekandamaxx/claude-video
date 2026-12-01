@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- End card over the hands-in chant: 880x320, transparent; top band (x 70, y 262). -->
+<html lang="ms" data-composition-variables='[
+  {"id":"dur","type":"number","label":"Duration","default":4.0}
+]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=880, height=320" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    #wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #row { display: flex; align-items: center; gap: 22px; }
+    #ball { width: 100px; height: 100px; }
+    #umpsa { font-size: 92px; color: var(--gold); text-shadow: 0 8px 0 var(--navy), 0 14px 30px rgba(0,0,0,0.5); letter-spacing: 4px; }
+    #hb { font-size: 92px; color: #fff; text-shadow: 0 8px 0 var(--navy), 0 14px 30px rgba(0,0,0,0.5); letter-spacing: 4px; }
+    #rule { width: 640px; height: 8px; border-radius: 4px; background: var(--gold); margin: 12px 0 14px; transform: scaleX(0); }
+    #sub { position: relative; background: var(--panel); color: #fff; font-size: 30px; padding: 10px 26px; border: 3px solid var(--gold); }
+    .word { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="endcard" data-start="0" data-duration="4.0" data-width="880" data-height="320">
+    <div id="wrap" class="clip" data-start="0" data-duration="4.0">
+      <div id="row">
+        <svg id="ball" viewBox="0 0 100 100">
+          <defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFF3C4"/><stop offset="45%" stop-color="#FFC72C"/><stop offset="100%" stop-color="#C98A00"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="46" fill="url(#g)" stroke="#0A1633" stroke-width="5"/>
+          <path d="M50 4 C 30 30, 30 70, 50 96" fill="none" stroke="#0A1633" stroke-width="5"/>
+          <path d="M50 4 C 70 30, 70 70, 50 96" fill="none" stroke="#0A1633" stroke-width="5"/>
+          <path d="M6 40 C 35 52, 65 52, 94 40" fill="none" stroke="#0A1633" stroke-width="5"/>
+        </svg>
+        <span id="umpsa" class="display word">UMPSA</span>
+        <span id="hb" class="display word">HANDBALL</span>
+      </div>
+      <div id="rule"></div>
+      <div id="sub" class="chip" style="position: relative">Piston · Penalti · Jangan terlepas</div>
+    </div>
+  </div>
+  <script>
+    const v = window.__hyperframes.getVariables();
+    for (const id of ['root', 'wrap']) document.getElementById(id).dataset.duration = v.dur;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ball', { x: -700, rotation: -540 }, { x: 0, rotation: 0, duration: 0.55, ease: 'power3.out' }, 0);
+    tl.fromTo('#umpsa', { y: 120, opacity: 0, scale: 1.4 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 0.25);
+    tl.fromTo('#hb', { y: 120, opacity: 0, scale: 1.4 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 0.4);
+    tl.to('#rule', { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 0.6);
+    tl.fromTo('#sub', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.8);
+    tl.to('#ball', { rotation: 200, duration: v.dur - 0.6, ease: 'none' }, 0.55);
+    tl.to('#wrap', { opacity: 0, duration: 0.25 }, v.dur - 0.25);
+    window.__timelines = window.__timelines || {};
+    window.__timelines['endcard'] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Piston tactic board: "Bola ni, piston mana piston? In, out, in, out, in, out. Itu tarik dia."
+     880x320, transparent; laid over the top band (x 70, y 262) from the start of the 'piston'
+     segment to the end of 'inout'. Word times (s from that start) arrive as variables. -->
+<html lang="ms" data-composition-variables='[
+  {"id":"piston","type":"number","label":"piston","default":0.75},
+  {"id":"beats","type":"string","label":"in/out onsets","default":"2.56,3.06,3.48,3.90,4.26,4.60"},
+  {"id":"tarik","type":"number","label":"tarik","default":5.44},
+  {"id":"dur","type":"number","label":"Duration","default":6.27}
+]'>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=880, height=320" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="common.css" />
+  <style>
+    #board { left: 20px; top: 14px; width: 840px; height: 292px; overflow: hidden; background: linear-gradient(180deg, rgba(18,92,60,0.94), rgba(10,60,40,0.94)); }
+    #court { position: absolute; inset: 0; }
+    #title { left: 22px; top: 16px; background: var(--gold); color: var(--navy); font-size: 30px; }
+    .player { position: absolute; width: 74px; height: 74px; border-radius: 37px; display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; font-size: 40px; box-shadow: 0 6px 14px rgba(0,0,0,0.45); }
+    #att { left: 300px; top: 140px; background: var(--gold); color: var(--navy); border: 5px solid #fff; }
+    #def { left: 560px; top: 140px; background: var(--navy); color: #fff; border: 5px solid var(--red); }
+    #inout { position: absolute; left: 270px; top: 14px; font-family: Anton, Impact, sans-serif; font-size: 64px; color: #fff; text-shadow: 0 4px 0 var(--navy); }
+    .lbl { position: absolute; opacity: 0; }
+    #tarik { position: absolute; right: 26px; top: 14px; background: var(--red); color: #fff; font-size: 34px; }
+    #pull { position: absolute; left: 430px; top: 168px; width: 160px; height: 18px; border-radius: 9px; background: var(--gold); transform-origin: 100% 50%; transform: scaleX(0); }
+    #pull::before { content: ''; position: absolute; left: -26px; top: -14px; border-right: 30px solid var(--gold); border-top: 23px solid transparent; border-bottom: 23px solid transparent; }
+    #gap { position: absolute; left: 650px; top: 92px; width: 120px; height: 170px; border-radius: 60px; border: 5px dashed rgba(255,255,255,0.85); opacity: 0; }
+    #trail { position: absolute; left: 300px; top: 170px; width: 300px; height: 14px; border-radius: 7px; background: repeating-linear-gradient(90deg, rgba(255,199,44,0.85) 0 18px, transparent 18px 32px); opacity: 0.0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="piston" data-start="0" data-duration="6.27" data-width="880" data-height="320">
+    <div id="board" class="panel clip" data-start="0" data-duration="6.27">
+      <svg id="court" viewBox="0 0 840 292" width="840" height="292">
+        <!-- goal on the right, 6 m line (solid) and 9 m line (dashed), side view of the half court -->
+        <rect x="810" y="96" width="30" height="100" fill="none" stroke="#fff" stroke-width="6" />
+        <path d="M 700 0 Q 640 146 700 292" fill="none" stroke="#fff" stroke-width="6" />
+        <path d="M 560 0 Q 470 146 560 292" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="16 14" />
+        <text x="706" y="282" fill="rgba(255,255,255,0.7)" font-family="Anton" font-size="26">6M</text>
+        <text x="520" y="282" fill="rgba(255,255,255,0.7)" font-family="Anton" font-size="26">9M</text>
+      </svg>
+      <div id="trail"></div>
+      <div id="gap"></div>
+      <div id="pull"></div>
+      <div id="att" class="player">A</div>
+      <div id="def" class="player">D</div>
+      <div id="title" class="chip">Piston</div>
+      <div id="inout">
+        <span id="lin" class="lbl">IN</span><span id="lout" class="lbl" style="left:0">OUT</span>
+      </div>
+      <div id="tarik" class="chip" style="transform: scale(0)">Tarik dia!</div>
+    </div>
+  </div>
+  <script>
+    const v = window.__hyperframes.getVariables();
+    const beats = String(v.beats).split(',').map(Number);
+    for (const id of ['root', 'board']) document.getElementById(id).dataset.duration = v.dur;
+    const tl = gsap.timeline({ paused: true });
+    // board drops in, the A marker pulses on "piston"
+    tl.fromTo('#board', { y: -340 }, { y: 0, duration: 0.35, ease: 'back.out(1.6)' }, 0);
+    tl.fromTo('#title', { scale: 0 }, { scale: 1, duration: 0.25, ease: 'back.out(3)' }, 0.2);
+    tl.fromTo('#att', { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 3 }, v.piston);
+    tl.to('#trail', { opacity: 1, duration: 0.2 }, beats[0] - 0.3);
+    // in / out: the attacker attacks the 9 m line and the defender steps up with her,
+    // then the attacker resets; each move lands on the spoken word.
+    beats.forEach((t, i) => {
+      const isIn = i % 2 === 0;
+      tl.to('#att', { x: isIn ? 130 : 0, duration: 0.22, ease: 'power3.out' }, t - 0.06);
+      tl.to('#def', { x: isIn ? -50 - 8 * i : -30 - 8 * i, duration: 0.26, ease: 'power2.out' }, t);
+      tl.set(isIn ? '#lin' : '#lout', { opacity: 1, x: isIn ? 0 : 0 }, t - 0.04);
+      tl.set(isIn ? '#lout' : '#lin', { opacity: 0 }, t - 0.04);
+      tl.fromTo(isIn ? '#lin' : '#lout', { scale: 1.5 }, { scale: 1, duration: 0.14, ease: 'power2.out' }, t - 0.04);
+    });
+    // "Itu tarik dia": the defender is pulled out past the 9 m line, a gap opens at 6 m
+    tl.set(['#lin', '#lout'], { opacity: 0 }, v.tarik - 0.35);
+    tl.to('#att', { x: 0, duration: 0.25, ease: 'power3.out' }, v.tarik - 0.3);
+    tl.to('#def', { x: -150, duration: 0.3, ease: 'power3.out' }, v.tarik - 0.1);
+    tl.to('#pull', { scaleX: 1, duration: 0.25, ease: 'power2.out' }, v.tarik - 0.1);
+    tl.to('#gap', { opacity: 1, duration: 0.2 }, v.tarik + 0.1);
+    tl.fromTo('#gap', { scale: 0.6 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }, v.tarik + 0.1);
+    tl.to('#tarik', { scale: 1, duration: 0.25, ease: 'back.out(3)' }, v.tarik - 0.05);
+    tl.to('#board', { y: -340, duration: 0.2, ease: 'power2.in' }, v.dur - 0.2);
+    window.__timelines = window.__timelines || {};
+    window.__timelines['piston'] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>

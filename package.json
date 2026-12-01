@@ -16,7 +16,9 @@
     "render:friendship": "scripts/render_friendship.sh",
     "qa:capcut": "esbuild scripts/capcut_qa.ts --bundle --platform=node --log-level=warning --loader:.css=empty --loader:.woff=empty --loader:.woff2=empty --outfile=out/.qa/capcut_qa.js && node out/.qa/capcut_qa.js",
     "prepare:song": "scripts/prepare_song.sh",
-    "render:capcut": "scripts/render_capcut.sh"
+    "render:capcut": "scripts/render_capcut.sh",
+    "hf:trio": "esbuild scripts/trio_hf.ts --bundle --platform=node --log-level=warning --outfile=out/.qa/trio_hf.js && node out/.qa/trio_hf.js",
+    "prepare:trio": "scripts/prepare_trio.sh"
   },
   "dependencies": {
     "@fontsource/anton": "5.3.0",
@@ -30,6 +32,7 @@
   },
   "devDependencies": {
     "@types/react": "19.1.8",
-    "typescript": "5.8.3"
+    "typescript": "5.8.3",
+    "hyperframes": "0.10.4"
   }
 }

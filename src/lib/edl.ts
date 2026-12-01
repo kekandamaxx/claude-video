@@ -21,6 +21,8 @@ export type SegmentDef = {
 	visual?: Visual;
 	/** false = no dialogue (and no captions) in this segment; srcStart/srcEnd then only set its length. */
 	voice?: boolean;
+	/** false = dialogue plays but gets no captions (chants, crowd); it then also does not duck the music. */
+	captions?: boolean;
 	note: string;
 };
 
@@ -51,8 +53,8 @@ export type Edl = {
 	speech: boolean[];
 };
 
-export const createEdl = (opts: {defs: SegmentDef[]; transcript: Transcript; fix?: Record<string, string>; merge?: Merge[]; outroFrames: number}): Edl => {
-	const {defs, transcript, fix = {}, merge = [], outroFrames} = opts;
+export const createEdl = (opts: {defs: SegmentDef[]; transcript: Transcript; fix?: Record<string, string>; merge?: Merge[]; outroFrames: number; /** Split caption chunks longer than this into balanced pieces. */ maxWords?: number}): Edl => {
+	const {defs, transcript, fix = {}, merge = [], outroFrames, maxWords} = opts;
 	let out = 0;
 	const segments: Segment[] = defs.map((d) => {
 		const srcFrom = Math.round(d.srcStart * FPS);
@@ -93,7 +95,7 @@ export const createEdl = (opts: {defs: SegmentDef[]; transcript: Transcript; fix
 
 	const raw: Chunk[] = [];
 	for (const s of segments) {
-		if (s.voice === false) continue;
+		if (s.voice === false || s.captions === false) continue;
 		for (const ts of transcript.segments) {
 			const words: Word[] = applyMerges(ts.words)
 				.filter((w) => w.s >= s.srcStart - 0.05 && w.e <= s.srcEnd + 0.1)
@@ -103,7 +105,12 @@ export const createEdl = (opts: {defs: SegmentDef[]; transcript: Transcript; fix
 					to: at(s.id, Math.min(w.e, s.srcEnd)),
 					segId: s.id,
 				}));
-			if (words.length) raw.push({words, from: words[0].from, to: words[words.length - 1].to});
+			const parts = maxWords && words.length > maxWords ? Math.ceil(words.length / maxWords) : 1;
+			const size = Math.ceil(words.length / parts);
+			for (let i = 0; i < words.length; i += size) {
+				const ws = words.slice(i, i + size);
+				if (ws.length) raw.push({words: ws, from: ws[0].from, to: ws[ws.length - 1].to});
+			}
 		}
 	}
 	raw.sort((a, b) => a.from - b.from);

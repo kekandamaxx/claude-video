@@ -1,0 +1,11 @@
+@font-face { font-family: Anton; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 900; src: url('fonts/montserrat-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 800; src: url('fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+:root { --gold: #FFC72C; --navy: #0A1633; --panel: rgba(10, 22, 51, 0.9); --red: #FF2D3D; --white: #fff; --green: #2BE38B; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 880px; height: 320px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 880px; height: 320px; font-family: Montserrat, sans-serif; }
+.clip { position: absolute; inset: 0; }
+.panel { position: absolute; border-radius: 26px; background: var(--panel); border: 5px solid var(--gold); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+.display { font-family: Anton, Impact, sans-serif; text-transform: uppercase; line-height: 0.95; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 999px; font-weight: 900; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; }
