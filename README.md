@@ -8,6 +8,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `SemifinalEdit` | `IMG_7546.MOV`, pep talk before the semifinal | 89.3 s → 45.7 s | final delivered, all corrections confirmed |
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
+| `XSharkEdit` | 5 clips, X-Shark Handball friendly (alumni UMPSA 2010–2023) | 158.7 s → 60.0 s | preview awaiting approval |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
 
 ## Layout
@@ -44,6 +45,42 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Voice chain: high-pass at 90 Hz, gentle FFT denoise, −2 dB at 250 Hz, +3 dB at 3.4 kHz, 3:1 compression, normalised to −14 LUFS.
 - Music: Mixkit "Epical Drums 02", with a 1–4 kHz pocket carved out for the voice. It sits at 0.10 under speech and 0.28 in gaps. The SFX bus is side-chained to the same speech envelope at −14 dB.
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
+
+## XSharkEdit: edit decisions (60.0 s)
+
+X-Shark Handball, the coach's alumni handball UMPSA (2010–2023) team, in a friendly game played for fun and old memories. This is not the UMPSA Handball team. The sources are five phone clips from Google Drive > Video (`IMG_5979`, `5987`, `5988`, `5990`, `5991`, 720×1280). `scripts/prepare_xshark.sh` conforms them to 30 fps 1080×1920 and joins them into one source timeline, with offsets in `public/xshark/offsets.json`. The voice is placed at exact sample offsets (`assemble_voice.py`), so it cannot drift from the picture.
+
+```bash
+# clips into assets/xshark/ (git-ignored), then:
+npm run prepare:xshark        # master/proxy/voice, SFX + music (Mixkit), YuNet faces
+python3 scripts/transcribe_xshark.py   # pass 1 (raw); passes 2-3 are kept as transcript_pass*_raw.json
+npm run hf:xshark             # HyperFrames: title stinger + end card -> public/xshark/hf/*.mov (ProRes 4444, alpha)
+COMP=XSharkEdit npm run preview
+```
+
+Tools: the edit, captions, graphics and mix are in Remotion. The title stinger and end card are HTML + GSAP compositions in HyperFrames (`hyperframes/xshark/`), rendered transparent and composited by Remotion. Conform, denoise, loudness and mastering are done with ffmpeg.
+
+Transcript: Whisper large-v3 ran three passes: raw with a prompt, denoised with VAD, and 7–13 s windows at beam 8. `transcript.json` keeps only lines that at least two passes agree on. Hallucinations dropped: "Terima kasih kerana menonton" ×4 and the "Lampung" loop over the chant.
+
+| # | Source | Picture / speech |
+|---|---|---|
+| 1 | 16.62–20.72 | **HOOK** "Kau nak main defend, attack, defend, attack ke?" "Saya masuk attack." "Defend orang lain." "Ha, okey." Defend/Attack toggle, "ORANG LAIN!" stamp |
+| 2 | 4.60–7.40 | Title stinger (HyperFrames) over the shoulder-bump with #15, flashback tint |
+| 3 | 13.45–16.42 | "Duduk depan. Turn. Dapat bola, turn je." Tip coach #1 |
+| 4 | 22.90–25.30 | Coach walks to the huddle. "HUDDLE TIME" (music only) |
+| 5 | 28.78–58.01 (4 cuts) | "Tapi kita banyak berat sini. Kat sana selalu kena tinggal." / "Jadi kita beratkan sebelah sana." / "Biar dia keluar." / "Sebab memang dia kena kat depan, untuk tarik wall tu keluar." / "Kalau dia belakang dia, kita main taktikal biasa." Animated tactics board |
+| 6 | 58.01–62.40 | Team chant in the ring (natural sound). Polaroid "Geng 2010–2023" |
+| 7 | 84.90–87.30 | Second circle. "Game serius? → Main fun-fun je" |
+| 8 | 100.10–103.58 | "Ada gantung lagi 2 minit tau." / "Ada 1 minit lagi." (1.3 s pause cut). Suspension timer |
+| 9 | 106.50–110.78 | "Awal sangat lompat. Kau tengok dia lompat, kau dah lompat dah. Kau tengok dia lompat, kau stay dulu." Tip coach #2 (jump timing) |
+| 10 | 116.5–124.0 | Coach claps ("Hype!"), "Game on!" with whistle |
+| 11 | 145.6–158.2 | Attack builds, **GOL!!** at 152.55 (referee signal), celebration, end card (HyperFrames) |
+
+Music: Mixkit "A Game" (170 BPM), offset so a bar downbeat lands on the goal and its own fade-out falls under the end card. It sits at 0.08 under speech and 0.30 in gaps.
+
+To confirm with the coach: "Saya masuk attack" (one pass heard "must"), "banyak" in "banyak berat sini" (also heard as "panjang"), "wall", and "gantung" (ASR heard "gantol").
+
+QA results: 0 of 1800 frames with an overlay on a face or outside the safe area. 88 caption words with a median of 16.1 dB and a measurable minimum of 8.5 dB.
 
 ## VivaEdit: edit decisions (21.1 s)
 

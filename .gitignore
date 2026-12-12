@@ -6,3 +6,8 @@ public/
 *.MOV
 # Friendship tribute: personal photos stay out of git (drop them here, then run scripts/prepare_friendship.sh).
 assets/friendship/photos/
+# X-Shark source clips (Google Drive > Video); fetched locally, never committed.
+assets/xshark/
+# HyperFrames render scratch
+hyperframes/**/renders/
+hyperframes/**/.hyperframes/

@@ -1,0 +1,618 @@
+{
+ "source": "IMG_5979/5987/5988/5990/5991.mp4, concatenated (offsets: public/xshark/offsets.json)",
+ "model": "whisper large-v3 (faster-whisper int8), 3 passes: raw+prompt, denoised+VAD, 7-13 s windows beam 8; curated by hand",
+ "language": "ms",
+ "segments": [
+  {
+   "seg": "hook",
+   "from_pass": "p2",
+   "start": 16.81,
+   "end": 18.19,
+   "text": "Kau nak main defend, attack, defend, attack ke?",
+   "words": [
+    {
+     "w": "Kau",
+     "s": 16.81,
+     "e": 17.05
+    },
+    {
+     "w": "nak",
+     "s": 17.05,
+     "e": 17.13
+    },
+    {
+     "w": "main",
+     "s": 17.13,
+     "e": 17.21
+    },
+    {
+     "w": "defend,",
+     "s": 17.21,
+     "e": 17.45
+    },
+    {
+     "w": "attack,",
+     "s": 17.45,
+     "e": 17.69
+    },
+    {
+     "w": "defend,",
+     "s": 17.69,
+     "e": 17.97
+    },
+    {
+     "w": "attack",
+     "s": 17.97,
+     "e": 18.13
+    },
+    {
+     "w": "ke?",
+     "s": 18.13,
+     "e": 18.19
+    }
+   ]
+  },
+  {
+   "seg": "hook",
+   "from_pass": "p1",
+   "start": 18.26,
+   "end": 18.82,
+   "text": "Saya masuk attack.",
+   "words": [
+    {
+     "w": "Saya",
+     "s": 18.26,
+     "e": 18.46
+    },
+    {
+     "w": "masuk",
+     "s": 18.46,
+     "e": 18.54
+    },
+    {
+     "w": "attack.",
+     "s": 18.54,
+     "e": 18.82
+    }
+   ]
+  },
+  {
+   "seg": "hook",
+   "from_pass": "p1",
+   "start": 19.28,
+   "end": 19.86,
+   "text": "Defend orang lain.",
+   "words": [
+    {
+     "w": "Defend",
+     "s": 19.28,
+     "e": 19.6
+    },
+    {
+     "w": "orang",
+     "s": 19.6,
+     "e": 19.7
+    },
+    {
+     "w": "lain.",
+     "s": 19.7,
+     "e": 19.86
+    }
+   ]
+  },
+  {
+   "seg": "hook",
+   "from_pass": "p2",
+   "start": 20.11,
+   "end": 20.63,
+   "text": "Ha, okey.",
+   "words": [
+    {
+     "w": "Ha,",
+     "s": 20.11,
+     "e": 20.43
+    },
+    {
+     "w": "okey.",
+     "s": 20.43,
+     "e": 20.63
+    }
+   ]
+  },
+  {
+   "seg": "duduk",
+   "from_pass": "p2",
+   "start": 13.87,
+   "end": 15.09,
+   "text": "Duduk depan. Turn.",
+   "words": [
+    {
+     "w": "Duduk",
+     "s": 13.87,
+     "e": 14.19
+    },
+    {
+     "w": "depan.",
+     "s": 14.19,
+     "e": 14.51
+    },
+    {
+     "w": "Turn.",
+     "s": 14.77,
+     "e": 15.09
+    }
+   ]
+  },
+  {
+   "seg": "duduk",
+   "from_pass": "p2",
+   "start": 15.41,
+   "end": 16.39,
+   "text": "Dapat bola, turn je.",
+   "words": [
+    {
+     "w": "Dapat",
+     "s": 15.41,
+     "e": 15.73
+    },
+    {
+     "w": "bola,",
+     "s": 15.73,
+     "e": 15.95
+    },
+    {
+     "w": "turn",
+     "s": 16.07,
+     "e": 16.29
+    },
+    {
+     "w": "je.",
+     "s": 16.29,
+     "e": 16.39
+    }
+   ]
+  },
+  {
+   "seg": "h0",
+   "from_pass": "p1",
+   "start": 28.8,
+   "end": 30.19,
+   "text": "Tapi kita banyak berat sini.",
+   "words": [
+    {
+     "w": "Tapi",
+     "s": 28.8,
+     "e": 29.21
+    },
+    {
+     "w": "kita",
+     "s": 29.21,
+     "e": 29.51
+    },
+    {
+     "w": "banyak",
+     "s": 29.51,
+     "e": 29.75
+    },
+    {
+     "w": "berat",
+     "s": 29.75,
+     "e": 30.03
+    },
+    {
+     "w": "sini.",
+     "s": 30.03,
+     "e": 30.19
+    }
+   ]
+  },
+  {
+   "seg": "h0",
+   "from_pass": "p3",
+   "start": 30.34,
+   "end": 31.97,
+   "text": "Kat sana selalu kena tinggal.",
+   "words": [
+    {
+     "w": "Kat",
+     "s": 30.34,
+     "e": 30.52
+    },
+    {
+     "w": "sana",
+     "s": 30.52,
+     "e": 30.78
+    },
+    {
+     "w": "selalu",
+     "s": 30.78,
+     "e": 31.52
+    },
+    {
+     "w": "kena",
+     "s": 31.52,
+     "e": 31.68
+    },
+    {
+     "w": "tinggal.",
+     "s": 31.68,
+     "e": 31.97
+    }
+   ]
+  },
+  {
+   "seg": "ha",
+   "from_pass": "p1",
+   "start": 38.89,
+   "end": 40.57,
+   "text": "Jadi kita beratkan sebelah sana.",
+   "words": [
+    {
+     "w": "Jadi",
+     "s": 38.89,
+     "e": 39.37
+    },
+    {
+     "w": "kita",
+     "s": 39.37,
+     "e": 39.85
+    },
+    {
+     "w": "beratkan",
+     "s": 39.85,
+     "e": 40.19
+    },
+    {
+     "w": "sebelah",
+     "s": 40.19,
+     "e": 40.39
+    },
+    {
+     "w": "sana.",
+     "s": 40.39,
+     "e": 40.57
+    }
+   ]
+  },
+  {
+   "seg": "hb",
+   "from_pass": "p3",
+   "start": 44.42,
+   "end": 45.14,
+   "text": "Biar dia keluar.",
+   "words": [
+    {
+     "w": "Biar",
+     "s": 44.42,
+     "e": 44.82
+    },
+    {
+     "w": "dia",
+     "s": 44.82,
+     "e": 44.88
+    },
+    {
+     "w": "keluar.",
+     "s": 44.88,
+     "e": 45.14
+    }
+   ]
+  },
+  {
+   "seg": "hc",
+   "from_pass": "p2",
+   "start": 48.85,
+   "end": 50.35,
+   "text": "Sebab memang dia kena kat depan,",
+   "words": [
+    {
+     "w": "Sebab",
+     "s": 48.85,
+     "e": 49.49
+    },
+    {
+     "w": "memang",
+     "s": 49.49,
+     "e": 49.63
+    },
+    {
+     "w": "dia",
+     "s": 49.63,
+     "e": 49.81
+    },
+    {
+     "w": "kena",
+     "s": 49.81,
+     "e": 49.95
+    },
+    {
+     "w": "kat",
+     "s": 49.95,
+     "e": 50.03
+    },
+    {
+     "w": "depan,",
+     "s": 50.03,
+     "e": 50.35
+    }
+   ]
+  },
+  {
+   "seg": "hc",
+   "from_pass": "p1",
+   "start": 50.37,
+   "end": 52.17,
+   "text": "untuk tarik wall tu keluar.",
+   "words": [
+    {
+     "w": "untuk",
+     "s": 50.37,
+     "e": 51.05
+    },
+    {
+     "w": "tarik",
+     "s": 51.05,
+     "e": 51.57
+    },
+    {
+     "w": "wall",
+     "s": 51.57,
+     "e": 51.73
+    },
+    {
+     "w": "tu",
+     "s": 51.73,
+     "e": 51.89
+    },
+    {
+     "w": "keluar.",
+     "s": 51.89,
+     "e": 52.17
+    }
+   ]
+  },
+  {
+   "seg": "hd",
+   "from_pass": "p2",
+   "start": 54.95,
+   "end": 56.19,
+   "text": "Kalau dia belakang dia,",
+   "words": [
+    {
+     "w": "Kalau",
+     "s": 54.95,
+     "e": 55.45
+    },
+    {
+     "w": "dia",
+     "s": 55.45,
+     "e": 55.63
+    },
+    {
+     "w": "belakang",
+     "s": 55.63,
+     "e": 55.95
+    },
+    {
+     "w": "dia,",
+     "s": 55.95,
+     "e": 56.19
+    }
+   ]
+  },
+  {
+   "seg": "hd",
+   "from_pass": "p1",
+   "start": 56.45,
+   "end": 58.0,
+   "text": "kita main taktikal biasa.",
+   "words": [
+    {
+     "w": "kita",
+     "s": 56.45,
+     "e": 56.99
+    },
+    {
+     "w": "main",
+     "s": 56.99,
+     "e": 57.45
+    },
+    {
+     "w": "taktikal",
+     "s": 57.45,
+     "e": 57.71
+    },
+    {
+     "w": "biasa.",
+     "s": 57.71,
+     "e": 58.0
+    }
+   ]
+  },
+  {
+   "seg": "gantung",
+   "from_pass": "p1",
+   "start": 100.28,
+   "end": 101.36,
+   "text": "Ada gantung lagi 2 minit tau.",
+   "words": [
+    {
+     "w": "Ada",
+     "s": 100.28,
+     "e": 100.56
+    },
+    {
+     "w": "gantung",
+     "s": 100.56,
+     "e": 100.84
+    },
+    {
+     "w": "lagi",
+     "s": 100.84,
+     "e": 100.96
+    },
+    {
+     "w": "2",
+     "s": 100.96,
+     "e": 101.1
+    },
+    {
+     "w": "minit",
+     "s": 101.1,
+     "e": 101.28
+    },
+    {
+     "w": "tau.",
+     "s": 101.28,
+     "e": 101.36
+    }
+   ]
+  },
+  {
+   "seg": "gantung2",
+   "from_pass": "p1",
+   "start": 102.76,
+   "end": 103.52,
+   "text": "Ada 1 minit lagi.",
+   "words": [
+    {
+     "w": "Ada",
+     "s": 102.76,
+     "e": 103.04
+    },
+    {
+     "w": "1",
+     "s": 103.04,
+     "e": 103.18
+    },
+    {
+     "w": "minit",
+     "s": 103.18,
+     "e": 103.38
+    },
+    {
+     "w": "lagi.",
+     "s": 103.38,
+     "e": 103.52
+    }
+   ]
+  },
+  {
+   "seg": "bench",
+   "from_pass": "p1",
+   "start": 106.53,
+   "end": 107.39,
+   "text": "Awal sangat lompat.",
+   "words": [
+    {
+     "w": "Awal",
+     "s": 106.53,
+     "e": 106.89
+    },
+    {
+     "w": "sangat",
+     "s": 106.89,
+     "e": 106.99
+    },
+    {
+     "w": "lompat.",
+     "s": 106.99,
+     "e": 107.39
+    }
+   ]
+  },
+  {
+   "seg": "bench",
+   "from_pass": "p1",
+   "start": 107.49,
+   "end": 109.23,
+   "text": "Kau tengok dia lompat, kau dah lompat dah.",
+   "words": [
+    {
+     "w": "Kau",
+     "s": 107.49,
+     "e": 107.81
+    },
+    {
+     "w": "tengok",
+     "s": 107.81,
+     "e": 108.05
+    },
+    {
+     "w": "dia",
+     "s": 108.05,
+     "e": 108.15
+    },
+    {
+     "w": "lompat,",
+     "s": 108.15,
+     "e": 108.59
+    },
+    {
+     "w": "kau",
+     "s": 108.59,
+     "e": 108.71
+    },
+    {
+     "w": "dah",
+     "s": 108.71,
+     "e": 108.85
+    },
+    {
+     "w": "lompat",
+     "s": 108.85,
+     "e": 109.17
+    },
+    {
+     "w": "dah.",
+     "s": 109.17,
+     "e": 109.23
+    }
+   ]
+  },
+  {
+   "seg": "bench",
+   "from_pass": "p1",
+   "start": 109.53,
+   "end": 110.67,
+   "text": "Kau tengok dia lompat, kau stay dulu.",
+   "words": [
+    {
+     "w": "Kau",
+     "s": 109.53,
+     "e": 109.85
+    },
+    {
+     "w": "tengok",
+     "s": 109.85,
+     "e": 110.01
+    },
+    {
+     "w": "dia",
+     "s": 110.01,
+     "e": 110.07
+    },
+    {
+     "w": "lompat,",
+     "s": 110.07,
+     "e": 110.27
+    },
+    {
+     "w": "kau",
+     "s": 110.31,
+     "e": 110.35
+    },
+    {
+     "w": "stay",
+     "s": 110.35,
+     "e": 110.51
+    },
+    {
+     "w": "dulu.",
+     "s": 110.51,
+     "e": 110.67
+    }
+   ]
+  }
+ ]
+}

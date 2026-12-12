@@ -26,6 +26,8 @@ export type EditConfig = {
 	/** Face boxes taller than this are treated as false positives in QA (default 320 px). */
 	maxFaceHeight?: number;
 	Graphics: React.FC;
+	/** Optional full-frame looks (flashes, tints) drawn with the grade; skipped by the face QA pass. */
+	Fx?: React.FC;
 	shakeHits: number[];
 	cues: Cue[];
 	/** Extra per-output-frame dialogue gain (clip gain automation). */

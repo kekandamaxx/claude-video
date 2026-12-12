@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- X-Shark title stinger (2.8 s, transparent). Rendered by HyperFrames to ProRes 4444 and
+     composited by Remotion over the 'title' segment. Everything stays inside y 260-760
+     (faces in that shot sit at y 844-1100; TikTok/IG UI owns y < 250). -->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Anton'; src: url('assets/anton-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+      @font-face { font-family: 'Montserrat'; src: url('assets/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+      @font-face { font-family: 'Montserrat'; src: url('assets/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+      :root { --yellow: #FFD400; --navy: #0A1633; --pink: #FF3EA5; --cyan: #16C7F2; --lime: #9BE22D; --orange: #FF8A1F; --blue: #3D5AFE; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; }
+      .abs { position: absolute; }
+      /* VHS rewind tag, top-left of the safe area */
+      #rew { left: 80px; top: 268px; display: flex; align-items: center; gap: 14px; font-family: 'Montserrat'; font-weight: 900; font-size: 34px; letter-spacing: 6px; color: #fff; text-shadow: 3px 0 var(--pink), -3px 0 var(--cyan); }
+      #rew .tri { width: 0; height: 0; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-right: 24px solid #fff; filter: drop-shadow(3px 0 var(--pink)) drop-shadow(-3px 0 var(--cyan)); }
+      #scan { left: 70px; top: 260px; width: 880px; height: 560px; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.10) 0 2px, rgba(0,0,0,0) 2px 7px); mix-blend-mode: screen; }
+      #bar { left: 70px; top: 330px; width: 880px; height: 46px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0) 100%); filter: blur(4px); }
+      /* Logo block */
+      #logo { left: 70px; top: 290px; width: 880px; height: 320px; overflow: hidden; padding-top: 10px; }
+      #word { position: absolute; left: 0; top: 0; width: 880px; text-align: center; font-family: 'Anton'; font-size: 212px; line-height: 1; color: var(--yellow); letter-spacing: 4px;
+              -webkit-text-stroke: 14px var(--navy); paint-order: stroke fill; text-shadow: 0 12px 0 var(--navy), 0 22px 40px rgba(0,0,0,0.5); clip-path: inset(0 100% 0 0); }
+      #fin { position: absolute; left: -200px; top: 34px; width: 190px; height: 190px; }
+      #stripe { position: absolute; left: 120px; top: 238px; width: 640px; height: 18px; display: flex; border-radius: 9px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,0.4); transform-origin: left center; }
+      #stripe i { flex: 1; }
+      #hb { position: absolute; left: 0; top: 268px; width: 880px; text-align: center; font-family: 'Montserrat'; font-weight: 900; font-size: 46px; letter-spacing: 22px; color: #fff; text-shadow: 0 4px 0 var(--navy), 0 10px 24px rgba(0,0,0,0.5); }
+      #pill { left: 120px; top: 620px; width: 780px; display: flex; justify-content: center; }
+      #pill span { padding: 12px 28px; border-radius: 999px; background: rgba(10,22,51,0.9); border: 4px solid var(--yellow); color: #fff; font-family: 'Montserrat'; font-weight: 900; font-size: 32px; letter-spacing: 3px; text-transform: uppercase; box-shadow: 0 10px 24px rgba(0,0,0,0.4); white-space: nowrap; }
+      #pill b { color: var(--yellow); }
+      #tag { left: 120px; top: 700px; width: 780px; display: flex; justify-content: center; gap: 14px; }
+      #tag span { padding: 8px 20px; border-radius: 12px; font-family: 'Montserrat'; font-weight: 900; font-size: 28px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); box-shadow: 0 8px 18px rgba(0,0,0,0.35); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.8" data-width="1080" data-height="1920">
+      <div id="scan" class="abs"></div>
+      <div id="bar" class="abs"></div>
+      <div id="rew" class="abs"><div class="tri"></div><div class="tri"></div><span>FLASHBACK</span></div>
+      <div id="logo" class="abs">
+        <div id="word">X-SHARK</div>
+        <svg id="fin" viewBox="0 0 100 100">
+          <path d="M8 92 C 30 70, 42 36, 46 6 C 66 30, 84 62, 94 92 Z" fill="#0A1633" />
+          <path d="M18 92 C 36 72, 46 44, 49 20 C 63 40, 76 64, 84 92 Z" fill="#16C7F2" />
+          <path d="M46 6 C 52 30, 54 60, 52 92" stroke="#fff" stroke-width="3" fill="none" opacity="0.6" />
+        </svg>
+        <div id="stripe"><i style="background:#FF3EA5"></i><i style="background:#FF8A1F"></i><i style="background:#FFD400"></i><i style="background:#9BE22D"></i><i style="background:#16C7F2"></i><i style="background:#3D5AFE"></i></div>
+        <div id="hb">HANDBALL</div>
+      </div>
+      <div id="pill" class="abs"><span>Alumni Handball UMPSA · <b>2010–2023</b></span></div>
+      <div id="tag" class="abs"><span style="background:#FFD400">Main fun-fun</span><span style="background:#16C7F2">Kenang kenangan</span></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // 0.00-0.55: VHS flashback tag + scanlines + rolling bar
+      tl.fromTo('#scan', { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0);
+      tl.to('#scan', { opacity: 0, duration: 0.3 }, 0.55);
+      tl.fromTo('#bar', { y: -60, opacity: 0.9 }, { y: 420, opacity: 0, duration: 0.6, ease: 'none' }, 0);
+      tl.fromTo('#rew', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.12 }, 0);
+      tl.to('#rew', { opacity: 0.25, duration: 0.05, yoyo: true, repeat: 5 }, 0.15);
+      tl.to('#rew', { opacity: 0, x: -20, duration: 0.15 }, 0.65);
+      // 0.30-0.95: the fin sweeps across and wipes the word in behind it
+      tl.fromTo('#fin', { x: 0, y: 30, rotation: -8 }, { x: 1450, y: 0, rotation: 6, duration: 0.8, ease: 'power2.inOut' }, 0.3);
+      tl.set('#fin', { opacity: 0 }, 1.12);
+      tl.fromTo('#word', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.62, ease: 'power2.inOut' }, 0.34);
+      tl.fromTo('#word', { scale: 1.12 }, { scale: 1, duration: 0.5, ease: 'back.out(2.2)' }, 0.92);
+      // 0.95-1.40: jersey stripe + HANDBALL
+      tl.fromTo('#stripe', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.out' }, 0.95);
+      tl.fromTo('#hb', { opacity: 0, letterSpacing: '60px' }, { opacity: 1, letterSpacing: '22px', duration: 0.4, ease: 'power3.out' }, 1.0);
+      // 1.25-1.70: alumni pill + tags
+      tl.fromTo('#pill', { y: 40, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 1.25);
+      tl.fromTo('#tag span:nth-child(1)', { y: 30, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: -3, duration: 0.3, ease: 'back.out(2.5)' }, 1.45);
+      tl.fromTo('#tag span:nth-child(2)', { y: 30, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 3, duration: 0.3, ease: 'back.out(2.5)' }, 1.55);
+      // 2.45-2.80: exit up
+      tl.to(['#logo', '#pill', '#tag'], { y: -24, opacity: 0, duration: 0.3, ease: 'power2.in', stagger: 0.04 }, 2.42);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

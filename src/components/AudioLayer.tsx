@@ -11,6 +11,8 @@ const HIT: Record<string, number> = {
 	pop_hard: 0, pop_light: 0.02, riser: 2.53, swoosh_accent: 0.11, swoosh_wind: 0.43,
 	tick: 0.66, whoosh_cine: 0.71, whoosh_fast: 1.07, zoom_impact: 0.41, heartbeat: 0.09,
 	buzzer: 0.05, crowd: 0, whoosh_hit: 3.16,
+	whistle: 0.11, rewind_fast: 1.43, flashback: 1.96, shutter: 0.1, cheer_short: 0.56, cheer_big: 0.73,
+	vinyl_stop: 0.02, bells: 0.04, sweep_small: 0.27,
 };
 
 const SFX_UNDER_SPEECH = 0.2; // -14 dB extra on the SFX bus while a word is spoken

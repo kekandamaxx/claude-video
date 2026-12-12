@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- X-Shark end card (4.0 s, transparent) over the frozen, dimmed last frame. Stays in y 270-900:
+     the coach's face in that frame sits at y 1100-1230 and the far players at y >= 842. -->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Anton'; src: url('assets/anton-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+      @font-face { font-family: 'Montserrat'; src: url('assets/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+      @font-face { font-family: 'Montserrat'; src: url('assets/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+      :root { --yellow: #FFD400; --navy: #0A1633; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; }
+      .abs { position: absolute; }
+      .line { left: 70px; width: 880px; text-align: center; font-family: 'Anton'; line-height: 1; text-transform: uppercase; -webkit-text-stroke: 12px var(--navy); paint-order: stroke fill; text-shadow: 0 9px 0 var(--navy), 0 18px 36px rgba(0,0,0,0.55); }
+      #l1 { top: 300px; font-size: 112px; color: #fff; white-space: nowrap; }
+      #l2 { top: 428px; font-size: 96px; color: var(--yellow); white-space: nowrap; }
+      #stripe { left: 220px; top: 566px; width: 580px; height: 16px; display: flex; border-radius: 8px; overflow: hidden; transform-origin: center; box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
+      #stripe i { flex: 1; }
+      #brand { left: 70px; top: 612px; width: 880px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+      #brand .fin { width: 86px; height: 86px; }
+      #brand .name { font-family: 'Anton'; font-size: 92px; color: var(--yellow); letter-spacing: 3px; -webkit-text-stroke: 10px var(--navy); paint-order: stroke fill; text-shadow: 0 7px 0 var(--navy); }
+      #brand .hb { font-family: 'Montserrat'; font-weight: 900; font-size: 38px; letter-spacing: 12px; color: #fff; text-shadow: 0 4px 0 var(--navy); align-self: flex-end; padding-bottom: 14px; }
+      #alumni { left: 120px; top: 740px; width: 780px; display: flex; justify-content: center; }
+      #alumni span { padding: 12px 28px; border-radius: 999px; background: rgba(10,22,51,0.9); border: 4px solid var(--yellow); color: #fff; font-family: 'Montserrat'; font-weight: 900; font-size: 32px; letter-spacing: 3px; text-transform: uppercase; white-space: nowrap; }
+      #alumni b { color: var(--yellow); }
+      #thanks { left: 120px; top: 826px; width: 780px; text-align: center; font-family: 'Montserrat'; font-weight: 800; font-size: 30px; letter-spacing: 2px; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,0.8); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="l1" class="abs line">Main fun-fun.</div>
+      <div id="l2" class="abs line">Kenangan selamanya.</div>
+      <div id="stripe" class="abs"><i style="background:#FF3EA5"></i><i style="background:#FF8A1F"></i><i style="background:#FFD400"></i><i style="background:#9BE22D"></i><i style="background:#16C7F2"></i><i style="background:#3D5AFE"></i></div>
+      <div id="brand" class="abs">
+        <svg class="fin" viewBox="0 0 100 100"><path d="M8 92 C 30 70, 42 36, 46 6 C 66 30, 84 62, 94 92 Z" fill="#0A1633" /><path d="M18 92 C 36 72, 46 44, 49 20 C 63 40, 76 64, 84 92 Z" fill="#16C7F2" /></svg>
+        <div class="name">X-SHARK</div><div class="hb">HANDBALL</div>
+      </div>
+      <div id="alumni" class="abs"><span>Alumni Handball UMPSA · <b>2010–2023</b></span></div>
+      <div id="thanks" class="abs">Terima kasih geng, jumpa lagi di court.</div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#l1', { y: 80, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, 0.1);
+      tl.fromTo('#l2', { y: 80, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, 0.45);
+      tl.fromTo('#stripe', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: 'power3.out' }, 0.85);
+      tl.fromTo('#brand', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 1.05);
+      tl.fromTo('#brand .fin', { x: -60, rotation: -15 }, { x: 0, rotation: 0, duration: 0.5, ease: 'back.out(2)' }, 1.05);
+      tl.fromTo('#alumni', { y: 30, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 1.35);
+      tl.fromTo('#thanks', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.7);
+      tl.to('#root', { opacity: 0, duration: 0.35 }, 3.62);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
