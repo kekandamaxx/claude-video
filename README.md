@@ -7,7 +7,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `TimeoutEdit` | `IMG_7678.MOV`, handball timeout talk | 42.9 s → 25.0 s | final delivered, all corrections confirmed |
 | `SemifinalEdit` | `IMG_7546.MOV`, pep talk before the semifinal | 89.3 s → 45.7 s | final delivered, all corrections confirmed |
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
-| `DebriefEdit` | 9 iPhone HDR clips, talk after a 5-1 loss, ending in the huddle | 158.6 s reel → 57.3 s | preview awaiting approval |
+| `DebriefEdit` | 9 iPhone HDR clips, talk after a 5-1 loss, ending in the huddle | 158.6 s reel → 57.3 s | final delivered |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
 
@@ -94,9 +94,9 @@ scripts/debrief/render.sh final                   # only after the preview is ap
 
 Not used: lines that name a player's mistake, talk about other teams, and lines that four transcription passes could not agree on.
 
-QA results: 0 of 1719 frames with an overlay on a face or outside the safe area. 167 words with a median of 16.8 dB and a minimum of 8.5 dB over music + SFX. Preview at −14.0 LUFS, −1.3 dBTP.
+QA results: 0 of 1719 frames with an overlay on a face or outside the safe area. 167 words with a median of 16.8 dB and a minimum of 8.5 dB over music + SFX. Final at −14.0 LUFS, −1.3 dBTP.
 
-To confirm: "3 session, 24 session pun", "Nak kata final ni", "Kalau terlepas kita di final, tahun ni pun kita boleh di final", and 5-1 shown as the opponent leading.
+Shown in the approved preview, not separately confirmed: "3 session, 24 session pun", "Nak kata final ni", "Kalau terlepas kita di final, tahun ni pun kita boleh di final", and 5-1 shown as the opponent leading.
 
 ## VivaEdit: edit decisions (21.1 s)
 
