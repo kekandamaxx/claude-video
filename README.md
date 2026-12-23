@@ -7,6 +7,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `TimeoutEdit` | `IMG_7678.MOV`, handball timeout talk | 42.9 s → 25.0 s | final delivered, all corrections confirmed |
 | `SemifinalEdit` | `IMG_7546.MOV`, pep talk before the semifinal | 89.3 s → 45.7 s | final delivered, all corrections confirmed |
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
+| `DebriefEdit` | 9 iPhone HDR clips, talk after a 5-1 loss, ending in the huddle | 158.6 s reel → 57.3 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
 
@@ -44,6 +45,58 @@ The refactor to multiple compositions was checked against the delivered `Timeout
 - Voice chain: high-pass at 90 Hz, gentle FFT denoise, −2 dB at 250 Hz, +3 dB at 3.4 kHz, 3:1 compression, normalised to −14 LUFS.
 - Music: Mixkit "Epical Drums 02", with a 1–4 kHz pocket carved out for the voice. It sits at 0.10 under speech and 0.28 in gaps. The SFX bus is side-chained to the same speech envelope at −14 dB.
 - Every kept word must be at least 8 dB above music+SFX (`word_snr.py`).
+
+## DebriefEdit: edit decisions (57.3 s)
+
+Nine clips are joined into one reel (`master.mp4`, 4759 frames), so the engine still sees a single source; the `reel` visual shows another moment of it under running dialogue. The iPhone HDR (HLG) footage is tone-mapped to BT.709.
+
+The motion graphics are a **HyperFrames** composition (`hyperframes/debrief/`, HTML + GSAP), rendered to a transparent WebM and composited by Remotion. Both read the same beats from `src/edits/debrief/moments.ts`, so graphics, SFX and captions cannot drift apart. Re-run `overlay.sh` after any change to `edl.ts` or `moments.ts`.
+
+```bash
+DF_PY=/path/to/deepfilternet-venv/bin/python scripts/debrief/prepare.sh /path/to/clips
+scripts/debrief/render.sh preview                 # KEEP_PICTURE=1 after a mix-only change
+python3 scripts/overlap_qa.py DebriefEdit
+scripts/stems.sh DebriefEdit && python3 scripts/debrief/word_snr.py
+scripts/debrief/render.sh final                   # only after the preview is approved
+```
+
+| Out (s) | Source | Speech |
+|---|---|---|
+| 0.00 | IMG_7301 10.77–13.23 | So bila kita nak buat comeback ni susah |
+| 2.47 | IMG_7301 3.57–6.67 | Kita nak ikut dia main sebab dia nak main laju kita nak ikut laju |
+| 5.57 | IMG_7301 7.47–8.97 | So bila kita ikut dia laju |
+| 7.07 | IMG_7301 9.43–10.43 | Kita kena 5-1 tu |
+| 8.07 | IMG_7301 15.10–17.00 | Kita kena sabar dah cakap banyak kali dah |
+| 9.97 | IMG_7301 17.67–19.63 | Kalau kita kena tinggal 3-4 biji ni |
+| 11.93 | IMG_7301 19.63–21.13 | Kita tak boleh tamak nak main laju kita |
+| 13.43 | IMG_7301 21.13–23.43 | Kita kena ambil satu satu satu |
+| 15.73 | IMG_7301 23.80–25.03 | Dapat gol sebiji tahan |
+| 16.97 | IMG_7301 25.80–28.83 | Lepas tu sangkut pergi lagi tahan ambil satu |
+| 20.00 | IMG_7302 4.30–7.20 | Kalau rasa confident you must come out |
+| 22.90 | IMG_7302 8.53–9.27 | Jangan tunggu |
+| 23.63 | IMG_7300 10.70–14.97 | Kita training 3 session 24 session pun kalau nak kalah kalah |
+| 27.90 | IMG_7300 6.57–7.70 | We have tried our best |
+| 29.03 | IMG_7300 8.13–9.53 | There's nothing we can do about it |
+| 30.43 | IMG_7303 0.60–2.27 | Nak kata final ni belum lagi |
+| 32.10 | IMG_7303 3.77–5.00 | Kita ada knockout round lagi |
+| 33.33 | IMG_7303 5.43–6.57 | Jauh lagi perjalanan kita |
+| 34.47 | IMG_7303 19.03–21.70 | Makin penat sebabnya kita kena main pula lagi besok |
+| 37.13 | IMG_7305 2.27–4.43 | So kita target final ni |
+| 39.30 | IMG_7305 5.20–6.37 | Masih ada lagi jalan |
+| 40.47 | IMG_7305 7.37–9.93 | Kalau terlepas kita di final tahun ni pun kita boleh di final |
+| 43.03 | IMG_7302 17.47–18.73 | Kita kena reset |
+| 44.30 | IMG_7308 19.67–20.87 | Reset reset reset reset |
+| 45.50 | IMG_7308 9.03–9.97 | Relax settle down |
+| 46.43 | IMG_7308 10.97–11.93 | Nanti kita pergi makan |
+| 47.40 | IMG_7308 14.93–16.00 | Semua berlapar kan |
+| 48.47 | IMG_7309 45.60–51.23 | (huddle: shout, 1 s of silence, roar) |
+| 54.10 | IMG_7309, half speed | slow-motion huddle, then the end card |
+
+Not used: lines that name a player's mistake, talk about other teams, and lines that four transcription passes could not agree on.
+
+QA results: 0 of 1719 frames with an overlay on a face or outside the safe area. 167 words with a median of 16.8 dB and a minimum of 8.5 dB over music + SFX. Preview at −14.0 LUFS, −1.3 dBTP.
+
+To confirm: "3 session, 24 session pun", "Nak kata final ni", "Kalau terlepas kita di final, tahun ni pun kita boleh di final", and 5-1 shown as the opponent leading.
 
 ## VivaEdit: edit decisions (21.1 s)
 

@@ -33,6 +33,8 @@ export type EditConfig = {
 	musicUnderSpeech: number;
 	musicInGaps: number;
 	sfxBus: number;
+	/** SFX gain factor while a word is spoken (default 0.2 = -14 dB). */
+	sfxUnderSpeech?: number;
 };
 
 const Ctx = createContext<EditConfig | null>(null);

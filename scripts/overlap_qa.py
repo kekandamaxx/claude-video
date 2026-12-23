@@ -12,8 +12,10 @@ def render(mode):
     subprocess.run(['npx', 'remotion', 'render', comp, out, f'--props={props}', '--scale=0.5', '--crf=8', '--muted', '--log=error'], check=True)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', out, '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W)
-faces = render('faces') > 128
-over = render('overlay') > 40
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(2) as pool:
+    f_, o_ = pool.map(render, ['faces', 'overlay'])
+faces, over = f_ > 128, o_ > 40
 n = min(len(faces), len(over))
 safe = np.zeros((H, W), bool); safe[125:720, 30:480] = True
 bad_face = []; bad_safe = []

@@ -11,9 +11,10 @@ const HIT: Record<string, number> = {
 	pop_hard: 0, pop_light: 0.02, riser: 2.53, swoosh_accent: 0.11, swoosh_wind: 0.43,
 	tick: 0.66, whoosh_cine: 0.71, whoosh_fast: 1.07, zoom_impact: 0.41, heartbeat: 0.09,
 	buzzer: 0.05, crowd: 0, whoosh_hit: 3.16,
+	impact_big: 2.17, whoosh_deep: 0.52, rewind: 0.4, drum_deep: 0.16, wood_hit: 0.05, sweep: 0.3, shield: 0.1, whistle: 0.11, cheer: 1.0,
 };
 
-const SFX_UNDER_SPEECH = 0.2; // -14 dB extra on the SFX bus while a word is spoken
+const SFX_UNDER_SPEECH = 0.2; // -14 dB extra on the SFX bus while a word is spoken (default)
 
 /** Gain curves derived from the edit's speech mask. */
 const buildMix = (e: EditConfig) => {
@@ -39,7 +40,7 @@ const buildMix = (e: EditConfig) => {
 	return {speechEnv, music};
 };
 
-const SfxCue: React.FC<{cue: Cue; speechEnv: number[]; total: number; bus: number}> = ({cue, speechEnv, total, bus}) => {
+const SfxCue: React.FC<{cue: Cue; speechEnv: number[]; total: number; bus: number; underSpeech: number}> = ({cue, speechEnv, total, bus, underSpeech}) => {
 	const hit = Math.round((HIT[cue.sfx] ?? 0) * FPS);
 	let start = cue.at - hit;
 	let trimBefore = Math.round((cue.trim ?? 0) * FPS);
@@ -58,7 +59,7 @@ const SfxCue: React.FC<{cue: Cue; speechEnv: number[]; total: number; bus: numbe
 					const fin = cue.fadeIn ? interpolate(f, [0, cue.fadeIn], [0, 1], clamp) : 1;
 					const fout = interpolate(f, [dur - 6, dur], [1, 0], clamp);
 					const end = interpolate(start + f, [total - 12, total - 1], [1, 0], clamp);
-					const duck = 1 - (1 - SFX_UNDER_SPEECH) * speechEnv[Math.min(start + f, total - 1)];
+					const duck = 1 - (1 - underSpeech) * speechEnv[Math.min(start + f, total - 1)];
 					return cue.vol * bus * duck * fin * fout * end;
 				}}
 			/>
@@ -93,7 +94,7 @@ export const AudioLayer: React.FC<{music: boolean; sfx: boolean; voice: boolean}
 					})
 				: null}
 			{music ? <Audio src={staticFile(e.media.music)} trimBefore={e.media.musicTrimFrames} volume={(f) => mix.music[Math.min(f, total - 1)]} /> : null}
-			{sfx ? e.cues.map((c, i) => <SfxCue key={i} cue={c} speechEnv={mix.speechEnv} total={total} bus={e.sfxBus} />) : null}
+			{sfx ? e.cues.map((c, i) => <SfxCue key={i} cue={c} speechEnv={mix.speechEnv} total={total} bus={e.sfxBus} underSpeech={e.sfxUnderSpeech ?? SFX_UNDER_SPEECH} />) : null}
 		</>
 	);
 };

@@ -4,21 +4,23 @@ import type {Visual} from '../lib/edl';
 import {clamp, pop, shake} from '../lib/anim';
 import {useEdit} from '../lib/edit';
 
-const Clip: React.FC<{src: string; srcFrom: number; len: number; zoomFrom: number; zoomTo: number; originY: number; first: boolean; visual?: Visual; preview?: boolean}> = ({src, srcFrom, len, zoomFrom, zoomTo, originY, first, visual, preview}) => {
+const Clip: React.FC<{src: string; srcFrom: number; len: number; zoomFrom: number; zoomTo: number; originY: number; originX?: number; punchIn?: boolean; first: boolean; visual?: Visual; preview?: boolean}> = ({src, srcFrom, len, zoomFrom, zoomTo, originY, originX = 540, punchIn = true, first, visual, preview}) => {
 	const f = useCurrentFrame();
+	const from = visual?.kind === 'reel' ? Math.round(visual.srcStart * 30) : srcFrom;
 	const drift = interpolate(f, [0, len], [zoomFrom, zoomTo], clamp);
 	// Punch-in on every cut: overshoot + motion blur settling in ~6 frames.
-	const p = first ? 1 : pop(f, 0, 14, 0.5);
+	const still = first || !punchIn;
+	const p = still ? 1 : pop(f, 0, 14, 0.5);
 	const punch = 1 + 0.1 * (1 - p);
-	const blur = first ? 0 : interpolate(f, [0, 5], [7, 0], clamp);
+	const blur = still ? 0 : interpolate(f, [0, 5], [7, 0], clamp);
 	return (
-		<AbsoluteFill style={{transform: `scale(${drift * punch})`, transformOrigin: `50% ${originY}px`, filter: `blur(${blur}px)`}}>
+		<AbsoluteFill style={{transform: `scale(${drift * punch})`, transformOrigin: `${originX}px ${originY}px`, filter: `blur(${blur}px)`}}>
 			{visual?.kind === 'image' ? (
 				<Img src={staticFile(visual.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			) : visual?.kind === 'video' ? (
 				<OffthreadVideo src={staticFile(preview ? visual.proxy : visual.master)} muted trimBefore={Math.round(visual.srcStart * 30)} trimAfter={Math.round(visual.srcStart * 30) + len} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			) : (
-				<OffthreadVideo src={src} muted trimBefore={srcFrom} trimAfter={srcFrom + len} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+				<OffthreadVideo src={src} muted trimBefore={from} trimAfter={from + len} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			)}
 		</AbsoluteFill>
 	);
@@ -27,8 +29,9 @@ const Clip: React.FC<{src: string; srcFrom: number; len: number; zoomFrom: numbe
 const FaceBoxes: React.FC<{offset: number}> = ({offset}) => {
 	const {edl, faces} = useEdit();
 	const frame = useCurrentFrame() + offset;
-	const t = edl.srcTimeAt(frame);
-	if (t === null || edl.segmentAt(frame)?.visual) return null;
+	const s = edl.segmentAt(frame);
+	const t = s?.visual?.kind === 'reel' ? s.visual.srcStart + (frame - s.outFrom) / 30 : edl.srcTimeAt(frame);
+	if (t === null || (s?.visual && s.visual.kind !== 'reel')) return null;
 	const near = faces.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a));
 	return (
 		<>
@@ -52,14 +55,14 @@ export const VideoLayer: React.FC<{src: string; guides: boolean; preview?: boole
 			<AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(1.03)`, filter: 'contrast(1.08) saturate(1.16) brightness(1.02)'}}>
 				{segs.map((s, i) => (
 					<Sequence key={s.id} from={s.outFrom} durationInFrames={s.len} name={`clip:${s.id}`}>
-						<Clip src={staticFile(src)} srcFrom={s.srcFrom} len={s.len} zoomFrom={s.zoomFrom} zoomTo={s.zoomTo} originY={origin(s)} first={i === 0} visual={s.visual} preview={preview} />
-						{guides ? <AbsoluteFill style={{transform: `scale(${s.zoomTo})`, transformOrigin: `50% ${origin(s)}px`}}><FaceBoxes offset={s.outFrom} /></AbsoluteFill> : null}
+						<Clip src={staticFile(src)} srcFrom={s.srcFrom} len={s.len} zoomFrom={s.zoomFrom} zoomTo={s.zoomTo} originY={origin(s)} originX={s.zoomOriginX} punchIn={s.cut !== 'clean'} first={i === 0} visual={s.visual} preview={preview} />
+						{guides ? <AbsoluteFill style={{transform: `scale(${s.zoomTo})`, transformOrigin: `${s.zoomOriginX ?? 540}px ${origin(s)}px`}}><FaceBoxes offset={s.outFrom} /></AbsoluteFill> : null}
 					</Sequence>
 				))}
 				{/* Outro: hold the last frame under the end card. */}
 				<Sequence from={e.edl.cutEnd} name="outro-freeze">
 					<Freeze frame={last.len - 1}>
-						<Clip src={staticFile(src)} srcFrom={last.srcFrom} len={last.len} zoomFrom={last.zoomFrom} zoomTo={last.zoomTo} originY={origin(last)} first visual={last.visual} preview={preview} />
+						<Clip src={staticFile(src)} srcFrom={last.srcFrom} len={last.len} zoomFrom={last.zoomFrom} zoomTo={last.zoomTo} originY={origin(last)} originX={last.zoomOriginX} first visual={last.visual} preview={preview} />
 					</Freeze>
 				</Sequence>
 			</AbsoluteFill>
@@ -76,7 +79,7 @@ export const CutFlash: React.FC = () => {
 	const {edl} = useEdit();
 	const frame = useCurrentFrame();
 	let o = 0;
-	for (const s of edl.segments.slice(1)) if (frame >= s.outFrom) o = Math.max(o, interpolate(frame, [s.outFrom, s.outFrom + 4], [0.55, 0], clamp));
+	for (const s of edl.segments.slice(1)) if ((s.cut ?? 'flash') === 'flash' && frame >= s.outFrom) o = Math.max(o, interpolate(frame, [s.outFrom, s.outFrom + 4], [0.55, 0], clamp));
 	return <AbsoluteFill style={{background: '#fff', opacity: o, mixBlendMode: 'screen'}} />;
 };
 
@@ -87,16 +90,16 @@ export const FaceMask: React.FC = () => {
 	const frame = useCurrentFrame();
 	const sh = shake(frame, e.shakeHits, 14, 7);
 	const s = e.edl.segmentAt(frame);
-	if (!s || s.visual) return null; // B-roll / stills carry no detected faces
+	if (!s || (s.visual && s.visual.kind !== 'reel')) return null; // B-roll / stills carry no detected faces
 	const f = frame - s.outFrom;
 	const drift = interpolate(f, [0, s.len], [s.zoomFrom, s.zoomTo], clamp);
-	const p = s.outFrom === 0 ? 1 : pop(f, 0, 14, 0.5);
+	const p = s.outFrom === 0 || s.cut === 'clean' ? 1 : pop(f, 0, 14, 0.5);
 	const z = drift * (1 + 0.1 * (1 - p));
-	const t = (s.srcFrom + f) / 30;
+	const t = s.visual?.kind === 'reel' ? s.visual.srcStart + f / 30 : (s.srcFrom + f) / 30;
 	const near = e.faces.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a));
 	return (
 		<AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(1.03)`}}>
-			<AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `50% ${s.zoomOriginY ?? e.zoomOriginY}px`}}>
+			<AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `${s.zoomOriginX ?? 540}px ${s.zoomOriginY ?? e.zoomOriginY}px`}}>
 				{near.faces
 					.filter((b) => b[4] >= 0.7 && b[3] < (e.maxFaceHeight ?? 320))
 					.map((b, i) => (

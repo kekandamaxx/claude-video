@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>UMPSA debrief: transparent motion-graphics overlay</title>
+<!-- Everything lives in x 70-950, y 255-645: inside the TikTok/IG safe area and above every face.
+     Beats come from timing.js, exported from the Remotion edit. -->
+<script src="vendor/gsap.min.js"></script>
+<script src="timing.js"></script>
+<style>
+@font-face{font-family:Anton;src:url(vendor/anton.woff2) format("woff2")}
+@font-face{font-family:Mont;font-weight:800;src:url(vendor/montserrat-800.woff2) format("woff2")}
+:root{--gold:#ffc72c;--navy:#0a1633;--red:#ff2d3d;--green:#2be38b;--white:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton;color:var(--white);text-transform:uppercase}
+.sc{position:absolute;left:70px;top:255px;width:880px;height:390px;opacity:0;visibility:hidden}
+.big{position:absolute;white-space:nowrap;line-height:1;text-shadow:0 7px 0 var(--navy),0 0 3px var(--navy),0 16px 34px rgba(0,0,0,.55);-webkit-text-stroke:10px var(--navy);paint-order:stroke fill}
+.ui{font-family:Mont;font-weight:800;letter-spacing:2px}
+.c{left:0;width:880px;text-align:center}
+.gold{color:var(--gold)}.red{color:var(--red)}
+.big span{display:inline-block}
+.board{position:absolute;left:90px;top:58px;width:700px;height:300px;border-radius:26px;background:linear-gradient(180deg,#101f47,#070f24);border:6px solid #24386f;box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.6)}
+.digit{position:absolute;top:66px;width:190px;height:204px;border-radius:14px;background:#03070f;overflow:hidden;box-shadow:inset 0 0 26px #000}
+.reel{position:absolute;left:0;top:0;width:190px}
+.reel div{height:204px;line-height:204px;text-align:center;font-size:180px;color:var(--gold);text-shadow:0 0 26px rgba(255,199,44,.55)}
+.digit:after{content:"";position:absolute;left:0;right:0;top:101px;height:3px;background:rgba(0,0,0,.65)}
+.lab{position:absolute;top:16px;width:190px;text-align:center;font:800 32px Mont;letter-spacing:3px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="57.3" data-width="1080" data-height="1920">
+
+<!-- 1 HOOK -->
+<div class="sc" id="hook">
+  <div class="big c" id="h0" style="top:6px;font-size:76px">Nak buat</div>
+  <div class="big c gold" id="h1" style="top:84px;font-size:188px"><span>C</span><span>O</span><span>M</span><span>E</span><span>B</span><span>A</span><span>C</span><span>K</span><span>?</span></div>
+  <div id="stamp" style="position:absolute;left:210px;top:216px;width:460px;height:150px;background:var(--red);border-radius:14px;border:7px solid #fff;font-size:124px;line-height:136px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.5)">Susah.</div>
+</div>
+
+<!-- 2 PACE GAUGE -->
+<div class="sc" id="pace">
+  <svg style="position:absolute;left:0;top:20px;overflow:visible" width="430" height="330" viewBox="0 0 430 330">
+    <path d="M35 285 A180 180 0 0 1 395 285 Z" fill="#081230" stroke="#24386f" stroke-width="6"/>
+    <path d="M62 270 A154 154 0 0 1 368 270" fill="none" stroke="#24386f" stroke-width="30"/>
+    <path id="arc" d="M62 270 A154 154 0 0 1 368 270" fill="none" stroke="var(--gold)" stroke-width="30" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path id="arcR" d="M62 270 A154 154 0 0 1 368 270" fill="none" stroke="var(--red)" stroke-width="30" pathLength="100" stroke-dasharray="24 100" stroke-dashoffset="-76" opacity="0"/>
+    <g id="needle"><path d="M207 270 L215 132 L223 270 Z" fill="#fff"/></g>
+    <circle cx="215" cy="270" r="22" fill="#fff"/><circle cx="215" cy="270" r="9" fill="var(--navy)"/>
+  </svg>
+  <div class="big" id="p1" style="left:450px;top:56px;font-size:116px">Dia laju</div>
+  <div class="big gold" id="p2" style="left:450px;top:196px;font-size:76px">Kita ikut laju</div>
+</div>
+
+<!-- 3 SCOREBOARD 5-1 (returns for the reset) -->
+<div class="sc" id="score">
+  <div class="board" id="board">
+    <div class="lab" style="left:62px">Lawan</div><div class="lab gold" style="left:436px">UMPSA</div>
+    <div class="digit" style="left:62px"><div class="reel" id="dL"></div></div>
+    <div class="digit" style="left:436px"><div class="reel" id="dR"></div></div>
+    <div style="position:absolute;left:252px;width:184px;top:96px;text-align:center;font-size:130px;line-height:1">–</div>
+    <div id="alarm" style="position:absolute;inset:-6px;border-radius:26px;border:10px solid var(--red);opacity:0"></div>
+    <div id="fresh" style="position:absolute;inset:-6px;border-radius:26px;border:10px solid var(--green);opacity:0"></div>
+  </div>
+</div>
+
+<!-- 4 SABAR -->
+<div class="sc" id="sabar">
+  <div class="big c echo" style="top:92px;font-size:200px;color:#7a5c0c">Sabar</div>
+  <div class="big c echo" style="top:62px;font-size:200px;color:#b98a14">Sabar</div>
+  <div class="big c gold" id="sab" style="top:30px;font-size:200px">Sabar</div>
+</div>
+
+<!-- 5 3-4 BIJI / TAMAK -->
+<div class="sc" id="biji">
+  <div class="big c" id="b0" style="top:0;font-size:80px">Tinggal</div>
+  <div class="big c gold" id="b1" style="top:92px;font-size:190px">3–4 biji</div>
+  <div id="dots" style="position:absolute;left:230px;top:300px;width:420px;height:80px;display:flex;justify-content:space-between"></div>
+</div>
+<div class="sc" id="tamak">
+  <div class="big c" id="t0" style="top:14px;font-size:88px">Jangan</div>
+  <div class="big c red" id="t1" style="top:116px;font-size:226px">Tamak</div>
+  <div id="strike" style="position:absolute;left:170px;top:226px;width:540px;height:22px;background:#fff;border:5px solid var(--navy);border-radius:12px;transform-origin:0 50%"></div>
+</div>
+
+<!-- 6 STAIRS -->
+<div class="sc" id="stairs">
+  <div class="st" style="position:absolute;left:20px;top:270px;width:270px;height:112px"></div>
+  <div class="st" style="position:absolute;left:304px;top:196px;width:270px;height:186px"></div>
+  <div class="st" style="position:absolute;left:588px;top:122px;width:270px;height:260px"></div>
+  <svg id="ball" width="104" height="104" viewBox="0 0 100 100" style="position:absolute;left:0;top:0;overflow:visible"><circle cx="50" cy="50" r="45" fill="#fff" stroke="var(--navy)" stroke-width="7"/><path d="M50 5C28 30 28 70 50 95M50 5C72 30 72 70 50 95M7 38C35 52 65 52 93 38" fill="none" stroke="var(--navy)" stroke-width="6"/></svg>
+</div>
+
+<!-- 7 GOL / TAHAN LOOP -->
+<div class="sc" id="loop">
+  <svg style="position:absolute;inset:0;overflow:visible" width="880" height="390" viewBox="0 0 880 390">
+    <path id="arcT" d="M290 120 C370 40 510 40 590 120" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path id="arcB" d="M590 270 C510 350 370 350 290 270" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path id="hdT" d="M560 92 L606 134 L604 74 Z" fill="#fff"/><path id="hdB" d="M320 298 L274 256 L276 316 Z" fill="#fff"/>
+  </svg>
+  <div class="nd" id="nG" style="position:absolute;left:20px;top:85px;width:280px;height:220px"><div class="nb">Gol</div></div>
+  <div class="nd" id="nT" style="position:absolute;left:580px;top:85px;width:280px;height:220px"><div class="nb">Tahan</div></div>
+  <div class="big" id="plus" style="left:372px;top:128px;width:136px;text-align:center;font-size:120px;color:var(--gold)">+1</div>
+</div>
+
+<!-- 8 CONFIDENT -->
+<div class="sc" id="conf">
+  <div class="big c" id="c0" style="top:14px;font-size:112px">Confident?</div>
+  <div class="big c gold" id="c1" style="top:146px;font-size:206px">Come out!</div>
+</div>
+<div class="sc" id="jangan"><div class="big c" style="top:110px;font-size:138px">Jangan <span class="gold">tunggu</span></div></div>
+
+<!-- 9 TRAINING + BEST -->
+<div class="sc" id="train">
+  <div id="num" class="big gold" style="left:120px;top:14px;width:330px;text-align:right;font-size:310px">3</div>
+  <div class="big" id="ses" style="left:480px;top:142px;font-size:112px">Session</div>
+</div>
+<div class="sc" id="best">
+  <div class="big c" id="be" style="top:118px;font-size:98px"><span>We've</span> <span>tried</span> <span>our</span> <span class="gold">best</span></div>
+  <div id="line" style="position:absolute;left:190px;top:262px;width:500px;height:9px;border-radius:5px;background:var(--gold);transform-origin:50% 50%"></div>
+</div>
+
+<!-- 10 ROAD TO THE FINAL -->
+<div class="sc" id="road">
+  <svg style="position:absolute;inset:0;overflow:visible" width="880" height="390" viewBox="0 0 880 390">
+    <defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".55"/></filter></defs>
+    <g filter="url(#sh)">
+      <path id="rBase" d="M70 300 C190 300 200 160 330 180 S 520 330 620 250 S 700 120 770 116" fill="none" stroke="#0a1633" stroke-width="44" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <path id="rDash" d="M70 300 C190 300 200 160 330 180 S 520 330 620 250 S 700 120 770 116" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="20 20" opacity="0"/>
+      <path id="rGold" d="M70 300 C190 300 200 160 330 180 S 520 330 620 250 S 700 120 770 116" fill="none" stroke="var(--gold)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    </g>
+    <g id="nStart"><circle cx="70" cy="300" r="30" fill="#fff" stroke="#0a1633" stroke-width="9"/></g>
+    <g id="nKO"><circle cx="330" cy="180" r="38" fill="#ff2d3d" stroke="#fff" stroke-width="9"/></g>
+    <circle id="koRing" cx="330" cy="180" r="42" fill="none" stroke="#ff2d3d" stroke-width="8"/>
+    <g id="nF"><circle id="fDisc" cx="770" cy="116" r="66" fill="#33415f" stroke="#fff" stroke-width="9"/>
+      <g id="lock"><rect x="742" y="108" width="56" height="44" rx="8" fill="#fff"/><path d="M752 108v-14a18 18 0 0 1 36 0v14" fill="none" stroke="#fff" stroke-width="10"/></g>
+      <g id="cup" fill="#0a1633"><path d="M744 82h52v22c0 20-11 32-26 32s-26-12-26-32z"/><path d="M744 90h-13c0 20 6 28 18 30M796 90h13c0 20-6 28-18 30" fill="none" stroke="#0a1633" stroke-width="7"/><rect x="764" y="132" width="12" height="14"/><rect x="750" y="145" width="40" height="10" rx="3"/></g></g>
+    <g id="ret" fill="none" stroke="#ffc72c" stroke-width="10"><circle cx="770" cy="116" r="92"/><path d="M770 6v40M770 186v40M660 116h40M840 116h40"/></g>
+    <circle id="runner" r="24" fill="#fff" stroke="#0a1633" stroke-width="8"/>
+  </svg>
+  <div class="big" id="lKO" style="left:180px;top:44px;width:300px;text-align:center;font-size:74px">Knockout</div>
+  <div class="ui" id="lB" style="position:absolute;left:250px;top:238px;width:160px;text-align:center;font-size:32px;background:var(--red);border-radius:10px;padding:5px 0;letter-spacing:3px">Besok</div>
+  <div class="big" id="lF" style="left:660px;top:208px;width:200px;text-align:center;font-size:76px">Final</div>
+</div>
+
+<!-- 11 MAKAN -->
+<div class="sc" id="relax"><svg style="position:absolute;left:0;top:0;overflow:visible" width="880" height="390"><g id="rings" fill="none" stroke="#fff" stroke-width="6"><circle cx="440" cy="195" r="90"/><circle cx="440" cy="195" r="135"/><circle cx="440" cy="195" r="180"/></g></svg><div class="big c" style="top:118px;font-size:150px">Relax</div></div>
+<div class="sc" id="makan">
+  <svg style="position:absolute;left:300px;top:0;overflow:visible" width="280" height="230" viewBox="0 0 280 230" id="plate"><g stroke="#0a1633" stroke-width="7"><circle cx="140" cy="115" r="100" fill="#fff"/><circle cx="140" cy="115" r="66" fill="#ffc72c"/></g><g stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 5px 3px rgba(10,22,51,.8))"><path d="M8 30v50M-16 30v40q0 20 24 20t24-20V30M8 90v112M282 30v172M282 30q-30 30-24 88h24"/></g></svg>
+  <div class="big c" style="top:240px;font-size:124px" id="mk">Makan dulu</div>
+</div>
+
+<!-- 12 HUDDLE + END CARD -->
+<div class="sc" id="burst"><svg style="position:absolute;inset:0;overflow:visible" width="880" height="390"><g id="rays"></g></svg></div>
+<div class="sc" id="end">
+  <div class="big c gold" id="e1" style="top:52px;font-size:126px"><span>Satu.</span> <span>Satu.</span> <span>Satu.</span></div>
+  <div id="e2" style="position:absolute;left:190px;top:248px;width:500px;height:92px;line-height:80px;border-radius:14px;background:var(--navy);border:6px solid var(--gold);text-align:center;font-size:54px;letter-spacing:3px">UMPSA Handball</div>
+</div>
+</div>
+
+<style>
+.st{background:linear-gradient(180deg,#ffd75c,#f2a900);border:7px solid var(--navy);border-radius:14px 14px 6px 6px;box-shadow:0 16px 30px rgba(0,0,0,.45);color:var(--navy);font-size:84px;line-height:98px;text-align:center}
+.nb{width:100%;height:100%;border-radius:26px;background:#101f47;border:8px solid #fff;font-size:104px;line-height:200px;text-align:center;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+</style>
+<script>
+(() => {
+const {T,total}=window.TIMING, s=(k)=>T[k]/30, $=(q)=>document.querySelector(q), $$=(q)=>gsap.utils.toArray(q);
+const tl=gsap.timeline({paused:true});
+// Fill generated bits first.
+for (const id of ['#dL','#dR']) $(id).innerHTML=[0,1,2,3,4,5].map(n=>`<div>${n}</div>`).join('');
+$$('.st').forEach(e=>e.textContent='Satu');
+$('#dots').innerHTML=[0,1,2,3].map(i=>`<i class="dt" style="width:72px;height:72px;border-radius:50%;background:${i<3?'#fff':'rgba(255,255,255,.35)'};border:7px solid #0a1633"></i>`).join('');
+$('#rays').innerHTML=Array.from({length:26},(_,i)=>{const a=Math.PI+(i+.5)/26*Math.PI,r1=70,r2=230+(i%3)*50;return `<line class="ry" x1="${440+Math.cos(a)*r1}" y1="${240+Math.sin(a)*r1}" x2="${440+Math.cos(a)*r2*1.5}" y2="${240+Math.sin(a)*r2}" stroke="${i%2?'#ffc72c':'#fff'}" stroke-width="${i%3?10:16}" stroke-linecap="round" pathLength="100" stroke-dasharray="26 200" stroke-dashoffset="30"/>`}).join('');
+// Scene visibility: hard in, 4-frame out.
+const scene=(id,a,b)=>{tl.set(id,{autoAlpha:1,y:0},a);tl.to(id,{autoAlpha:0,duration:.1,ease:'none'},b-.1)};
+const slam=(q,t,from=1.9,d=.26)=>tl.fromTo(q,{scale:from,opacity:0},{scale:1,opacity:1,duration:d,ease:'back.out(2.2)'},t);
+const rise=(q,t,st=.03)=>tl.fromTo(q,{y:90,opacity:0},{y:0,opacity:1,duration:.32,ease:'back.out(1.7)',stagger:st},t);
+const jolt=(q,t,a=12)=>tl.fromTo(q,{x:-a},{x:0,duration:.45,ease:'elastic.out(1.4,.18)'},t);
+
+// 1 hook: readable from frame 0
+scene('#hook',0,s('hookEnd'));
+tl.fromTo('#h1 span',{y:16},{y:0,duration:.35,stagger:.03,ease:'power2.out'},0);
+tl.fromTo('#h1',{scale:1},{scale:1.06,duration:.3,ease:'back.out(3)'},s('comeback'));
+tl.set('#stamp',{opacity:0},0);
+tl.fromTo('#stamp',{scale:2.6,rotation:7,opacity:0},{scale:1,rotation:-5,opacity:1,duration:.16,ease:'power4.in'},s('susah')-.1);
+tl.to('#h1 span',{y:(i)=>[6,-8,10,-5,12,-10,7,-6,9][i],rotation:(i)=>[-5,4,-7,6,-4,8,-6,5,-9][i],duration:.12,ease:'power3.out'},s('susah')+.05);
+tl.to('#h1',{color:'#c9ced8',duration:.12},s('susah')+.05);
+// 2 gauge
+scene('#pace',s('ikut')+.1,s('bilaEnd'));
+tl.fromTo('#pace svg',{y:60,opacity:0},{y:0,opacity:1,duration:.3,ease:'back.out(1.6)'},s('ikut')+.1);
+tl.set('#needle',{svgOrigin:'215 270',rotation:-82},0);
+const g=(t,r,v)=>{tl.to('#needle',{rotation:r,duration:.4,ease:'back.out(2)'},t);tl.to('#arc',{strokeDashoffset:v,duration:.35,ease:'power2.out'},t)};
+g(s('ikut')+.35,-45,74);g(s('laju1'),8,46);g(s('laju2'),46,24);g(s('laju3'),76,24);
+tl.to('#arcR',{opacity:1,duration:.1},s('laju3'));
+tl.fromTo('#p1',{x:140,opacity:0},{x:0,opacity:1,duration:.25,ease:'power4.out'},s('laju1')-.08);
+tl.fromTo('#p2',{x:140,opacity:0},{x:0,opacity:1,duration:.25,ease:'power4.out'},s('laju2')-.08);
+tl.to('#p2',{color:'#ff2d3d',duration:.08},s('laju3'));jolt('#pace',s('laju3'),14);
+// 3 score
+const H=204,dig=(id,t,n,d=.22)=>tl.to(id,{y:-n*H,duration:d,ease:'back.out(1.3)'},t);
+scene('#score',s('limasatu'),s('limasatuEnd'));
+tl.fromTo('#board',{rotationX:-80,transformPerspective:900,opacity:0},{rotationX:0,opacity:1,duration:.24,ease:'back.out(1.5)'},s('limasatu'));
+dig('#dL',s('lima')-.06,5);dig('#dR',s('satuSkor')-.06,1);
+tl.fromTo('#alarm',{opacity:1},{opacity:0,duration:.16,repeat:2,ease:'none'},s('satuSkor')+.05);jolt('#board',s('satuSkor')+.05,16);
+// 4 sabar
+scene('#sabar',s('sabar')-.06,s('sabarEnd'));
+tl.fromTo('#sab',{scale:.6,opacity:0,letterSpacing:'0px'},{scale:1,opacity:1,letterSpacing:'0px',duration:.5,ease:'expo.out'},s('sabar')-.06);
+tl.set('.echo',{opacity:0},0);
+tl.fromTo($$('.echo').reverse(),{opacity:0,y:-30},{opacity:1,y:0,duration:.22,stagger:.3,ease:'back.out(2)'},s('dahCakap')+.12);
+// 5
+scene('#biji',s('tinggal')+.3,s('tamak')-.16);
+rise('#b0',s('tinggal')+.3);slam('#b1',s('biji')-.05,1.6);
+tl.fromTo('.dt',{scale:0},{scale:1,duration:.25,stagger:.08,ease:'back.out(3)'},s('biji')+.1);
+scene('#tamak',s('tamak')-.16,s('tamakEnd'));
+rise('#t0',s('tamak')-.16);slam('#t1',s('tamak')-.03,1.7);
+tl.fromTo('#strike',{scaleX:0,rotation:-7},{scaleX:1,rotation:-7,duration:.2,ease:'power4.out'},s('tamak')+.36);
+// 6 stairs
+scene('#stairs',s('satuSeg')+.05,s('satuEnd'));
+const st=$$('.st'),land=[[103,170],[387,96],[671,22]];
+tl.set(st,{opacity:0},0);tl.set('#ball',{x:-20,y:40,opacity:0},0);
+['s1','s2','s3'].forEach((k,i)=>{const t=s(k);
+  tl.fromTo(st[i],{y:150,opacity:0},{y:0,opacity:1,duration:.22,ease:'back.out(1.8)'},t-.12);
+  tl.to('#ball',{opacity:1,duration:.05},t-.2);
+  tl.to('#ball',{x:land[i][0]-20,duration:.24,ease:'none'},t-.2);
+  tl.to('#ball',{y:land[i][1]-62,duration:.12,ease:'power2.out'},t-.2);
+  tl.to('#ball',{y:land[i][1],duration:.12,ease:'power2.in'},t-.08);
+  tl.to('#ball',{scaleY:.8,transformOrigin:'50% 100%',duration:.05,yoyo:true,repeat:1},t+.04);
+});
+// 7 loop
+scene('#loop',s('gol')-.2,s('lagiEnd'));
+tl.set(['#hdT','#hdB','#plus'],{opacity:0},0);
+tl.fromTo('.nd',{scale:.5,opacity:0},{scale:1,opacity:1,duration:.24,stagger:.06,ease:'back.out(1.8)'},s('gol')-.2);
+const lit=(n,t,c)=>{tl.set(n+' .nb',{background:c,color:c==='#101f47'?'#fff':'#0a1633'},t);if(c!=='#101f47')tl.fromTo(n,{scale:1.16},{scale:1,duration:.3,ease:'back.out(3)'},t)};
+const off='#101f47',gold='#ffc72c',grn='#2be38b';
+const arr=(p,h,t)=>{tl.fromTo(p,{strokeDashoffset:100},{strokeDashoffset:0,duration:.25,ease:'power2.inOut'},t);tl.to(h,{opacity:1,duration:.06},t+.2)};
+lit('#nG',s('gol'),gold);arr('#arcT','#hdT',s('tahan1')-.22);lit('#nG',s('tahan1'),off);lit('#nT',s('tahan1'),grn);
+tl.to('#loop svg',{opacity:.25,duration:.1},s('sangkut'));lit('#nT',s('sangkut'),off);jolt('#loop',s('sangkut'),18);
+tl.to('#loop svg',{opacity:1,duration:.1},s('pergi')-.2);arr('#arcB','#hdB',s('pergi')-.2);lit('#nG',s('pergi'),gold);
+lit('#nG',s('tahan2'),off);lit('#nT',s('tahan2'),grn);lit('#nG',s('ambil')+.26,gold);slam('#plus',s('ambil')+.26,2);
+// 8 confident
+scene('#conf',s('confident')-.1,s('jangan')-.05);
+rise('#c0',s('confident')-.1);
+tl.fromTo('#c1',{scale:.2,opacity:0,rotation:-6},{scale:1,opacity:1,rotation:-3,duration:.26,ease:'back.out(2.4)'},s('comeOut')-.05);
+scene('#jangan',s('jangan')-.05,s('tungguEnd'));slam('#jangan .big',s('jangan')-.05,1.5,.2);
+// 9 training: the number climbs, then fades to grey on "kalah"
+scene('#train',s('sess3')-.1,s('best')-.12);
+slam('#num',s('sess3')-.08,1.5);rise('#ses',s('sess3')+.05);
+const n={v:3};tl.to(n,{v:24,duration:.4,ease:'power2.out',onUpdate:()=>{$('#num').textContent=Math.round(n.v)}},s('sess24')-.05);
+tl.to(['#num','#ses'],{color:'#8b93a5',opacity:.55,duration:.5},s('kalah')-.1);
+scene('#best',s('best')-.1,s('nothingEnd'));
+tl.fromTo('#be span',{opacity:0,y:26},{opacity:1,y:0,duration:.35,stagger:.1,ease:'power2.out'},s('best')-.1);
+tl.fromTo('#line',{scaleX:0},{scaleX:1,duration:1.1,ease:'power3.inOut'},s('best')+.3);
+// 10 road
+scene('#road',s('belum')+.1,s('roadEnd'));
+tl.set(['#nKO','#koRing','#lKO','#lB','#ret','#cup','#runner','#nStart'],{opacity:0},0);
+tl.fromTo('#nF',{scale:0,svgOrigin:'770 116'},{scale:1,duration:.3,ease:'back.out(2)'},s('final0')-.08);rise('#lF',s('final0'));
+tl.fromTo('#lock',{x:-9},{x:0,duration:.5,ease:'elastic.out(1.6,.16)'},s('belumLagi'));tl.to('#lock',{attr:{fill:'#ff2d3d'},duration:.01},s('belumLagi'));
+tl.to('#nStart',{opacity:1,duration:.1},s('knockout')-.3);tl.to('#rBase',{strokeDashoffset:58,duration:.3},s('knockout')-.3);
+tl.fromTo('#nKO',{opacity:0,scale:0,svgOrigin:'330 180'},{opacity:1,scale:1,duration:.28,ease:'back.out(2.4)'},s('knockout')-.05);slam('#lKO',s('knockout')-.05,1.5);
+tl.fromTo('#koRing',{opacity:1,scale:1,svgOrigin:'330 180'},{opacity:0,scale:2,duration:.6,ease:'power2.out'},s('knockout')+.05);
+tl.to('#rBase',{strokeDashoffset:0,duration:.8,ease:'power1.inOut'},s('jauh'));tl.to('#rDash',{opacity:.9,duration:.4},s('jauh')+.5);
+slam('#lB',s('besok')-.05,1.8);
+tl.fromTo('#koRing',{opacity:1,scale:1,svgOrigin:'330 180'},{opacity:0,scale:2,duration:.6,ease:'power2.out'},s('besok'));
+tl.fromTo('#ret',{opacity:0,scale:1.45,rotation:-70,svgOrigin:'770 116'},{opacity:1,scale:1.12,rotation:0,duration:.7,ease:'power3.out'},s('target')-.05);
+tl.to('#ret',{scale:.86,duration:.16,ease:'power4.in'},s('finalNi')-.1);
+tl.to('#fDisc',{attr:{fill:'#ffc72c'},duration:.08},s('finalNi')+.04);tl.to('#lock',{y:-50,opacity:0,duration:.25,ease:'power2.in'},s('finalNi')+.02);tl.to('#cup',{opacity:1,duration:.12},s('finalNi')+.14);
+tl.to('#lF',{color:'#ffc72c',duration:.1},s('finalNi')+.04);tl.to('#ret',{opacity:0,duration:.25},s('finalNi')+.45);
+tl.to('#rGold',{strokeDashoffset:58,duration:.6,ease:'power2.inOut'},s('jalan')-.35);
+const path=$('#rBase'),L=path.getTotalLength(),pr={p:0},put=()=>{const q=path.getPointAtLength(L*pr.p);gsap.set('#runner',{attr:{cx:q.x,cy:q.y}})};put();
+tl.to('#runner',{opacity:1,duration:.08},s('jalan')-.35);
+tl.to(pr,{p:.42,duration:.6,ease:'power2.inOut',onUpdate:put},s('jalan')-.35);
+const d2=s('final1')-s('terlepas')+.1;
+tl.to(pr,{p:.93,duration:d2,ease:'power2.inOut',onUpdate:put},s('terlepas')-.1);tl.to('#rGold',{strokeDashoffset:0,duration:d2,ease:'power2.inOut'},s('terlepas')-.1);
+tl.to('#runner',{opacity:0,duration:.1},s('final1'));
+tl.fromTo('#nF',{scale:1.22,svgOrigin:'770 116'},{scale:1,duration:.35,ease:'back.out(3)'},s('final1')+.02);
+tl.fromTo('#lF',{scale:1.35},{scale:1,duration:.3,ease:'back.out(3)'},s('final2')-.02);tl.fromTo('#nF',{scale:1.3,svgOrigin:'770 116'},{scale:1.06,duration:.35,ease:'back.out(3)'},s('final2'));
+// 11 reset: the 5-1 board rolls back to 0-0
+scene('#score',s('resetSeg'),s('resetEnd'));
+tl.fromTo('#board',{y:-50,opacity:0},{y:0,opacity:1,duration:.22,ease:'back.out(1.5)'},s('resetSeg'));
+tl.fromTo('#board',{filter:'brightness(1.8)'},{filter:'brightness(1)',duration:.3},s('reset0'));
+dig('#dL',s('r1')-.04,4,.14);dig('#dL',s('r2')-.04,2,.14);dig('#dL',s('r3')-.04,1,.14);dig('#dR',s('r3')-.04,0,.14);dig('#dL',s('r4')-.04,0,.14);
+tl.to('#fresh',{opacity:1,duration:.05},s('r4')+.06);tl.fromTo('#board',{scale:1.1},{scale:1,duration:.3,ease:'back.out(3)'},s('r4')+.04);
+scene('#relax',s('relax')+.02,s('makan')-.45);
+tl.fromTo('#rings circle',{scale:.6,opacity:.9,transformOrigin:'50% 50%'},{scale:1.05,opacity:.1,duration:.9,stagger:.12,ease:'sine.out'},s('relax'));
+scene('#makan',s('makan')-.42,s('laparEnd'));
+tl.fromTo('#plate',{y:80,scale:.6,opacity:0},{y:0,scale:1,opacity:1,duration:.35,ease:'back.out(2)'},s('makan')-.42);slam('#mk',s('makan')-.05,1.5);
+tl.to('#plate',{rotation:6,transformOrigin:'50% 50%',duration:.09,yoyo:true,repeat:5,ease:'sine.inOut'},s('lapar'));
+// 12 huddle bursts, then end card
+const burst=(t,e)=>{scene('#burst',t,e);tl.fromTo('.ry',{strokeDashoffset:30,opacity:1},{strokeDashoffset:-105,opacity:1,duration:.55,ease:'power3.out',stagger:{each:.004,from:'center'}},t)};
+burst(s('shout'),s('shout')+.6);burst(s('roar'),s('roar2'));burst(s('roar2'),s('roar2')+.6);
+scene('#end',s('outro')-.35,total/30+1);
+tl.fromTo('#e1 span',{scale:1.8,opacity:0},{scale:1,opacity:1,duration:.22,stagger:.3,ease:'back.out(2.2)'},s('outro')-.3);
+tl.fromTo('#e2',{y:50,opacity:0},{y:0,opacity:1,duration:.35,ease:'back.out(1.7)'},s('outro')+.7);
+window.__timelines=window.__timelines||{};window.__timelines.root=tl;
+})();
+</script>
+</body>
+</html>

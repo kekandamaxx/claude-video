@@ -16,6 +16,10 @@ export type SegmentDef = {
 	captionY?: number;
 	/** Zoom pivot (px from top); defaults to the edit's face-band centre. */
 	zoomOriginY?: number;
+	/** Horizontal zoom pivot (px from left); defaults to the frame centre. */
+	zoomOriginX?: number;
+	/** How the cut into this segment looks: 'flash' (default: punch + white flash), 'punch' (no flash) or 'clean' (plain jump cut). */
+	cut?: 'flash' | 'punch' | 'clean';
 	/** Picture from another source while the dialogue keeps running (J/L-cuts, B-roll, stills).
 	 *  Without it the picture comes from the edit's main clip at srcStart. */
 	visual?: Visual;
@@ -26,7 +30,9 @@ export type SegmentDef = {
 
 export type Visual =
 	| {kind: 'video'; master: string; proxy: string; srcStart: number}
-	| {kind: 'image'; src: string};
+	| {kind: 'image'; src: string}
+	/** Another moment of the edit's own main clip (multi-clip reels), so its face data still applies. */
+	| {kind: 'reel'; srcStart: number};
 
 export type Segment = SegmentDef & {srcFrom: number; len: number; outFrom: number};
 export type Word = {text: string; from: number; to: number; segId: string};

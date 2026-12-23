@@ -13,8 +13,9 @@ export const mainSchema = z.object({
 	music: z.boolean(),
 	sfx: z.boolean(),
 	voice: z.boolean(),
-	/** QA passes: 'faces' = filled face boxes only, 'overlay' = graphics + captions only (both on black). */
-	qa: z.enum(['off', 'faces', 'overlay']).optional(),
+	/** QA passes: 'faces' = filled face boxes only, 'overlay' = graphics + captions only (both on black);
+	 *  'audio' = sound only, so stems and mixes render without decoding any video. */
+	qa: z.enum(['off', 'faces', 'overlay', 'audio']).optional(),
 });
 
 export type MainProps = z.infer<typeof mainSchema>;
@@ -38,7 +39,7 @@ export const makeMain = (edit: EditConfig): React.FC<MainProps> => {
 			return (
 				<EditProvider edit={edit}>
 					<AbsoluteFill style={{background: '#000'}}>
-						{qa === 'faces' ? <FaceMask /> : (
+						{qa === 'audio' ? <AudioLayer music={music} sfx={sfx} voice={voice} /> : qa === 'faces' ? <FaceMask /> : (
 							<>
 								<G />
 								<Captions />
