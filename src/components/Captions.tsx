@@ -8,7 +8,7 @@ export const Captions: React.FC = () => {
 	const e = useEdit();
 	const frame = useCurrentFrame();
 	const chunk = e.edl.chunks.find((c) => frame >= c.from && frame < c.to);
-	if (!chunk) return null;
+	if (!chunk || e.captionsOff?.includes(chunk.words[0].segId)) return null;
 	// Caption band centre: per segment (picked from the measured face band) or the edit default.
 	const cy = e.edl.seg(chunk.words[0].segId).captionY ?? e.captionY;
 	const chars = chunk.words.reduce((n, w) => n + w.text.length + 1, 0);

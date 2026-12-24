@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Base before turn: transparent motion-graphics overlay</title>
+<!-- Everything lives in x 70-950, y 255-645: inside the TikTok/IG safe area and above every head.
+     Beats come from timing.js, exported from the Remotion edit. -->
+<script src="vendor/gsap.min.js"></script>
+<script src="timing.js"></script>
+<style>
+@font-face{font-family:Anton;src:url(vendor/anton.woff2) format("woff2")}
+@font-face{font-family:Mont;font-weight:800;src:url(vendor/montserrat-800.woff2) format("woff2")}
+:root{--gold:#ffc72c;--navy:#0a1633;--red:#ff2d3d;--green:#2be38b;--white:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton;color:var(--white);text-transform:uppercase}
+.sc{position:absolute;left:70px;top:255px;width:880px;height:390px;opacity:0;visibility:hidden}
+.big{position:absolute;white-space:nowrap;line-height:1;text-shadow:0 7px 0 var(--navy),0 0 3px var(--navy),0 16px 34px rgba(0,0,0,.5);-webkit-text-stroke:10px var(--navy);paint-order:stroke fill}
+.c{left:0;width:880px;text-align:center}
+.big span{display:inline-block}
+.gold{color:var(--gold)}.red{color:var(--red)}
+.pill{position:absolute;font:800 40px/1 Mont;letter-spacing:2px;background:var(--navy);border-radius:999px;padding:17px 34px;white-space:nowrap}
+.sign{position:absolute;top:120px;width:404px;height:196px;border-radius:26px;background:var(--navy);border:8px solid #fff}
+.sign .t{position:absolute;inset:0;text-align:center;font-size:138px;line-height:180px}
+.sign .on{position:absolute;inset:-8px;border-radius:26px;background:var(--green);border:8px solid #fff;color:var(--navy);opacity:0}
+.sign .on .t{color:var(--navy)}
+.node{position:absolute;top:58px;width:120px;height:120px;border-radius:50%;background:var(--navy);border:8px solid #fff}
+.node i{position:absolute;inset:-8px;border-radius:50%;background:var(--gold);border:8px solid #fff;transform:scale(0)}
+.node svg{position:absolute;left:14px;top:16px}
+.nl{position:absolute;top:196px;width:300px;text-align:center;font-size:84px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="19.5" data-width="1080" data-height="1920">
+
+<!-- 1 HOOK: the word BASE collapses, then the turn -->
+<div class="sc" id="hook">
+  <div class="big c" id="h0" style="top:0;font-size:196px">Takde <span class="gold" id="hb"><span class="bl">B</span><span class="bl">A</span><span class="bl">S</span><span class="bl">E</span></span></div>
+  <div class="big c" id="h1" style="top:222px;font-size:146px">Tak boleh <span class="red" id="ht">turn</span></div>
+</div>
+<div class="sc" id="spin">
+  <svg id="ring" width="390" height="390" viewBox="0 0 390 390" style="position:absolute;left:245px;top:0;overflow:visible">
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#0a1633" stroke-width="44"><path d="M60 235 A141 141 0 0 1 295 95"/><path d="M330 155 A141 141 0 0 1 95 295"/></g>
+      <g stroke="#ffc72c" stroke-width="26"><path d="M60 235 A141 141 0 0 1 295 95"/><path d="M330 155 A141 141 0 0 1 95 295"/></g>
+    </g>
+    <g fill="#ffc72c" stroke="#0a1633" stroke-width="9" stroke-linejoin="round"><path d="M268 48 L342 122 L252 136 Z"/><path d="M122 342 L48 268 L138 254 Z"/></g>
+  </svg>
+  <div class="big c" id="sp" style="top:92px;font-size:206px">Turn</div>
+</div>
+
+<!-- 2 BASE: slab on its own foundation line -->
+<div class="sc" id="base">
+  <div class="pill" id="b0" style="left:318px;top:146px;color:var(--gold);font-size:52px">Kenapa?</div>
+  <div class="big c gold" id="b1" style="top:4px;font-size:262px"><span>B</span><span>A</span><span>S</span><span>E</span></div>
+  <div id="slab" style="position:absolute;left:130px;top:276px;width:620px;height:22px;background:#fff;border:6px solid var(--navy);border-radius:14px"></div>
+  <div class="pill" id="b2" style="left:50%;top:314px">Kaki buka</div>
+  <div class="pill" id="b3" style="left:50%;top:314px;background:var(--gold);color:var(--navy)">Badan rendah</div>
+</div>
+
+<!-- 3 PASSING -->
+<div class="sc" id="pass">
+  <svg style="position:absolute;inset:0;overflow:visible" width="880" height="390" viewBox="0 0 880 390">
+    <path id="fly" d="M60 330 C230 20 650 20 820 330" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+    <circle cx="60" cy="330" r="26" fill="#ffc72c" stroke="#0a1633" stroke-width="8"/><circle id="tgt" cx="820" cy="330" r="26" fill="#ffc72c" stroke="#0a1633" stroke-width="8"/>
+  </svg>
+  <svg id="ball" width="100" height="100" viewBox="0 0 100 100" style="position:absolute;left:-50px;top:-50px;overflow:visible"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#0a1633" stroke-width="7"/><path d="M50 5C28 30 28 70 50 95M50 5C72 30 72 70 50 95M7 38C35 52 65 52 93 38" fill="none" stroke="#0a1633" stroke-width="6"/></svg>
+  <div class="big c" id="p1" style="top:206px;font-size:136px">Passing</div>
+</div>
+
+<!-- 4 TWO WAYS OUT -->
+<div class="sc" id="pilih">
+  <div class="big c" id="q0" style="top:0;font-size:92px">Baca <span class="gold">defender</span></div>
+  <div class="sign" id="sL" style="left:22px"><div class="t">Sana</div><div class="on"><div class="t">Sana</div></div></div>
+  <div class="sign" id="sR" style="left:454px"><div class="t">Sini</div><div class="on"><div class="t">Sini</div></div></div>
+</div>
+
+<!-- 5 TA-TA: two footprints, then the way in (used twice) -->
+<div class="sc" id="step">
+  <svg id="f1" class="ft" width="150" height="230" viewBox="0 0 100 154" style="position:absolute;left:96px;top:96px;overflow:visible"><g fill="#ffc72c" stroke="#0a1633" stroke-width="8"><path d="M28 6C52 -2 74 16 72 48C70 70 64 76 64 92H26C22 70 8 58 10 34C12 18 18 10 28 6Z"/><path d="M27 106H64C68 132 58 150 45 150C32 150 24 132 27 106Z"/></g></svg>
+  <svg id="f2" class="ft" width="150" height="230" viewBox="0 0 100 154" style="position:absolute;left:270px;top:26px;overflow:visible"><g transform="translate(84 0) scale(-1 1)" fill="#ffc72c" stroke="#0a1633" stroke-width="8"><path d="M28 6C52 -2 74 16 72 48C70 70 64 76 64 92H26C22 70 8 58 10 34C12 18 18 10 28 6Z"/><path d="M27 106H64C68 132 58 150 45 150C32 150 24 132 27 106Z"/></g></svg>
+  <div class="big" id="t1" style="left:440px;top:38px;font-size:150px"><span id="ta">Ta</span><span id="tb">-ta</span></div>
+  <div class="big gold" id="t2" style="left:440px;top:206px;font-size:100px">Masuk sini</div>
+</div>
+
+<!-- 6 ALL TOGETHER -->
+<div class="sc" id="run">
+  <svg style="position:absolute;inset:0;overflow:visible" width="880" height="390"><line x1="150" y1="118" x2="730" y2="118" stroke="#0a1633" stroke-width="26" stroke-linecap="round"/><line x1="150" y1="118" x2="730" y2="118" stroke="#fff" stroke-width="12" stroke-linecap="round"/><line id="prog" x1="150" y1="118" x2="730" y2="118" stroke="#ffc72c" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+  <div class="node" id="n1" style="left:90px"><i></i><svg width="76" height="72" viewBox="0 0 76 72"><path class="ck" d="M12 38L31 57L64 16" fill="none" stroke="#0a1633" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
+  <div class="node" id="n2" style="left:380px"><i></i><svg width="76" height="72" viewBox="0 0 76 72"><path class="ck" d="M12 38L31 57L64 16" fill="none" stroke="#0a1633" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
+  <div class="node" id="n3" style="left:670px"><i></i><svg width="76" height="72" viewBox="0 0 76 72"><path class="ck" d="M12 38L31 57L64 16" fill="none" stroke="#0a1633" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
+  <div class="big nl" id="l1" style="left:0">Base</div><div class="big nl" id="l2" style="left:290px">Turn</div><div class="big nl" id="l3" style="left:580px">Shoot</div>
+</div>
+
+<!-- 7 GOAL -->
+<div class="sc" id="gol">
+  <svg id="rays" style="position:absolute;inset:0" width="880" height="390" viewBox="0 0 880 390"></svg>
+  <div class="big c gold" id="g1" style="top:36px;font-size:310px"><span>G</span><span>O</span><span>L</span><span>!</span></div>
+</div>
+
+<!-- 8 END CARD -->
+<div class="sc" id="end">
+  <div class="big c gold" id="e1" style="top:0;font-size:166px">Base dulu</div>
+  <div class="big c" id="e2" style="top:172px;font-size:166px">Baru turn</div>
+  <div class="pill" id="e3" style="left:50%;top:342px;font-size:28px;padding:10px 26px;letter-spacing:3px">Handball drill</div>
+</div>
+</div>
+<script>
+(() => {
+const {T,total}=window.TIMING, s=(k)=>T[k]/30, $=(q)=>document.querySelector(q), $$=(q)=>gsap.utils.toArray(q);
+const tl=gsap.timeline({paused:true});
+$('#rays').innerHTML=Array.from({length:22},(_,i)=>{const a=(i+.5)/22*Math.PI*2,r=i%2?430:380;return `<line class="ry" x1="${440+Math.cos(a)*150}" y1="${195+Math.sin(a)*60}" x2="${440+Math.cos(a)*r}" y2="${195+Math.sin(a)*r*.43}" stroke="${i%2?'#ffc72c':'#fff'}" stroke-width="${i%3?10:16}" stroke-linecap="round" pathLength="100" stroke-dasharray="34 200" stroke-dashoffset="36"/>`}).join('');
+gsap.set(['#b2','#b3','#e3'],{xPercent:-50});
+const scene=(id,a,b)=>{tl.set(id,{autoAlpha:1},a);tl.to(id,{autoAlpha:0,duration:.1,ease:'none'},b-.1)};
+const slam=(q,t,from=1.9,d=.22)=>tl.fromTo(q,{scale:from,opacity:0},{scale:1,opacity:1,duration:d,ease:'back.out(2.2)'},t);
+const rise=(q,t,st=.03)=>tl.fromTo(q,{y:80,opacity:0},{y:0,opacity:1,duration:.28,ease:'back.out(1.7)',stagger:st},t);
+
+// 1 hook: readable from frame 0; BASE falls apart on "base", TURN jams on "turn"
+scene('#hook',0,s('hookEnd')+.04);
+tl.fromTo('#h0',{scale:.96},{scale:1,duration:.25,ease:'power3.out'},0);
+tl.to('.bl',{y:(i)=>[16,-10,22,6][i],rotation:(i)=>[-11,9,-14,17][i],duration:.14,ease:'power3.out'},s('noBase'));
+tl.to('#hb',{color:'#ff2d3d',duration:.06},s('noBase'));
+tl.set('#h1',{opacity:0},0);slam('#h1',s('takBoleh')-.06,1.12,.16);
+tl.fromTo('#ht',{rotation:0},{rotation:-9,duration:.08,ease:'power2.out',yoyo:true,repeat:1},s('turn')-.03);
+tl.to('#ht',{rotation:-5,duration:.12,ease:'back.out(3)'},s('turn')+.13);
+// 1b the turn itself
+scene('#spin',s('kilas')+.04,s('kilasEnd'));
+tl.fromTo('#ring',{rotation:0,scale:.5,transformOrigin:'50% 50%'},{rotation:-430,scale:1,duration:1.1,ease:'power2.out'},s('kilas')+.04);
+slam('#sp',s('kilas')+.04,2.1);
+// 2 base
+scene('#base',s('base1')+.1,s('base2End'));
+slam('#b0',s('base1')+.1,.5,.26);
+tl.to('#b0',{scale:.4,opacity:0,duration:.1,ease:'power2.in'},s('base')-.16);
+tl.fromTo('#b1 span',{scaleY:.05,opacity:0,transformOrigin:'50% 100%'},{scaleY:1,opacity:1,duration:.2,ease:'back.out(1.4)',stagger:.025},s('base')-.16);
+tl.fromTo('#slab',{scaleX:0},{scaleX:1,duration:.24,ease:'back.out(2)'},s('base')+.02);
+tl.set(['#b2','#b3'],{opacity:0},0);
+tl.fromTo('#b2',{y:-40,opacity:0},{y:0,opacity:1,duration:.2,ease:'back.out(2)'},s('base')+.16);
+tl.to('#b2',{opacity:0,duration:.06},s('base2')+.08);
+tl.fromTo('#b3',{y:-40,opacity:0},{y:0,opacity:1,duration:.2,ease:'back.out(2)'},s('base2')+.14);
+tl.to('#b1',{scaleY:.86,y:18,transformOrigin:'50% 100%',duration:.16,ease:'power3.out'},s('rendah')-.04);
+tl.to('#b1',{scaleY:1,y:0,duration:.3,ease:'power2.out'},s('rendah')+.13);
+// 3 passing: the ball flies the arc and lands on the word
+scene('#pass',s('pass')+.1,s('passEnd'));
+const bez=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d},fp={t:0};
+tl.fromTo('#fly',{opacity:0},{opacity:1,duration:.2},s('pass')+.1);
+tl.fromTo(fp,{t:0},{t:1,duration:.62,ease:'sine.inOut',onUpdate:()=>gsap.set('#ball',{x:bez(60,230,650,820,fp.t),y:bez(330,20,20,330,fp.t),rotation:fp.t*420})},s('pass')+.14);
+tl.fromTo('#tgt',{attr:{r:26}},{attr:{r:44},duration:.1,yoyo:true,repeat:1},s('pass')+.76);
+tl.set('#p1',{opacity:0},0);slam('#p1',s('passing')-.05,1.3);
+// 4 two ways out
+scene('#pilih',s('pilih')+.06,s('pilihEnd'));
+rise('#q0',s('pilih')+.06);
+tl.fromTo(['#sL','#sR'],{y:110,opacity:0},{y:0,opacity:1,duration:.3,stagger:.08,ease:'back.out(1.7)'},s('siniKan')-.02);
+[['#sL','sana'],['#sR','sini']].forEach(([q,k])=>{tl.to(q+' .on',{opacity:1,duration:.05},s(k)-.02);tl.fromTo(q,{scale:.88},{scale:1,duration:.35,ease:'elastic.out(1.3,.4)',immediateRender:false},s(k)-.02)});
+tl.to(['#sL','#sR'],{y:-16,duration:.09,yoyo:true,repeat:1,ease:'power2.out'},s('okey'));
+// 5 footwork, two passes
+[['tata','ta1','ta2','masuk1','tataEnd'],['kalau','ta3','ta4','masuk2','kalauEnd']].forEach(([a,x,y,m,b],i)=>{
+  tl.set('#step',{autoAlpha:1},s(a)+.08);tl.to('#step',{autoAlpha:0,duration:.08,ease:'none'},s(b)-.08);
+  tl.set(['#f1','#f2','#ta','#tb','#t2'],{opacity:0},s(a)+.07);
+  [['#f1','#ta',x],['#f2','#tb',y]].forEach(([f,t,k])=>{
+    tl.fromTo(f,{scale:1.25,opacity:0,rotation:-8},{scale:1,opacity:1,rotation:f==='#f1'?-8:8,duration:.12,ease:'power4.in',immediateRender:false},s(k)-.1);
+    tl.fromTo(t,{y:36,opacity:0},{y:0,opacity:1,duration:.14,ease:'back.out(2.5)',immediateRender:false},s(k)-.04)});
+  tl.fromTo('#t2',{x:-70,skewX:8,opacity:0},{x:0,skewX:0,opacity:1,duration:.24,ease:'back.out(1.6)',immediateRender:false},s(m)-.04);
+});
+tl.set(['#f1','#f2','#ta','#tb','#t2'],{opacity:0},0);
+// 6 checklist
+scene('#run',s('fake')+.06,s('net'));
+tl.fromTo('#run',{y:-60},{y:0,duration:.28,ease:'back.out(1.6)'},s('fake')+.06);
+[['#n1','#l1','dBase',0],['#n2','#l2','dTurn',50],['#n3','#l3','release',100]].forEach(([n,l,k,p])=>{
+  if(p)tl.to('#prog',{strokeDashoffset:100-p,duration:.3,ease:'power2.out'},s(k)-.3);
+  tl.to(n+' i',{scale:1,duration:.22,ease:'back.out(2.4)'},s(k));tl.to(n+' .ck',{strokeDashoffset:0,duration:.18,ease:'power2.out'},s(k)+.06);
+  tl.to(l,{color:'#ffc72c',scale:1.16,duration:.12,ease:'power2.out'},s(k));tl.to(l,{scale:1,duration:.25,ease:'power2.out'},s(k)+.14)});
+// 7 goal
+scene('#gol',s('net'),s('golEnd'));
+tl.fromTo('#g1 span',{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.16,ease:'back.out(2)',stagger:.03},s('net'));
+tl.fromTo('.ry',{strokeDashoffset:36},{strokeDashoffset:-104,duration:.5,ease:'power2.out'},s('net')+.04);
+tl.to('#g1',{scale:1.05,duration:.6,ease:'none'},s('net')+.25);
+// 8 end card
+scene('#end',s('tamat')+.04,total/30);
+slam('#e1',s('tamat')+.04,1.25);tl.set(['#e2','#e3'],{opacity:0},0);slam('#e2',s('tamat')+.48,1.3);
+tl.fromTo('#e3',{y:26,opacity:0},{y:0,opacity:1,duration:.3,ease:'power3.out'},s('tamat')+.8);
+tl.set({}, {}, total/30);
+window.__timelines=window.__timelines||{};window.__timelines.root=tl;
+})();
+</script>
+</body>
+</html>

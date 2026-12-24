@@ -6,6 +6,7 @@ import {timeoutEdit} from './edits/timeout';
 import {semifinalEdit} from './edits/semifinal';
 import {briefingEdit} from './edits/briefing';
 import {vivaEdit} from './edits/viva';
+import {baseEdit} from './edits/base';
 import {debriefEdit} from './edits/debrief';
 import {FriendshipTribute, friendshipDefaults, friendshipSchema} from './edits/friendship/FriendshipTribute';
 import * as FT from './edits/friendship/timeline';
@@ -21,6 +22,7 @@ const EDITS = [
 	{id: 'BriefingEdit', edit: briefingEdit},
 	{id: 'VivaEdit', edit: vivaEdit},
 	{id: 'DebriefEdit', edit: debriefEdit},
+	{id: 'BaseEdit', edit: baseEdit},
 ];
 
 const COMPONENTS = EDITS.map((x) => ({...x, component: makeMain(x.edit)}));

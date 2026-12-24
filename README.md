@@ -8,6 +8,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `SemifinalEdit` | `IMG_7546.MOV`, pep talk before the semifinal | 89.3 s → 45.7 s | final delivered, all corrections confirmed |
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `DebriefEdit` | 9 iPhone HDR clips, talk after a 5-1 loss, ending in the huddle | 158.6 s reel → 57.3 s | final delivered |
+| `BaseEdit` | `IMG_7569`, `IMG_7570`, `IMG_7571`, base-and-turn drill | 50.2 s → 19.5 s | preview awaiting approval |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
 
@@ -97,6 +98,38 @@ Not used: lines that name a player's mistake, talk about other teams, and lines 
 QA results: 0 of 1719 frames with an overlay on a face or outside the safe area. 167 words with a median of 16.8 dB and a minimum of 8.5 dB over music + SFX. Final at −14.0 LUFS, −1.3 dBTP.
 
 Shown in the approved preview, not separately confirmed: "3 session, 24 session pun", "Nak kata final ni", "Kalau terlepas kita di final, tahun ni pun kita boleh di final", and 5-1 shown as the opponent leading.
+
+## BaseEdit: edit decisions (19.5 s)
+
+Three phone clips (720×1280) of a handball drill, joined into one reel with a half-speed copy of the goal. A virtual camera (`camera`, from a pose track in `track.json`) follows the coach. The big titles are a HyperFrames composition (`hyperframes/base/`); the foot line, turn ring and arrows are drawn in Remotion on the tracked feet. Both read `src/edits/base/moments.ts`. Re-run `overlay.sh` after any change to `edl.ts` or `moments.ts`.
+
+```bash
+scripts/base/prepare_video.sh /path/to/clips && scripts/base/prepare_sfx.sh
+scripts/base/overlay.sh                           # also writes public/base/timing.json
+python3 scripts/base/voice.py /path/to/clips public/base/timing.json public/base/audio/voice.wav
+python3 scripts/base/bed.py mixkit-738.mp3 public/base/timing.json public/base/audio/bed.wav
+python3 scripts/overlap_qa.py BaseEdit
+scripts/stems.sh BaseEdit && python3 scripts/base/word_snr.py
+scripts/base/render.sh preview                    # final only after the preview is approved
+```
+
+| Out (s) | Source | Content |
+|---|---|---|
+| 0.00 | IMG_7569 6.34–7.54 | **HOOK** Takde base, tak boleh turn |
+| 1.20 | IMG_7570 8.50–9.70 | the turn at full speed, no voice |
+| 2.40 | IMG_7569 3.76–6.34 | Sebab handball ni, apa pun, ni base. Ni, ni base |
+| 4.97 | IMG_7569 17.36–18.86 | Passing lah |
+| 6.47 | IMG_7569 19.36–22.20 | Tak nak, sini kan. Sana boleh, sini boleh. Okey? |
+| 9.30 | IMG_7571 0.10–1.80 | Ta-ta, masuk sini |
+| 11.00 | IMG_7571 2.56–3.98 | Kalau ta-ta, masuk sini |
+| 12.40 | IMG_7571 9.00–12.07 | everything together; 9.60–10.50 at half speed |
+| 16.37 | IMG_7571 11.98–13.05 | goal on the music's downbeat, end card |
+
+Not used: IMG_7569 0–2.4 s (unclear speech), the pass-around at 8–17 s, the repeated "masuk sini", and the missed shot in IMG_7570.
+
+QA: 0 of 585 frames with an overlay on a detected face or outside the safe area. 33 words, median 18.3 dB, minimum 8.3 dB above music+SFX. Preview at −14.1 LUFS.
+
+To confirm: "Passing lah", "Sebab handball ni, apa pun", "sini kan", "Ta-ta", and the added on-screen wording.
 
 ## VivaEdit: edit decisions (21.1 s)
 

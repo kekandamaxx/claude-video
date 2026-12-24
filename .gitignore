@@ -9,3 +9,6 @@ assets/friendship/photos/
 # Copied from node_modules by scripts/debrief/overlay.sh.
 hyperframes/debrief/vendor/
 .hyperframes/
+# BaseEdit: raw clips and files copied by scripts/base/overlay.sh
+assets/raw/
+hyperframes/base/vendor/

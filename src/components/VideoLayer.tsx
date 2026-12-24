@@ -1,8 +1,27 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import type {Visual} from '../lib/edl';
+import type {Segment, Visual} from '../lib/edl';
 import {clamp, pop, shake} from '../lib/anim';
-import {useEdit} from '../lib/edit';
+import {EditConfig, useEdit} from '../lib/edit';
+
+/** Source pixels -> canvas for edits with a virtual camera. */
+const cameraStyle = (e: EditConfig, s: Segment, f: number): React.CSSProperties => {
+	const c = e.camera!(s, f);
+	return {width: e.cameraSource!.width, height: e.cameraSource!.height, position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${-c.x * c.s}px, ${-c.y * c.s}px) scale(${c.s})`};
+};
+
+const CameraClip: React.FC<{src: string; seg: Segment; first: boolean}> = ({src, seg, first}) => {
+	const e = useEdit();
+	const f = useCurrentFrame();
+	const blur = first || seg.cut === 'clean' ? 0 : interpolate(f, [0, 5], [7, 0], clamp);
+	return (
+		<AbsoluteFill style={{overflow: 'hidden', filter: blur ? `blur(${blur}px)` : undefined}}>
+			<div style={cameraStyle(e, seg, f)}>
+				<OffthreadVideo src={src} muted trimBefore={seg.srcFrom} trimAfter={seg.srcFrom + seg.len} style={{width: '100%', height: '100%'}} />
+			</div>
+		</AbsoluteFill>
+	);
+};
 
 const Clip: React.FC<{src: string; srcFrom: number; len: number; zoomFrom: number; zoomTo: number; originY: number; originX?: number; punchIn?: boolean; first: boolean; visual?: Visual; preview?: boolean}> = ({src, srcFrom, len, zoomFrom, zoomTo, originY, originX = 540, punchIn = true, first, visual, preview}) => {
 	const f = useCurrentFrame();
@@ -55,20 +74,20 @@ export const VideoLayer: React.FC<{src: string; guides: boolean; preview?: boole
 			<AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(1.03)`, filter: 'contrast(1.08) saturate(1.16) brightness(1.02)'}}>
 				{segs.map((s, i) => (
 					<Sequence key={s.id} from={s.outFrom} durationInFrames={s.len} name={`clip:${s.id}`}>
-						<Clip src={staticFile(src)} srcFrom={s.srcFrom} len={s.len} zoomFrom={s.zoomFrom} zoomTo={s.zoomTo} originY={origin(s)} originX={s.zoomOriginX} punchIn={s.cut !== 'clean'} first={i === 0} visual={s.visual} preview={preview} />
-						{guides ? <AbsoluteFill style={{transform: `scale(${s.zoomTo})`, transformOrigin: `${s.zoomOriginX ?? 540}px ${origin(s)}px`}}><FaceBoxes offset={s.outFrom} /></AbsoluteFill> : null}
+						{e.camera ? <CameraClip src={staticFile(src)} seg={s} first={i === 0} /> : <Clip src={staticFile(src)} srcFrom={s.srcFrom} len={s.len} zoomFrom={s.zoomFrom} zoomTo={s.zoomTo} originY={origin(s)} originX={s.zoomOriginX} punchIn={s.cut !== 'clean'} first={i === 0} visual={s.visual} preview={preview} />}
+						{guides && !e.camera ? <AbsoluteFill style={{transform: `scale(${s.zoomTo})`, transformOrigin: `${s.zoomOriginX ?? 540}px ${origin(s)}px`}}><FaceBoxes offset={s.outFrom} /></AbsoluteFill> : null}
 					</Sequence>
 				))}
 				{/* Outro: hold the last frame under the end card. */}
 				<Sequence from={e.edl.cutEnd} name="outro-freeze">
 					<Freeze frame={last.len - 1}>
-						<Clip src={staticFile(src)} srcFrom={last.srcFrom} len={last.len} zoomFrom={last.zoomFrom} zoomTo={last.zoomTo} originY={origin(last)} originX={last.zoomOriginX} first visual={last.visual} preview={preview} />
+						{e.camera ? <CameraClip src={staticFile(src)} seg={last} first /> : <Clip src={staticFile(src)} srcFrom={last.srcFrom} len={last.len} zoomFrom={last.zoomFrom} zoomTo={last.zoomTo} originY={origin(last)} originX={last.zoomOriginX} first visual={last.visual} preview={preview} />}
 					</Freeze>
 				</Sequence>
 			</AbsoluteFill>
 			{/* Grade: vignette + darker sky band so top graphics read on bright clouds. */}
-			<AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
-			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,12,32,0.55) 0%, rgba(6,12,32,0.25) 28%, rgba(6,12,32,0) 36%, rgba(6,12,32,0) 58%, rgba(6,12,32,0.35) 74%, rgba(6,12,32,0.5) 100%)'}} />
+			<AbsoluteFill style={{opacity: e.shade ?? 1, background: 'radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
+			<AbsoluteFill style={{opacity: e.shade ?? 1, background: 'linear-gradient(180deg, rgba(6,12,32,0.55) 0%, rgba(6,12,32,0.25) 28%, rgba(6,12,32,0) 36%, rgba(6,12,32,0) 58%, rgba(6,12,32,0.35) 74%, rgba(6,12,32,0.5) 100%)'}} />
 			<AbsoluteFill style={{background: '#000', opacity: outroDim}} />
 		</AbsoluteFill>
 	);
@@ -99,7 +118,7 @@ export const FaceMask: React.FC = () => {
 	const near = e.faces.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a));
 	return (
 		<AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(1.03)`}}>
-			<AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `${s.zoomOriginX ?? 540}px ${s.zoomOriginY ?? e.zoomOriginY}px`}}>
+			<AbsoluteFill style={e.camera ? cameraStyle(e, s, f) : {transform: `scale(${z})`, transformOrigin: `${s.zoomOriginX ?? 540}px ${s.zoomOriginY ?? e.zoomOriginY}px`}}>
 				{near.faces
 					.filter((b) => b[4] >= 0.7 && b[3] < (e.maxFaceHeight ?? 320))
 					.map((b, i) => (

@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react';
-import type {Edl} from './edl';
+import type {Edl, Segment} from './edl';
 
 export type FaceSample = {t: number; faces: number[][]};
 
@@ -26,6 +26,14 @@ export type EditConfig = {
 	/** Face boxes taller than this are treated as false positives in QA (default 320 px). */
 	maxFaceHeight?: number;
 	Graphics: React.FC;
+	/** Virtual camera: crops the source into the frame, canvas = (source - {x, y}) * s. Replaces the
+	 *  zoomFrom/zoomTo drift and the punch-in; face boxes are then in source pixels (`cameraSource`). */
+	camera?: (seg: Segment, f: number) => {x: number; y: number; s: number};
+	cameraSource?: {width: number; height: number};
+	/** Segments whose words are shown by the graphics, so the caption band stays empty (ducking still applies). */
+	captionsOff?: string[];
+	/** Strength of the vignette and the dark top/bottom bands (default 1). Lower it for bright daylight footage. */
+	shade?: number;
 	shakeHits: number[];
 	cues: Cue[];
 	/** Extra per-output-frame dialogue gain (clip gain automation). */
