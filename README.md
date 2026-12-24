@@ -8,7 +8,7 @@ A Remotion template for vertical 9:16 edits (1080×1920, 30 fps) of raw coach ta
 | `SemifinalEdit` | `IMG_7546.MOV`, pep talk before the semifinal | 89.3 s → 45.7 s | final delivered, all corrections confirmed |
 | `BriefingEdit` | chat upload, coach briefing on reacting to elbows | 32.0 s → 18.6 s | preview awaiting approval |
 | `DebriefEdit` | 9 iPhone HDR clips, talk after a 5-1 loss, ending in the huddle | 158.6 s reel → 57.3 s | final delivered |
-| `BaseEdit` | `IMG_7569`, `IMG_7570`, `IMG_7571`, base-and-turn drill | 50.2 s → 19.5 s | preview awaiting approval |
+| `BaseEdit` | `IMG_7569`, `IMG_7570`, `IMG_7571`, base-and-turn drill | 50.2 s → 19.5 s | final delivered, transcript confirmed |
 | `FriendshipTribute` | 16 photos, 16:9 tribute "A Friendship to Remember" | 16 stills → 172.0 s | rendered |
 | `VivaEdit` | Viva! juice teaser: taste-test clip + pallet B-roll + 3 bottle stills | 35.4 s + 3.8 s + stills → 21.1 s | final delivered, all items confirmed |
 
@@ -127,9 +127,9 @@ scripts/base/render.sh preview                    # final only after the preview
 
 Not used: IMG_7569 0–2.4 s (unclear speech), the pass-around at 8–17 s, the repeated "masuk sini", and the missed shot in IMG_7570.
 
-QA: 0 of 585 frames with an overlay on a detected face or outside the safe area. 33 words, median 18.3 dB, minimum 8.3 dB above music+SFX. Preview at −14.1 LUFS.
+QA: 0 of 585 frames with an overlay on a detected face or outside the safe area. 33 words, median 18.3 dB, minimum 8.3 dB above music+SFX. Final at −14.1 LUFS, −1.2 dB peak. The last second holds a still frame under the end card on purpose.
 
-To confirm: "Passing lah", "Sebab handball ni, apa pun", "sini kan", "Ta-ta", and the added on-screen wording.
+The transcript was confirmed from the preview, including "Passing lah", "Sebab handball ni, apa pun", "sini kan" and "Ta-ta".
 
 ## VivaEdit: edit decisions (21.1 s)
 
